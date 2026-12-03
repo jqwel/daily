@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Matter Atlas · 元素周期表</title>
+    <script src="../shared/theme.js"></script>
+    <link rel="stylesheet" href="../shared/fonts/typography.css">
+    <link rel="icon" sizes="32x32" href="../shared/daily-mark-32.png" type="image/png">
+    <link rel="icon" sizes="any" href="../shared/daily-mark.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" type="image/png">
+    <link rel="stylesheet" href="../shared/random-actions.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="../shared/word-index.js"></script>
+    <script defer src="../shared/words.js"></script>
+    <script defer src="data.js"></script>
+    <script defer src="atlas.js"></script>
+    <link rel="stylesheet" href="../shared/masthead.css">
+    <link rel="stylesheet" href="../shared/lookup.css">
+    <script defer src="../shared/lookup.js"></script>
+</head>
+<body>
+<header class="daily-masthead">
+        <div class="daily-bar">
+            <a class="daily-home" href="../index.html" aria-label="Daily · 返回首页"><img src="../shared/daily-mark.svg" width="38" height="38" alt="">Daily</a>
+            <div class="daily-center"><nav><a href="#periodic">周期表</a><a href="#fiction">虚构档案</a></nav></div>
+        </div>
+    </header>
+<main>
+    <section id="periodic" aria-labelledby="periodic-title">
+        <div class="controls"><div><h1 id="periodic-title">元素周期表</h1><p>118 种元素 · 7 个周期</p></div>
+            <div class="fields"><input type="search" id="search" aria-label="搜索元素" placeholder="名称、符号或原子序数"><select id="family" aria-label="按类别筛选"><option value="">所有类别</option></select></div></div>
+        <div class="table-scroll" tabindex="0" aria-label="元素排列，可横向滚动"><div id="grid"></div></div>
+        <p id="count" role="status"></p>
+    </section>
+    <section id="fiction"><h2>虚构物质档案</h2><p>来自虚构作品，单列展示。原子序数、族和标准原子量仅用于真实元素。</p><div id="fiction-list"></div></section>
+    <footer>数据取自 <a href="https://ciaaw.org/abridged-atomic-weights.htm">CIAAW 2024 简表</a>、<a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC 周期表</a>。虚构设定见 <a href="https://www.dc.com/blog/2025/01/03/a-periodic-post-the-elements-of-the-dc-universe">DC 出版档案</a>。英语读音参考 <a href="https://github.com/open-dict-data/ipa-dict">ipa-dict</a> 与 eSpeak NG。</footer>
+</main>
+    <dialog id="element-reader" aria-label="元素档案">
+        <div class="reader-tools"><button type="button" id="close-reader">关闭</button></div>
+        <section id="quiz" hidden aria-live="polite"></section>
+        <section id="entry" aria-live="polite"></section>
+    </dialog>
+<nav class="random-actions" aria-label="专题随机入口"><button type="button" id="random-quiz">随机下一题</button><button type="button" id="random-word">随机速查</button></nav>
+</body>
+</html>

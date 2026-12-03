@@ -1,0 +1,73 @@
+"use strict";
+
+// Classic-script data packs also work on file://. Each title needs its own script scope.
+(() => {
+    const folder = new URLSearchParams(location.search).get("game");
+    if (parent === window || !/^[a-z0-9-]+$/.test(folder || "")) return;
+    const base = document.createElement("base");
+    base.href = new URL("../" + folder + "/",location.href);
+    document.head.append(base);
+    function script(path) {
+        return new Promise((resolve,reject) => {
+            const tag = document.createElement("script");
+            tag.src = path;
+            tag.onload = resolve;
+            tag.onerror = () => reject(Error("词库读取失败"));
+            document.head.append(tag);
+        });
+    }
+    let ready, current;
+    async function prepare() {
+        await script("book.js");
+        await Promise.all(["../fieldbook/evidence.js",...(gameBook.sourceScripts || [])].map(script));
+    }
+    async function select(word, order, samples) {
+        if (current?.word === word) return current;
+        const ids = await gameSources.ids(word,order);
+        const saved = new Map(samples.map(sample=>[sample[0],sample]));
+        if ([...saved.keys()].some(key=>!ids.includes(key))) throw Error("出处版本不匹配");
+        const clipped = row=>row[1].startsWith("…") && row[1].endsWith("…");
+        const complete = samples.filter(row=>!clipped(row)).map(row=>row[0]);
+        current = {word,saved,complete:complete.length,ids:[...complete,...samples.filter(clipped).map(row=>row[0]),
+            ...ids.filter(id=>!saved.has(id))]};
+        return current;
+    }
+    window.addEventListener("message",async event => {
+        if (event.source !== parent || event.data?.type !== "daily-game-sources" || !event.ports[0]) return;
+        const port = event.ports[0];
+        let prepared = false;
+        try {
+            ready ??= prepare();
+            await ready;
+            prepared = true;
+            const {word,order,offset,limit,samples} = event.data;
+            const {ids,saved,complete} = await select(word,order,samples);
+            const end = offset < complete ? complete : offset < saved.size ? saved.size : ids.length;
+            const keys = ids.slice(offset,Math.min(end,offset+limit));
+            let rows, excerptOnly = false;
+            if (offset < complete) rows = keys.map(id=>saved.get(id));
+            else {
+                try { rows = await gameSources.lines(keys); }
+                catch (error) {
+                    if (offset >= saved.size) throw error;
+                    rows = keys.map(id=>saved.get(id)); excerptOnly = true;
+                }
+            }
+            const records = rows.map(record=>{
+                const [id,en,,place] = record;
+                if (!en) throw Error("出处版本不匹配");
+                const note = typeof gameTranslationNotes !== "undefined" && gameTranslationNotes[id];
+                const result = {en,place:gameSources.edition(id,place),url:gameSources.link(id),...gameSources.translation(record,note)};
+                const translated = saved.get(id);
+                if (excerptOnly) result.place += " · 本地节选";
+                else if (!result.zh && !result.note && translated?.[2]) {
+                    result.zh = translated[2];
+                    result.label = gameSources.translationLabel(translated) + "（节选）";
+                }
+                return result;
+            });
+            port.postMessage({records,total:ids.length});
+        } catch { port.postMessage({error:true,fatal:!prepared}); }
+        finally { port.close(); }
+    });
+})();

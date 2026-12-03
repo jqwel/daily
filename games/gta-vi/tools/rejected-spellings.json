@@ -1,0 +1,587 @@
+{
+  "aja": {
+    "records": [
+      "core/1092/5b6a6a69"
+    ],
+    "reason": "唯一一条帖文的英中两栏均原样写 aja，无法判定是称呼、应答还是误拼。"
+  },
+  "amico": {
+    "records": [
+      "story/0126/00f2509f"
+    ],
+    "reason": "英语句子中插入的意大利语称呼，简中译作“朋友”。"
+  },
+  "anormal": {
+    "records": [
+      "core/0025/4c526fbd",
+      "core/0025/7019b617",
+      "core/0025/3b337976",
+      "core/0070/287830c8",
+      "core/0118/1be3776a",
+      "core/0319/ad57f22d",
+      "core/0487/a39c2040",
+      "core/0532/99c2ad63",
+      "core/1092/74502f96",
+      "story/0394/36e45bda",
+      "story/1222/8df9e0a2"
+    ],
+    "reason": "在英语对白里作西语骂人插词。游戏简中在部分记录明确标为西班牙语；另有西语感叹号、英西语选择问句和单词社交帖。未见足以单列英语词义的上下文。"
+  },
+  "avec": {
+    "records": [
+      "core/0898/7335c28f"
+    ],
+    "reason": "法语插语 avec compliments 在酒评中表示“谨呈”，未见独立英语用法。"
+  },
+  "bestia": {
+    "records": [
+      "core/0341/5134a7e6",
+      "core/0341/249d7130",
+      "core/0341/053772fc",
+      "core/0346/13944f8e",
+      "core/0346/151f31de",
+      "core/0351/d859839f",
+      "core/0351/076c3585",
+      "core/0473/451a5c84",
+      "core/0495/12bde085",
+      "core/0495/fa04e4ac",
+      "core/0495/e88c2b94",
+      "core/0495/e516347f",
+      "core/0495/4ff094c2",
+      "core/0495/c725dd74",
+      "core/0500/e3642024",
+      "core/0500/c38e8448",
+      "story/0794/bf6493ac"
+    ],
+    "reason": "威吓和称呼里的 La Bestia 是西语「野兽」，同版简中特意标注西班牙语。未见独立英语用法。"
+  },
+  "caballero": {
+    "records": [
+      "core/0321/dd620e1a",
+      "core/0898/7b801dea",
+      "core/0898/02006935",
+      "core/0898/ad9258b5",
+      "core/0898/e913790f",
+      "core/0898/9d66c843",
+      "core/0898/d1976fe5",
+      "core/0953/42acb07b",
+      "core/1092/4e2023ec",
+      "story/0615/0d580c72",
+      "story/0615/cfddd462",
+      "story/0615/95a0eae5",
+      "story/0615/fb1f2f11",
+      "story/0615/c41b7618",
+      "story/0615/03e0f65e"
+    ],
+    "reason": "球员卡上是退役球员 Mateo Caballero 的姓，英语出处均出现全名。单独招呼“伙计们”的 caballero 和西语帖文不作英语词条。"
+  },
+  "carechimba": {
+    "records": [
+      "core/0548/9f970216",
+      "core/0549/9fc6c114",
+      "core/0549/e979e56d",
+      "core/0549/c5963531",
+      "core/0549/d5536589",
+      "core/0549/abdf183d",
+      "core/0549/86b1bebe",
+      "core/0552/f61dd2ab",
+      "core/0552/532358be",
+      "core/0554/60e19f5e",
+      "core/0556/98f7ee36"
+    ],
+    "reason": "夹在英语句中的哥伦比亚西语粗口，单说也用于辱骂；有同版简中明确标注西班牙语。"
+  },
+  "casa": {
+    "records": [
+      "core/0185/1c9a6ca6",
+      "core/0200/e48ba7d4",
+      "core/0322/12967b94",
+      "core/0400/de9ad377",
+      "core/0585/ed40aba9",
+      "core/0898/02f809e1",
+      "core/0898/03e83885",
+      "core/0898/d430a004",
+      "core/0898/4ac9329b",
+      "core/0898/44f20e63",
+      "core/0898/efa22640",
+      "core/0898/f4e351bf",
+      "core/0898/03fbded1",
+      "core/0898/771bf4a0",
+      "core/0898/76ec4459",
+      "core/0898/b784d2d7",
+      "core/0898/eeb56423",
+      "core/0898/f09df865",
+      "core/0898/8e9f39f5",
+      "core/0898/e51fefca",
+      "core/1092/ed582949",
+      "core/1092/1ff728fe",
+      "story/0224/a4ce4c23",
+      "story/0224/e3ff246c",
+      "story/0224/679d26ab",
+      "story/0226/9c0b53fb",
+      "story/0230/f60c34e6",
+      "story/0347/37b9839a",
+      "story/0512/12fd4a7b",
+      "story/0810/e293c22c",
+      "story/0810/3770b6b4",
+      "story/0838/f6c76671",
+      "story/1173/9ffee176",
+      "story/1173/b56a0c54",
+      "story/1221/3e004c53"
+    ],
+    "reason": "普通“家”义见于西语插词、谚语及仿西语的戏谑说法。英语对白或界面中有具体指代的店名、住处名按原文全称收录。"
+  },
+  "chans": {
+    "records": [
+      "core/1092/d9d8c170"
+    ],
+    "reason": "只见于海地克里奥尔语祝福 Bon chans，意思是“祝你好运”。"
+  },
+  "chien": {
+    "records": [
+      "core/0258/3b94ad2c",
+      "core/0907/7fc5fbe7",
+      "core/1092/cf18dcd5",
+      "story/0355/6c9a8738",
+      "story/0355/f45a7ade",
+      "story/0877/a54a975d",
+      "story/0925/62ab8ae0",
+      "story/0971/576713d3",
+      "story/1158/18c14cbe"
+    ],
+    "reason": "只随品牌 Le Chien（乐犬）出现；词典已收完整品牌。未见独立英语用法。"
+  },
+  "chil": {
+    "records": [
+      "story/0867/ad22aae9"
+    ],
+    "reason": "字幕 Chil,l 在 chill 的末字母前误插逗号，整词意为“冷静”。"
+  },
+  "cra": {
+    "records": [
+      "core/0898/3104ddb5"
+    ],
+    "reason": "求救短讯把 crashed（撞车了）断成 cra shed，前半段无独立义。"
+  },
+  "destino": {
+    "records": [
+      "core/0898/0c50aac6",
+      "core/0898/6c28fcb1",
+      "core/0898/33d9026f",
+      "core/0898/577308d9",
+      "core/0898/43dc09e8",
+      "core/0898/9f2f1831",
+      "core/1092/44641c63",
+      "core/1092/67e0684c",
+      "core/1092/1bb49003",
+      "core/1092/84f100d7",
+      "core/1092/643d526b",
+      "core/1092/631962a5",
+      "core/1092/24e9689a",
+      "core/1092/ae728c42",
+      "core/1092/a13f83ec",
+      "story/1014/ca71a2e8",
+      "story/1014/61417fa7"
+    ],
+    "reason": "西语剧名中的成分。英语演员介绍还用作角色 Ramona Destino 的姓，已按完整人名收录。"
+  },
+  "dos": {
+    "records": [
+      "core/0204/748c5175",
+      "core/0204/65d39e00",
+      "core/1092/0b7cac2b",
+      "core/1092/9e44ebe7",
+      "core/1092/dd40ebe3",
+      "core/1092/8b7964a4",
+      "core/1092/244a6119",
+      "core/1092/952f197c",
+      "core/1092/6407e2ab",
+      "story/0224/2576554c",
+      "story/0278/2082f171",
+      "story/0840/3e160088",
+      "story/0840/7010e47d"
+    ],
+    "reason": "西语数词。英语对白夹用 numero dos 或 los dos 表数量，船上还借 number two 的委婉义开上厕所的玩笑。未见独立英语 dos 或计算机缩写 DOS 的用例。"
+  },
+  "earthers": {
+    "records": [
+      "core/0898/7b08e9ec",
+      "core/0898/4a99d8cc",
+      "core/0898/13959305",
+      "core/1092/d9654273",
+      "story/0261/a867cb17",
+      "story/0521/54d83b2b"
+    ],
+    "reason": "只见于 Hollow Earthers 与 solid earthers。前者相信地球空心，后者是发帖人对相信地球实心者的称呼，两者都按完整搭配收录。"
+  },
+  "feuer": {
+    "records": [
+      "core/0898/380894a7",
+      "core/0898/ff4fb613",
+      "core/0925/90ea70e3",
+      "core/0925/11f75235",
+      "core/0925/9b877501",
+      "core/0925/0847d972",
+      "core/0925/b371b958",
+      "core/0925/f52b6b10",
+      "core/0925/edda1bf8",
+      "core/0927/dc56c99c",
+      "story/0577/dc3ad37f"
+    ],
+    "reason": "全部用例都在游戏厂商全名 Vom Feuer 中，按完整品牌名收录。"
+  },
+  "fl": {
+    "records": [
+      "core/0907/5015ca51",
+      "core/0924/3a3a0213"
+    ],
+    "reason": "只见于带句点的艺名 Fl.Mingo，按完整拼写收录。"
+  },
+  "grande": {
+    "records": [
+      "core/0898/c3616486",
+      "core/0898/fc01dbb2",
+      "core/0898/43dc09e8",
+      "core/0898/23bfa899",
+      "core/0927/0590676e",
+      "core/0927/686bac50",
+      "core/0927/ffb3151d",
+      "core/0927/6ff3db61",
+      "core/0927/24e31da7",
+      "core/0927/d7979f08",
+      "core/1092/21ff2b82",
+      "core/1111/f5534615",
+      "story/0120/58371252",
+      "story/0716/c0ec8025",
+      "story/0716/57ae2905",
+      "story/0716/f0e36150",
+      "story/0716/6b282a23",
+      "story/0716/a65b0bee",
+      "story/0716/4bdbabf6",
+      "story/0716/b00417a7",
+      "story/0716/140eff9a",
+      "story/1016/27e3a79e"
+    ],
+    "reason": "英语场景中的有效命中属于帮派全名、零食名或歌手姓名。西语形容词及模仿西语口吻的插话不单列。"
+  },
+  "hombre": {
+    "records": [
+      "core/0630/d28116b2",
+      "core/0637/291af47a",
+      "core/0898/bdf24c6d",
+      "core/0898/91cc16aa",
+      "core/0898/8ac4944c",
+      "core/0898/af0eeadc",
+      "core/1092/ce004cc3",
+      "core/1092/4e40f543",
+      "core/1092/622d4c06",
+      "core/1092/8cd7f847",
+      "story/0104/7e7467d1",
+      "story/0126/488e3309",
+      "story/0143/e35918cc",
+      "story/0162/d6548aab",
+      "story/0329/9bf2aeca",
+      "story/0340/c434e7d6",
+      "story/0347/84d533b3",
+      "story/0373/9399fa55",
+      "story/0479/bb9edc1e",
+      "story/0570/0db6a2bc",
+      "story/0604/d8fab3ff"
+    ],
+    "reason": "hombre 是西班牙语称呼「老兄、哥们儿」。英语对白中也有人借用这个称呼，另见西语整句及西语作品标题。"
+  },
+  "ing": {
+    "records": [
+      "core/0898/5e48e3f9"
+    ],
+    "reason": "唯一命中来自 mother****ing 的遮字词尾，不能当作独立词条。"
+  },
+  "jane": {
+    "records": [
+      "core/0299/b2e9c1e5",
+      "core/0898/ff780365",
+      "core/0898/7aa539cb",
+      "story/0351/e6ec41de",
+      "story/0351/b7aec1c5",
+      "story/0351/8070c2fa",
+      "story/0351/e8334b2d",
+      "story/0351/0ed70e2e",
+      "story/0351/65fe4fc4",
+      "story/0351/5bb01523",
+      "story/0351/ad40204b",
+      "story/0351/830c204f",
+      "story/0351/7721e92d",
+      "story/0351/0679af5f",
+      "story/0351/87a7b6a9"
+    ],
+    "reason": "15 条记录均属于 Mary Jane：抽大麻、留下买大麻的钱，或与维切酒并提。俚语义归整个搭配，未见独立的 Jane 人名或大麻义。"
+  },
+  "joven": {
+    "records": [
+      "core/0898/7928834d",
+      "core/0898/3ef20279",
+      "core/0898/2ac27d49",
+      "core/0898/195e83a7",
+      "core/0898/b8d6daa2",
+      "core/0898/991f36d6",
+      "story/0329/9324cabb",
+      "story/0356/95b70c59",
+      "story/0356/000798b0",
+      "story/0356/6db32e35",
+      "story/0361/f6e0ce69",
+      "story/0361/ecdfa734",
+      "story/0361/f21ebe43",
+      "story/0401/275dd914"
+    ],
+    "reason": "在英语对白和路牌里只指青年大道，单说 Joven 也是道路简称。按实际出现的 El Joven Boulevard 和 El Joven Blvd 收录。"
+  },
+  "kap": {
+    "records": [
+      "core/0212/b15e251b",
+      "core/0212/3edf8d1b"
+    ],
+    "reason": "只见于海地克里奥尔语问候 Sak kap fèt，其中一条还夹有西语问候。"
+  },
+  "ke": {
+    "records": [
+      "core/0953/b3d4e008",
+      "core/1092/8acd94ee",
+      "core/1092/9a0794cc"
+    ],
+    "reason": "英语帖中的 ke 是 D*ke 的遮字词尾。其余命中是西语聊天拼写，均不单列。"
+  },
+  "lickety": {
+    "records": [
+      "core/0075/f8f09bc3",
+      "core/0219/a5e77ee2",
+      "core/0898/1df1c1ea",
+      "core/0898/d98d7d51",
+      "story/0073/27ea237c",
+      "story/0073/837bc39e",
+      "story/0073/19f78797",
+      "story/0073/ca37d115",
+      "story/0895/bb820238"
+    ],
+    "reason": "只见于 lickety split（飞快地／比里甜冰淇淋店）及押韵改说的 lickety and splitety。未见可独立使用的 lickety。"
+  },
+  "marabunta": {
+    "records": [
+      "core/0898/c3616486",
+      "core/0898/fc01dbb2",
+      "core/0898/23bfa899",
+      "core/0927/0590676e",
+      "core/0927/686bac50",
+      "core/0927/ffb3151d",
+      "core/0927/6ff3db61",
+      "core/0927/24e31da7",
+      "core/0927/d7979f08",
+      "story/0716/c0ec8025",
+      "story/0716/57ae2905",
+      "story/0716/f0e36150",
+      "story/0716/6b282a23",
+      "story/0716/a65b0bee",
+      "story/0716/4bdbabf6",
+      "story/0716/b00417a7",
+      "story/0716/140eff9a",
+      "story/0769/74df12d2",
+      "story/0769/2e8eb2c9"
+    ],
+    "reason": "17 条英语对白或界面记录都使用完整帮名 Marabunta Grande。另两条同文字幕中的 La Marabunta 是西语称呼，说话人随即改口用 M7。按完整帮名和英语简称收录。"
+  },
+  "nie": {
+    "records": [
+      "core/0372/7b3d1350",
+      "core/0372/d4c95506",
+      "core/0372/7b3d36ad",
+      "core/0372/755cd81a",
+      "core/0372/4331a816",
+      "core/0372/33bfe94c",
+      "core/0372/985ffb20",
+      "core/0372/97df2be4",
+      "core/0372/b3b77c8c",
+      "core/0372/306ebf06",
+      "core/0372/55a83f99",
+      "core/0406/d4d0bdab"
+    ],
+    "reason": "只在口头禅 Null nie 中出现，按整句收录。"
+  },
+  "pou": {
+    "records": [
+      "core/1092/2808c1a4",
+      "core/1111/316a03ca"
+    ],
+    "reason": "帖子把 Pou 与 drip、drops 并列，简中整句作“滴滴，答答”，不足以确定 Pou 的独立英语义。另一次是外语曲名。"
+  },
+  "puerto": {
+    "records": [
+      "core/0315/16f56c47",
+      "core/0461/b5b00e35",
+      "core/0461/047d98b4",
+      "core/0531/094f1852",
+      "core/0907/9f495822",
+      "core/1111/0133c273",
+      "core/1111/d102b61a",
+      "story/0103/8cc47960",
+      "story/0175/1237946e",
+      "story/0345/dbc4db76",
+      "story/0391/7d5d4e7a",
+      "story/0567/d78a4cce",
+      "story/0567/3dfa75e8",
+      "story/0567/419cb6fe",
+      "story/0567/3c0bca31",
+      "story/1053/6cef618d",
+      "story/1053/587da223",
+      "story/1053/24442b41",
+      "story/1053/6b8de55a",
+      "story/1053/9c9055e9"
+    ],
+    "reason": "只见于地名、由地名派生的称呼、服装标识及乐队名。英语中的波多黎各地名和居民称谓按 Puerto Rico、Puerto Rican 收录。"
+  },
+  "pw": {
+    "records": [
+      "story/0808/e539b2b4"
+    ],
+    "reason": "只有痛呼 Pw! Ow! 一例，简中把整串叫声合译成一句粗话，无法确认独立拼写或读音。"
+  },
+  "si": {
+    "records": [
+      "core/0025/25f20311",
+      "core/0056/429b229d",
+      "core/0090/01ff05e5",
+      "core/0090/6e40585f",
+      "core/0090/63a18976",
+      "core/0123/c704ec70",
+      "core/0125/9e6dd035",
+      "core/0125/f734b744",
+      "core/0136/f9789732",
+      "core/0136/3f5e1b5f",
+      "core/0145/8e17fa32",
+      "core/0151/a45972d9",
+      "core/0151/7f24a309",
+      "core/0151/1f83f645",
+      "core/0171/0f79b16f",
+      "core/0199/1ce694e2",
+      "core/0199/86603c92",
+      "core/0215/97a2eaed",
+      "core/0216/96a73850",
+      "core/0251/5308b05c",
+      "core/0261/d8d2b676",
+      "core/0289/97efe7ae",
+      "core/0319/4057a0bb",
+      "core/0319/e9d06222",
+      "core/0319/911b0472",
+      "core/0319/da30d346",
+      "core/0319/57a73da3",
+      "core/0366/b3da6417",
+      "core/0440/2381253c",
+      "core/0494/d9b5acce",
+      "core/0506/4dd38f19",
+      "core/0549/aef75e78",
+      "core/0558/0414e30e",
+      "core/0558/fe3d08bf",
+      "core/0558/65e7fc87",
+      "core/0898/0af5a5ea",
+      "core/0912/b3de2f82",
+      "core/0912/065939b9",
+      "core/0953/ccb7c0eb",
+      "core/0953/9b66ae67",
+      "core/0953/ef4256e2",
+      "core/1092/ed501f6b",
+      "core/1092/a92452d2",
+      "core/1092/30e8f88e",
+      "core/1092/1270fd3a",
+      "core/1092/b7116361",
+      "core/1092/88098bd5",
+      "core/1092/645d8dc3",
+      "core/1092/204dd6c3",
+      "core/1092/89c9f44a",
+      "core/1092/62f62af7",
+      "core/1092/e1fa4958",
+      "core/1092/eade5316",
+      "core/1092/9bc66944",
+      "core/1092/90fe938e",
+      "core/1092/87fed8a8",
+      "core/1092/856379e9",
+      "core/1092/2b639f4d",
+      "core/1092/9fabbec4",
+      "core/1111/2d768db3",
+      "core/1111/cf8aab93",
+      "story/0103/93db8980",
+      "story/0105/73702db5",
+      "story/0115/75eb370e",
+      "story/0327/f9bcf3c8",
+      "story/0327/4859a7a9",
+      "story/0327/cc542b9d",
+      "story/0327/9a67ff87",
+      "story/0329/c3473820",
+      "story/0394/e97ab252",
+      "story/0567/a6397954",
+      "story/0793/468820ce",
+      "story/0842/88754c19",
+      "story/0855/8ec4e261",
+      "story/0855/bd21058f",
+      "story/0855/2b51fe4b",
+      "story/0872/fcde2bbb",
+      "story/0932/7fc1eab1"
+    ],
+    "reason": "答话、确认时是省去重音的西语 sí，西语整句中另有表示“如果”的 si。拉丁语格言和曲名 Si Phan Don Lovers Rock 也含这串字母。逐处核对未见可单列的英语义。"
+  },
+  "sma": {
+    "records": [
+      "story/0878/68c8b55a"
+    ],
+    "reason": "对白在 sma… 中途打住并改问她在不在，英中上下文均未补出完整动词。"
+  },
+  "vai": {
+    "records": [
+      "story/0117/c311c734",
+      "story/0842/92884cb6"
+    ],
+    "reason": "两条都是意大利语命令，简中明确标明语种。"
+  },
+  "von": {
+    "records": [
+      "core/0898/fdd01817",
+      "core/0898/525951b6",
+      "core/0898/7af589e3",
+      "core/0898/98e7936c",
+      "core/0898/f2479465",
+      "story/1080/95b35602"
+    ],
+    "reason": "只见于姓氏组成部分。报道拼作 Von Crastenburg、von Boitzenburg，谈论养孩子开销的对白把前者拼作 Von Krastenburg。各按具体姓氏和原拼写理解。"
+  },
+  "wai": {
+    "records": [
+      "story/1016/e4ac0bee"
+    ],
+    "reason": "说话人以 Wai… 起头后改口 Hey，译文是“喂……嘿”，没有完整的独立词义。"
+  },
+  "wel": {
+    "records": [
+      "core/0132/5c0fc47d"
+    ],
+    "reason": "Wel,l 是 well 中间误插逗号的字幕，wel 不是独立用词。"
+  },
+  "xs": {
+    "records": [
+      "core/0898/16186345",
+      "core/0898/c089ce72",
+      "core/0898/fba30fb1",
+      "core/0898/57c3b980",
+      "core/0922/87a27c3b",
+      "core/0924/a0b61535",
+      "core/0924/b242384d",
+      "core/0924/840a5bde",
+      "core/0924/4464820b",
+      "core/0924/f739da75",
+      "core/0924/cef4f1b2"
+    ],
+    "reason": "所有出处都是车型 Chavos XS 及其衍生赛事名。未检出独立尺码或其他缩写义，已收完整车型名。"
+  },
+  "ze": {
+    "records": [
+      "story/0375/8e16e41b"
+    ],
+    "reason": "对白只说了 Ze… 就改口问 seriously?，简中对应“零……”。未说完的 zero 无独立词义。"
+  }
+}

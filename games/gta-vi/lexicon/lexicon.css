@@ -1,0 +1,60 @@
+.lex-filters { border-top: 2px solid var(--sea); padding-top: 18px; }
+.lex-filters input { width: min(21rem, 100%); }
+.lex-bar, .lex-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.lex-bar { justify-content: space-between; margin: 20px 0 12px; color: var(--muted); }
+.lex-entry { border-top: 1px solid var(--rule); }
+.lex-entry summary { display: grid; grid-template-columns: minmax(9rem, 1fr) auto minmax(0, 2.2fr) auto; align-items: baseline; gap: 14px; padding: 12px 4px; cursor: pointer; list-style: none; }
+.lex-rated-title { display:flex; align-items:center; flex-wrap:wrap; gap: .5rem 1.2rem; }
+.lex-entry summary::-webkit-details-marker { display: none; }
+.lex-entry summary::after { content: "+"; color: var(--accent); }
+.lex-entry[open] summary::after { content: "−"; }
+:root[data-dark] .lex-entry > summary { padding-inline:10px; }
+:root[data-dark] .lex-entry > summary:hover { background:var(--night-hover); }
+:root[data-dark] .lex-entry[open] > summary { background:var(--night-selected); box-shadow:var(--night-selection-mark); }
+.lex-entry summary strong { font: 1.45rem var(--daily-reading-sans); letter-spacing: var(--daily-headword-spacing); overflow-wrap: anywhere; }
+.lex-headword .ipa { display: block; color: var(--muted); font: .9375rem/1.5 var(--daily-ipa-sans); overflow-wrap: anywhere; }
+.lex-gloss { overflow-wrap: anywhere; color: var(--muted); font-size: .9rem; }
+.lex-detail { max-width: 55rem; padding: 2px 12px 18px; line-height: 1.65; overflow-wrap: anywhere; }
+.lex-detail p { margin: 6px 0; }
+.lex-detail .example, .lex-quiz .example, #question { font: var(--daily-example-font); }
+.lex-detail .source { margin: 8px 0; }
+.lex-detail p.source { display: block; }
+.game-source { margin-top: 1.25rem; border-top: 1px solid var(--rule); }
+.game-source h3 { margin: 1rem 0 .25rem; }
+.source-group { margin: 1.25rem 0; scroll-margin-top: 1rem; }
+.source-group h4 { margin: 0; color: var(--sea); }
+.source-group :is(gta-source-record, .source-record) { display: block; min-height: 5rem; padding: .8rem 0; border-top: 1px solid var(--rule); }
+.source-group .source { display: block; margin: .35rem 0 0; }
+.source-jumps, .source-pages { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+.source-pages span { color: var(--muted); margin-right: .5rem; }
+.source-pages button:disabled { opacity: .5; cursor: default; }
+.source-jump-page { display: inline-flex; align-items: center; gap: .4rem; }
+.source-jump-page input { width: 4.6rem; min-height: 2rem; }
+.lex-pages { gap: .4rem; font-variant-numeric: tabular-nums; }
+.lex-pages[hidden] { display: none; }
+.lex-pages label { display: inline-flex; align-items: center; gap: .4rem; margin-right: .4rem; }
+.lex-pages :is(select, input) { min-height: 2.25rem; padding: .2rem .45rem; border: 1px solid var(--night-control-line,var(--rule)); border-radius: .3rem; background: var(--night-panel,var(--paper)); color: inherit; font: inherit; }
+.lex-pages select { cursor: pointer; }
+#shelf > .lex-pages { justify-content: center; margin: 20px 0; }
+.lex-sources { border-top: 1px solid var(--rule); padding: 12px 0; line-height: 1.65; }
+.lex-sources summary { cursor: pointer; }
+.lex-sources p { margin: 9px 0; max-width: 65rem; font-size: .9rem; }
+.lex-quiz { padding: 18px; margin: 12px 0; background: var(--pale); }
+.lex-quiz .answers, .lex-quiz .actions { margin: 12px 0; }
+.lex-quiz button:disabled, .lex-pages button:disabled { opacity: .65; cursor: default; }
+:root[data-dark] .lex-quiz .answers :is(.right,.wrong) { opacity:1; }
+@media (max-width: 600px) {
+    .lex-entry summary { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 8px; }
+    .lex-gloss { grid-column: 1 / 3; grid-row: 2; }
+    .lex-entry summary::after { grid-column: 3; grid-row: 1 / 3; }
+    .lex-filters label:first-child, .lex-filters input { width: 100%; }
+}
+.guide-back { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; margin-top: 16px; border: 1px solid var(--rule); text-decoration: none; }
+.guide-back:hover, .guide-back:focus-visible { background: var(--pale); }
+#catalogue[data-view="quiz"] > :not(#quiz-panel),
+#catalogue[data-view="entry"] > :not(#entry-panel),
+main:has(#catalogue[data-view]) > .guide-title { display: none; }
+#entry-panel, #catalogue[data-view="quiz"] #quiz-panel { max-width: 52rem; margin: 24px auto; }
+#entry-panel .lex-detail { padding-left: 0; }
+#entry-panel h1 { font: clamp(2.8rem,5.6vw,5.8rem)/1.06 var(--daily-reading-sans); letter-spacing: var(--daily-headword-spacing); overflow-wrap: anywhere; }
+#entry-panel .definition { font-size: 1.1rem; line-height: 1.65; }
