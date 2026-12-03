@@ -1329,7 +1329,7 @@ document.currentScript.records = {
 ["powerstation rd"]:"[\"Powerstation Rd\",\"ˈpaʊɚsteɪʃən roʊd\",[[[\"gta\"],\"电站路，游戏路牌上的道路名。\"]],[[\"gta\",1,42464,\"\",2,\"powerstation rd\"]],0]",
 ["praxis"]:"[\"praxis\",\"ˈpræksɪs\",[[[\"gta\"],\"n. 习惯, 惯例, 练习, 习题\"]],[[\"gta\",1,42475,\"\",1,\"praxis\"]],0]",
 ["pre-loved utility cargos"]:"[\"Pre-Loved Utility Cargos\",\"ˌpriˈlʌvd juˈtɪləti ˈkɑrɡoʊz\",[[[\"gta\"],\"旧爱多功能工装裤。服装目录中的二手款式名。\"]],[[\"gta\",1,42484,\"\",2,\"pre-loved utility cargos\"]],0]",
-["preggers"]:"[\"preggers\",\"ˈprɛɡɚz\",[[[\"gta\"],\"a. <英俚>怀孕的,怀胎的\"]],[[\"gta\",1,42504,\"\",2,\"preggers\"]],1]",
+["preggers"]:"[\"preggers\",\"ˈprɛɡɚz\",[[[\"gta\"],\"口语，怀孕了、有身孕。说话人怀疑对方的肚子是装的，wasn’t even really preggers 就是“根本没真的怀孕”。\"]],[[\"gta\",1,42504,\"\",2,\"preggers\"]],1]",
 ["premium's"]:"[\"premium's\",\"ˈprimiəmz\",[[[\"gta\"],\"premium 加 's，可表示所属（……的），也可连写 premium is 或 premium has。 premium：n. 额外补贴, 奖金, 奖赏, 保险费\"]],[[\"gta\",1,42512,\"\",1,\"premium's\"]],0]",
 ["probes"]:"[\"probes\",\"proʊbz\",[[[\"gta\"],\"n. 探针; 探索; 探头; 探测仪 / v. 探索, 用探针（或探测器等）探查, 探测; 盘问; （用试探性袭击等）侦察（敌情）; 用尖物刺穿（物件） / probe 的复数、第三人称单数（探索、调查、探针、探测器、用探针探测）\"]],[[\"gta\",1,42574,\"\",2,\"probes\"]],0]",
 ["product test"]:"[\"product test\",\"ˈprɑdəkt tɛst\",[[[\"gta\"],\"[经] 产品测验\"]],[[\"gta\",1,42585,\"\",1,\"product test\"]],0]",

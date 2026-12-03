@@ -608,7 +608,7 @@ document.currentScript.records = {
 ["assign"]:"[\"assign\",\"əˈsaɪn\",[[[\"gta\",\"disco-elysium\",\"the-sims\"],\"vt. 分配, 指派, 赋值\"]],[[\"gta\",4,18444,\"\",2,\"assign\"],[\"disco-elysium\",14,5242,\"\",1],[\"the-sims\",102,2577,\"\",1]],0]",
 ["at the hands of"]:"[\"at the hands of\",\"æt ðə hændz ʌv, æt ðʌ hændz ʌv\",[[[\"gta\",\"disco-elysium\",\"the-sims\"],\"在…的手中\"]],[[\"gta\",4,18454,\"\",2,\"at the hands of\"],[\"disco-elysium\",1,20133,\"\",1],[\"the-sims\",1,28523,\"\",1]],0]",
 ["base rate"]:"[\"base rate\",\"beɪs reɪt\",[[[\"gta\"],\"n. 基本利率；基础比率；保证工资\"]],[[\"gta\",4,18501,\"\",2,\"base rate\"]],0]",
-["batter up"]:"[\"batter up\",\"ˈbætɚ ʌp\",[[[\"gta\"],\"毁坏,撞坏\"]],[[\"gta\",4,18505,\"\",1,\"batter up\"]],0]",
+["batter up"]:"[\"batter up\",\"ˈbætɚ ʌp\",[[[\"gta\"],\"棒球场上招呼下一位击球手就位。对白也借这声喊叫人准备上场、动手，或在挥棒前挑衅对方。\"]],[[\"gta\",4,18505,\"\",1,\"batter up\"]],0]",
 ["born and bred"]:"[\"born and bred\",\"bɔrn ænd brɛd\",[[[\"gta\",\"cyberpunk-2077\"],\"在…生长大的，地地道道的，…本地的\"]],[[\"gta\",4,18597,\"\",3,\"born and bred\"],[\"cyberpunk-2077\",4,8477,\"\",1]],0]",
 ["breakout"]:"[\"breakout\",\"ˈbreɪˌkaʊt\",[[[\"gta\",\"the-sims\"],\"n. 爆发, 越狱, 突围\"]],[[\"gta\",4,18607,\"\",3,\"breakout\"],[\"the-sims\",2,23970,\"\",1]],0]",
 ["bring along"]:"[\"bring along\",\"brɪŋ əˈlɔŋ\",[[[\"gta\",\"the-sims\"],\"带来,随身携带\"]],[[\"gta\",4,18615,\"\",1,\"bring along\"],[\"the-sims\",2,23984,\"\",1]],0]",

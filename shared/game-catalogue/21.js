@@ -2040,7 +2040,7 @@ document.currentScript.records = {
 ["pries"]:"[\"Pries\",\"praɪz\",[[[\"the-sims\"],\"游戏中的姓氏「Pries」，见于Erwin Pries。\"]],[[\"the-sims\",1,34868,\"角色与家谱\",2]],0]",
 ["qatar"]:"[\"Qatar\",\"kəˈtɑr\",[[[\"the-sims\"],\"卡塔尔。游戏英文文本表中的地名。\"]],[[\"the-sims\",1,35003,\"国家与地区名称\",1]],0]",
 ["rahmi"]:"[\"Rahmi\",\"ˈrɑmi\",[[[\"the-sims\"],\"游戏中的名字「Rahmi」，见于Rahmi Watson。\"]],[[\"the-sims\",1,35058,\"角色与家谱\",2]],0]",
-["rams"]:"[\"rams\",\"ræmz\",[[[\"the-sims\"],\"abbr. 可靠性、可用性、可维护性和安全性（Reliability, Availability, Maintainability, and Safety）；随机存取测量系统（Random Access Measurement System）；地区性自动化管理系统（Random Access Measurement System） / ram 的复数、第三人称单数（公羊、撞锤、猛击、撞、填塞、反复灌输）\"]],[[\"the-sims\",1,35076,\"\",1]],0]",
+["rams"]:"[\"rams\",\"ræmz\",[[[\"the-sims\"],\"作动词是 ram 的第三人称单数。竞速中 rams someone off the track 指把对手撞出赛道。作名词是 ram 的复数，指羊群里的公羊。\"]],[[\"the-sims\",1,35076,\"\",1]],0]",
 ["renounced"]:"[\"renounced\",\"rɪˈnaʊnst\",[[[\"the-sims\"],\"v. 声明放弃; 宣布放弃; 宣布与…决裂; 宣布摒弃 / renounce 的过去式、过去分词（拒绝、放弃、否认、垫牌、声明放弃权利）\"]],[[\"the-sims\",1,35250,\"\",1]],0]",
 ["run away with me"]:"[\"Run Away With Me\",\"rʌn əˈweɪ wɪð mi\",[[[\"the-sims\"],\"游戏音乐中的曲名《Run Away With Me》。\"]],[[\"the-sims\",1,35495,\"音乐作品与署名\",1]],0]",
 ["savan"]:"[\"Savan\",\"ˈsævæn\",[[[\"the-sims\"],\"游戏音乐中的创作署名「Savan Kotecha」中的名字成分。\"]],[[\"the-sims\",1,35593,\"音乐作品与署名\",1]],0]",

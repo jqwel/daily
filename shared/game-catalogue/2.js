@@ -1269,7 +1269,7 @@ document.currentScript.records = {
 ["lessen"]:"[\"lessen\",\"ˈlɛsən\",[[[\"gta\",\"the-sims\"],\"vt. 减少, 缩小, 减轻 / vi. 变小\"]],[[\"gta\",1,40192,\"\",2,\"lessen\"],[\"the-sims\",7,15040,\"\",1]],0]",
 ["lexa"]:"[\"Lexa\",\"ˈlɛksə\",[[[\"gta\"],\"莱克莎\"]],[[\"gta\",1,40213,\"\",1,\"lexa\"]],0]",
 ["light's"]:"[\"light's\",\"laɪts\",[[[\"gta\"],\"light 加 's，可表示所属（……的），也可连写 light is 或 light has。 light：n. 光, 光亮, 灯, 日光, 发光体, 光源, 杰出人物, 火花, 眼光 / a. 轻的, 少量的, 轻微的, 轻快的, 轻浮的, 明亮的, 淡色的, 容易的 / vt. 点燃, 照亮\"]],[[\"gta\",1,40258,\"\",1,\"light's\"]],0]",
-["like a shot"]:"[\"like a shot\",\"laɪk ə ʃɑt, laɪk eɪ ʃɑt\",[[[\"gta\",\"the-sims\"],\"飞快地, 立刻\"]],[[\"gta\",1,40267,\"\",1,\"like a shot\"],[\"the-sims\",2,25771,\"\",1]],0]",
+["like a shot"]:"[\"like a shot\",\"laɪk ə ʃɑt, laɪk eɪ ʃɑt\",[[[\"the-sims\"],\"形容动作极快，马上、一下子。takes off like a shot 指人一下子就冲了出去。用法例句 Would you like a shot of tequila? 则是在问“想来一小杯龙舌兰酒吗？”\"],[[\"gta\"],\"在 you need like a shot of consciousness 里，like 是口语插入语，a shot of consciousness 把提神醒脑比作打一针。\"]],[[\"gta\",1,40267,\"\",1,\"like a shot\"],[\"the-sims\",2,25771,\"\",1]],0]",
 ["limping"]:"[\"limping\",\"ˈlɪmpɪŋ\",[[[\"gta\",\"disco-elysium\"],\"[医] 跛行 / limp 的现在分词（跛行）\"]],[[\"gta\",1,40291,\"\",1,\"limping\"],[\"disco-elysium\",12,6005,\"\",1]],0]",
 ["little's"]:"[\"little's\",\"ˈlɪtəlz\",[[[\"gta\"],\"little 加 's，可表示所属（……的），也可连写 little is 或 little has。 little：n. 一点点, 少许, 一会儿, 短时间 / a. 小的, 很少的, 幼小的, 琐碎的, 短暂的, 矮小的 / adv. 很少, 稍微, 完全不\"]],[[\"gta\",1,40328,\"\",2,\"little's\"]],0]",
 ["live well"]:"[\"live well\",\"laɪv wɛl\",[[[\"gta\"],\"过得好\"]],[[\"gta\",1,40334,\"\",1,\"live well\"]],0]",

@@ -220,7 +220,8 @@
   ],
   "like": [
     [["gta","cyberpunk-2077","the-sims","disco-elysium"],"喜欢、中意；would like 表示想要。作介词指「像……、和……一样」，如 people like you。也可形容相似或同类的事物。"],
-    [["cyberpunk-2077"],"sound like 后可接一句话，表示「听起来好像……」。"]
+    [["cyberpunk-2077"],"sound like 后可接一句话，表示「听起来好像……」。"],
+    [["gta"],"口语里 like 也常插在句中，表示“大概”“怎么说呢”或稍作停顿。"]
   ],
   "got": [
     [["gta","cyberpunk-2077","the-sims","disco-elysium"],"get 的过去式或过去分词，表示得到、获得、变成或抵达。got the job 是得到了那份工作，got home 是到家了。"],
@@ -1072,5 +1073,124 @@
   "need": [
     [["gta","cyberpunk-2077","disco-elysium","the-sims"],"需要、有必要。作名词指需求、欠缺，或需要帮助的处境。need attention 是需要关爱，people in need 是有困难的人。"],
     [["the-sims"],"也指模拟市民的需求指标，如精力需求（Energy Need）。"]
+  ],
+  "battering ram": [
+    [["disco-elysium"],"撞锤；警方用来撞开门的破门锤。警察行话 big red key（“大红钥匙”）指的就是它。书店那句把挺肩撞门的人比作撞锤，游戏简中两处都译作“攻城槌”。"]
+  ],
+  "battering": [
+    [["disco-elysium"],"batter 的现在分词，指连续猛击。battering ram 是用来撞破障碍的撞锤。例句中眨动睫毛的惯用说法是 bat one’s eyelashes，原句写作 battering。"]
+  ],
+  "batter": [
+    [["gta","the-sims"],"名词：面糊，用来烘焙或包裹食物再油炸；也指棒球、板球的击球手。作动词可指连续猛击，也可指给食物裹面糊。"],
+    [["gta"],"bonding batter 是角色给一团用来诱鱼的鱼杂起的绰号，游戏简中译作“情谊糊糊”。"]
+  ],
+  "batter up": [
+    [["gta"],"棒球场上招呼下一位击球手就位。对白也借这声喊叫人准备上场、动手，或在挥棒前挑衅对方。"]
+  ],
+  "battered": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"batter 的过去式或过去分词。人挨了打会遍体鳞伤，也可比喻饱受打击；形容汽车、门、硬币或建筑时指残破、磨损。例句中的 battered old car 就是一辆破旧的汽车。"],
+    [["cyberpunk-2077"],"battered her with questions 指接连发问，追着她问个不停。"]
+  ],
+  "ram": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"公羊；撞锤。作动词指猛撞、撞开，或把东西用力塞入。ram an idea down someone’s throat 比喻硬把想法强加给人。大写 RAM 是 random-access memory（随机存取存储器）的缩写，通常称“内存”。"],
+    [["gta"],"追车时还可作名词，指一次撞击。Ram Skull 是公羊头骨。"],
+    [["the-sims"],"ECC RAM 是能检测并纠正错误的内存。火箭说明中的 Ram Filtration 指收集太空气体的冲压过滤技术；家具说明拿 ram 和 rambunctious（爱闹腾的）拼作 ram-bunctious，借公羊的名字形容小羊顽皮好动。"],
+    [["disco-elysium"],"ram the door down 是撞开门，ram into the sandwich 形容使劲一口咬下去。“Suliram, suliram, ram, ram”则是洗衣妇哼唱摇篮曲时反复唱的音节。"]
+  ],
+  "rams": [
+    [["the-sims"],"作动词是 ram 的第三人称单数。竞速中 rams someone off the track 指把对手撞出赛道。作名词是 ram 的复数，指羊群里的公羊。"]
+  ],
+  "ramming": [
+    [["gta","cyberpunk-2077"],"ram 的现在分词，指猛撞、撞开。ramming through the gates 指强行撞开大门。"],
+    [["gta"],"ram ideas down someone’s throat 指硬把想法灌输给人、强迫人接受。"]
+  ],
+  "rammed": [
+    [["gta","cyberpunk-2077"],"ram 的过去式和过去分词。车辆 rammed into 或 rammed through 某物，是猛撞上去或径直撞穿；也可指把东西狠狠地塞进去。"],
+    [["cyberpunk-2077"],"rammed the bill through committee 指强行促使委员会通过法案。"]
+  ],
+  "rambunctious": [
+    [["the-sims"],"精力旺盛、爱闹腾的，常形容孩子。小羊椅的说明把它写成 ram-bunctious，借 ram（公羊）开玩笑。"]
+  ],
+  "come in for": [
+    [["gta"],"come in for criticism 等搭配指招致批评或受到某种对待。Come in for a second 和例句中的 for a few minutes 都指进来待一会儿，for 表示时长。came in for a coffee 则是进来喝杯咖啡，for 引出目的。"]
+  ],
+  "come in": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"进来、进入；消息、订单或款项传来、送达。比赛中 come in last 是得最后一名；无线电里呼叫 Come in! 是请对方应答。也可指流行起来、当选。"]
+  ],
+  "coming in": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"come in 的进行形式。人正往里来，风正从外面吹进来，消息或订单正陆续传来。coming in for this 可指专为某事赶来。"]
+  ],
+  "preggers": [
+    [["gta"],"口语，怀孕了、有身孕。说话人怀疑对方的肚子是装的，wasn’t even really preggers 就是“根本没真的怀孕”。"]
+  ],
+  "pregnant": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"怀孕的、有身孕的，也用于动物。get pregnant 是怀孕，get someone pregnant 是使对方怀孕。"],
+    [["disco-elysium"],"pregnant with 也可表示充满、孕育着。小屋里充满痛苦和恐惧的尖叫；鼓起的肚子则像孕育着什么东西。"]
+  ],
+  "pregnancy": [
+    [["gta","the-sims"],"怀孕、妊娠，也指从受孕到分娩的孕期。during pregnancy 是在孕期，pregnancy scare 指担心意外怀孕而受惊。"]
+  ],
+  "pregnancy test": [
+    [["the-sims"],"验孕、检查是否怀孕。take a pregnancy test 是做验孕检查。"]
+  ],
+  "impregnate": [
+    [["the-sims"],"使人或动物怀孕、使受孕。创建角色时指可以让其他模拟市民怀孕。"]
+  ],
+  "impregnated": [
+    [["gta","the-sims"],"impregnate 的过去式和过去分词。he’s impregnated someone 指他使对方怀了孕；got impregnated 和 be impregnated 指受孕。"]
+  ],
+  "scramble": [
+    [["gta","cyberpunk-2077","the-sims"],"匆忙行动，设法赶紧做成某事；手脚并用地攀爬。作及物动词可指搅乱思绪、干扰信号，也可指把蛋搅散炒熟。作名词可指一份炒蛋，也可指一场争抢。scramble for 指争相去抢，scramble to do something 指争分夺秒地设法做成某事。"],
+    [["gta"],"遇到警报时指紧急出动；用于战斗机时指紧急升空。Muck Scramble 是竞速活动“泥沼争霸”。scramble up the slope 是奋力冲上陡坡。"],
+    [["the-sims"],"Breakfast Scramble 是一道早餐炒蛋。任务让玩家 scramble 追踪系统或位置数据，指干扰监控、扰乱定位。"]
+  ],
+  "scramble up": [
+    [["gta"],"手脚并用地向上爬，也可指奋力冲上陡坡。游戏里要尽快登顶，例句里的徒步者则是在攀坡。"]
+  ],
+  "scrambling": [
+    [["gta","disco-elysium","the-sims"],"scramble 的现在分词。可以是手脚并用地攀爬，或为了赶上期限而匆忙行动。"],
+    [["gta"],"警察或守卫遇警后 scrambling 是紧急出动、仓促应对。"],
+    [["the-sims"],"Scrambling Keys 是切入系统时扰乱密钥的一种操作。"]
+  ],
+  "scrambles": [
+    [["gta","the-sims"],"scramble 的第三人称单数。scrambles up 是手脚并用地爬上去，scrambles about 是慌忙地四处爬动；scrambles your signals 指扰乱信号。也可作名词复数。"]
+  ],
+  "scrambled": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"scramble 的过去式和过去分词。形容蛋时指搅散炒熟的；形容思绪、文字、信号或电路时指被搅乱、看不懂或受干扰的。"],
+    [["the-sims"],"scrambled to do something 是慌忙去做某事。"],
+    [["gta"],"scrambled the whole base 指惊动整个基地，使守卫紧急出动。战斗机被 scrambled 则指奉命紧急升空。"]
+  ],
+  "scrambled eggs": [
+    [["gta","the-sims"],"炒鸡蛋、炒蛋，把蛋液一边加热一边搅动做成。Scrambled Eggs with Bacon 是培根炒蛋。"]
+  ],
+  "scrambler": [
+    [["gta"],"用法例句中指一辆越野摩托车。Scrambler 在游戏界面中译作“攀爬者”；普通名词也可指攀爬者或扰频器。"]
+  ],
+  "nat": [
+    [["gta"],"称呼人时，Nat 是 Natalie（娜塔莉）的昵称。重复说 nat nat 在几句对白里带贬意，游戏简中分别用了“小东西”“骚货”“疯子”等说法；nat-ish 那句则在说外表看起来有几分天然。界面另有单列的大写 NAT，英中均保留原拼写。"]
+  ],
+  "natty": [
+    [["gta"],"健身俚语，指不用药物辅助增肌、靠自然训练的人，或形容这种训练方式。大写 Natty 也用来叫人；Natty Bear 是热线留言中的昵称。"]
+  ],
+  "like a shot": [
+    [["the-sims"],"形容动作极快，马上、一下子。takes off like a shot 指人一下子就冲了出去。用法例句 Would you like a shot of tequila? 则是在问“想来一小杯龙舌兰酒吗？”"],
+    [["gta"],"在 you need like a shot of consciousness 里，like 是口语插入语，a shot of consciousness 把提神醒脑比作打一针。"]
+  ],
+  "a shot": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"一枪、一次射击；一针注射；一小杯烈酒；一次投篮或射门。give someone a shot 也可指给人一次尝试的机会。"]
+  ],
+  "a shot in the dark": [
+    [["cyberpunk-2077"],"字面是朝黑暗中开一枪；习语指没把握的猜测或尝试。"]
+  ],
+  "shot": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"n. 发射, 炮弹, 射击, 射手, 投篮, 射门, 子弹, 射程, 拍摄, 注射 / vt. 装弹, 使成颗粒状 / a. 杂色的, 交织着的, 渗透的, 点焊的, 破旧的 / shoot 的过去式、过去分词（射击、射中、损毁、拍摄、喷出、投射）"],
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"a shot of tequila 是一小杯龙舌兰酒；give someone a shot 指给人一次机会。"]
+  ],
+  "shots": [
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"shot 的复数，指枪声、射击或射出的弹丸。中四枪可以说 had four shots in his back。"],
+    [["gta","cyberpunk-2077","disco-elysium","the-sims"],"球场上指多次投篮或射门，call the shots 指发号施令、说了算。"]
+  ],
+  "take a shot": [
+    [["gta","disco-elysium","the-sims"],"可指开一枪、试一试或尝试投篮、射门；说到烈酒时，可指一口喝下一小杯。take a shot in the dark 作习语时指没把握地猜一下。"]
   ]
 }

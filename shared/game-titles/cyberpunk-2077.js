@@ -817,7 +817,7 @@ document.currentScript.records = [
 [48412,["a hard nut to crack","eɪ hɑrd nʌt tu kræk",[[["cyberpunk-2077"],"棘手的问题"]],[["cyberpunk-2077",1,15000,"",1]],0]],
 [48413,["a king's ransom","eɪ kɪŋz ˈrænsəm",[[["cyberpunk-2077"],"一笔巨款"]],[["cyberpunk-2077",1,15004,"",1]],0]],
 [48416,["a rescue party","eɪ ˈrɛskju ˈpɑrti",[[["cyberpunk-2077"],"抢救组"]],[["cyberpunk-2077",1,15014,"",1]],0]],
-[48419,["a shot in the dark","eɪ ʃɑt ɪn ðʌ dɑrk",[[["cyberpunk-2077"],"放黑枪;胡乱的猜测,瞎猜"]],[["cyberpunk-2077",1,15018,"",1]],0]],
+[48419,["a shot in the dark","eɪ ʃɑt ɪn ðʌ dɑrk",[[["cyberpunk-2077"],"字面是朝黑暗中开一枪；习语指没把握的猜测或尝试。"]],[["cyberpunk-2077",1,15018,"",1]],0]],
 [48420,["a sore spot","eɪ sɔr spɑt",[[["cyberpunk-2077"],"痛处,隐衷;要害"]],[["cyberpunk-2077",1,15020,"",1]],0]],
 [48422,["a square deal","eɪ skwɛr dil",[[["cyberpunk-2077"],"公平的对待"]],[["cyberpunk-2077",1,15022,"",1]],0]],
 [48425,["aaaaaaaaaaargh","ɑrɡ",[[["cyberpunk-2077"],"感叹词 argh 的拉长写法，表示一声喊叫。音标为常见英语读法的参考，重复字母表示拖长声音。"]],[["cyberpunk-2077",1,15031,"人物对白",1]],0]],

@@ -1710,7 +1710,7 @@ document.currentScript.records = {
 ["splatters"]:"[\"splatters\",\"ˈsplætɚz\",[[[\"disco-elysium\",\"the-sims\"],\"v. （使某物）溅泼 / splatter 的复数、第三人称单数（使水等飞溅、结结巴巴地讲、发溅泼声、说话结巴、飞溅）\"]],[[\"disco-elysium\",3,15133,\"\",1],[\"the-sims\",4,20231,\"\",1]],0]",
 ["travellers"]:"[\"travellers\",\"ˈtrævəlɚz\",[[[\"disco-elysium\"],\"n. 旅行者; 旅游者; 旅客; 游客 / traveller 的复数（旅行者）\"]],[[\"disco-elysium\",3,15345,\"\",1]],0]",
 ["adores"]:"[\"adores\",\"əˈdɔrz\",[[[\"disco-elysium\",\"the-sims\"],\"v. 爱慕, 崇拜; 非常喜欢 / adore 的第三人称单数（崇拜、爱慕、喜爱）\"]],[[\"disco-elysium\",2,15596,\"\",1],[\"the-sims\",10,12235,\"\",1]],0]",
-["battering ram"]:"[\"battering ram\",\"ˈbætərɪŋ ræm\",[[[\"disco-elysium\"],\"攻城槌\"]],[[\"disco-elysium\",2,15846,\"\",1]],0]",
+["battering ram"]:"[\"battering ram\",\"ˈbætərɪŋ ræm\",[[[\"disco-elysium\"],\"撞锤；警方用来撞开门的破门锤。警察行话 big red key（“大红钥匙”）指的就是它。书店那句把挺肩撞门的人比作撞锤，游戏简中两处都译作“攻城槌”。\"]],[[\"disco-elysium\",2,15846,\"\",1]],0]",
 ["clouded"]:"[\"clouded\",\"ˈklaʊdɪd\",[[[\"disco-elysium\",\"the-sims\"],\"a. 阴的, 有暗影的 / cloud 的过去式、过去分词（以云遮敝、笼罩、使黯然、乌云密布、阴沉）\"]],[[\"disco-elysium\",2,16185,\"\",1],[\"the-sims\",2,24215,\"\",1]],0]",
 ["codex urik"]:"[\"Codex Urik\",\"ˈkoʊdɛks ˈjʊrrɪk\",[[[\"disco-elysium\"],\"对白标签，游戏简中为「尤里克法典」。\"]],[[\"disco-elysium\",2,16198,\"\",3]],0]",
 ["corpuscle"]:"[\"corpuscle\",\"ˈkɔrpʌskəl\",[[[\"disco-elysium\"],\"微粒、粒子。\"]],[[\"disco-elysium\",2,16341,\"\",1]],0]",

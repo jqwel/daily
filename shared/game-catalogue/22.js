@@ -1731,7 +1731,7 @@ document.currentScript.records = {
 ["sept"]:"[\"sept\",\"sɛpt\",[[[\"disco-elysium\"],\"n. 氏族\"]],[[\"disco-elysium\",3,15012,\"\",1]],0]",
 ["superstate"]:"[\"SUPERSTATE\",\"ˈsupɚˌsteɪt\",[[[\"disco-elysium\"],\"超国家。\"]],[[\"disco-elysium\",3,15208,\"\",1]],0]",
 ["warm to"]:"[\"warm to\",\"wɔrm tu\",[[[\"disco-elysium\",\"the-sims\"],\"同情, 爱好\"]],[[\"disco-elysium\",3,15448,\"\",1],[\"the-sims\",1,37390,\"\",1]],0]",
-["battering"]:"[\"battering\",\"ˈbætərɪŋ\",[[[\"disco-elysium\"],\"[机] 打碎, 捶薄, 混合 / batter 的现在分词（连续猛打（尤其指妇女）、猛击）\"]],[[\"disco-elysium\",2,15845,\"\",1]],0]",
+["battering"]:"[\"battering\",\"ˈbætərɪŋ\",[[[\"disco-elysium\"],\"batter 的现在分词，指连续猛击。battering ram 是用来撞破障碍的撞锤。例句中眨动睫毛的惯用说法是 bat one’s eyelashes，原句写作 battering。\"]],[[\"disco-elysium\",2,15845,\"\",1]],0]",
 ["beer bottle"]:"[\"beer bottle\",\"bɪr ˈbɑtəl\",[[[\"disco-elysium\"],\"啤酒瓶\"]],[[\"disco-elysium\",2,15876,\"\",1]],0]",
 ["behaviours"]:"[\"behaviours\",\"bɪˈheɪvjɚz\",[[[\"disco-elysium\"],\"n. 行为, 举止 / behaviour 的复数（行为、举止）\"]],[[\"disco-elysium\",2,15883,\"\",1]],0]",
 ["belittling"]:"[\"belittling\",\"bɪˈlɪtəlɪŋ, bɪˈlɪtlɪŋ\",[[[\"disco-elysium\"],\"v. 使显得微小, 轻视, 贬低 / belittle 的现在分词（轻视、贬低）\"]],[[\"disco-elysium\",2,15887,\"\",1]],0]",
