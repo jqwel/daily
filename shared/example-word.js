@@ -30,27 +30,16 @@ const exampleWord = (() => {
         if (link.origin !== location.origin) { link.target="_blank"; link.rel="noopener noreferrer"; }
         return link;
     }
-    function sourceLine({label,credit,href,owners,scene},base) {
-        if (href) return sourceLink(label,href,base);
-        const source = element("small","","game-credit");
+    function gameTags({label,owners,scene},base,translation) {
+        const tags = [];
         for (const [id,key] of [...owners].sort(([a],[b])=>gameLibrary.priority(a)-gameLibrary.priority(b))) {
-            const link = element("a",gameWordProjects[id]);
-            link.href = new URL("games/all/index.html#entry="+encodeURIComponent(key),base);
-            link.dataset.lookupWord = key;
-            link.dataset.lookupProject = id;
-            if (source.childNodes.length) source.append("、");
-            source.append(link);
-        }
-        source.append(" · "+label);
-        if (credit) source.append(" · ",mergedGameWord.credit(credit));
-        if (scene) {
-            const [place,surface,origin,capture] = scene;
-            for (const text of [place,surface]) if (text) source.append(" · "+text);
-            for (const link of [origin,capture && ["游戏画面",capture]]) {
-                if (link) source.append(" · ",sourceLink(link[0],link[1],base));
+            const href = new URL("games/all/index.html#entry="+encodeURIComponent(key),base).href;
+            tags.push({id,href,lookupWord:key,description:label,translation});
+            if (scene) for (const ref of mergedGameWord.sceneSources(id,scene)) {
+                if (ref.href) tags.push({...ref,translation});
             }
         }
-        return source;
+        return tags;
     }
     async function sentence(id,word,base,retry) {
         const rows = await load(folder+"sentences-"+Math.floor(id/1024)+".js");
@@ -75,13 +64,16 @@ const exampleWord = (() => {
             if (sample.note?.[1]) addTranslation(sample.note[1],{...sample,label:sample.note[0],credit:null});
         }
         const content = document.createDocumentFragment();
-        const english = gameLexiconUI.markedText(samples[0].en,word);
-        if (translations.size>1) content.append(english);
+        mergedGameWord.bilingualText(content,samples[0].en,word,translations.keys());
+        const tags = [];
         for (const [zh,sources] of translations) {
-            for (const source of sources.values()) content.append(sourceLine(source,base));
-            if (translations.size===1) content.append(english);
-            if (zh) content.append(element("p",zh));
+            for (const source of sources.values()) {
+                if (source.href) content.append(sourceLink(source.label,source.href,base));
+                else tags.push(...gameTags(source,base,translations.size>1 ? zh : ""));
+                if (source.credit) content.append(mergedGameWord.credit(source.credit));
+            }
         }
+        mergedGameWord.prependSourceTags(content,tags);
         if (samples.length<refs.length) {
             const button=element("button","重新读取其余出处");
             button.onclick=retry;
@@ -103,7 +95,7 @@ const exampleWord = (() => {
         root.replaceChildren(header);
         if (ipa || game?.ipa) root.append(element("p","/"+(ipa || game.ipa)+"/","game-ipa"));
         const senses = new Set([extra,...(game?.senses || []).map(([,sense])=>sense)].filter(Boolean));
-        for (const sense of senses) root.append(element("p",sense,"game-meaning"));
+        for (const sense of senses) root.append(element("p",gameLexiconUI.formatMeaning(sense),"game-meaning"));
         if (wiki) {
             const source=element("a","中文维基词典 · 简体转写");
             source.href="https://zh.wiktionary.org/wiki/"+encodeURIComponent(wiki)+"#英语";

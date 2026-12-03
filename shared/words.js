@@ -129,6 +129,7 @@ const dailyWords = (() => {
         return /[^\x00-\x7f]/.test(normalized) ? normalized.normalize("NFKD").replace(/\p{M}/gu, "") : normalized;
     }
     function key(text) { return keyFromSpelling(spelling(text)); }
+    function sentenceText(text) { return text.normalize("NFC").trim().replace(/\s+/gu," "); }
     function gameBucket(word) {
         let bucket = 0;
         for (const ch of spelling(word)) bucket = (31 * bucket + ch.codePointAt(0)) % 256;
@@ -324,7 +325,10 @@ const dailyWords = (() => {
         }
         return el;
     }
-    return {root,load,isMobileDevice,translationLink,entryActions,key,keyFromSpelling, spelling, gameBucket, catalogueBucket, gameOwner, destinations, links, pick, question, remember, frequencyScale, frequencyBadge, showModal,showReader};
+    return {root,load,isMobileDevice,translationLink,entryActions,key,keyFromSpelling, spelling, sentenceText, gameBucket, catalogueBucket, gameOwner, destinations, links, pick, question, remember, frequencyScale, frequencyBadge, showModal,showReader};
 })();
 
-if (typeof module !== "undefined" && module.exports) module.exports.spelling = dailyWords.spelling;
+if (typeof module !== "undefined" && module.exports) {
+    module.exports.spelling = dailyWords.spelling;
+    module.exports.sentenceText = dailyWords.sentenceText;
+}

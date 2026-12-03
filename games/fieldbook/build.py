@@ -38,6 +38,11 @@ MASK = re.compile(r"<[^>]*>|\{[^}]*\}|\\[nrt]|\[[^\]]*\]")
 DEBUG = re.compile(r"\[db_db\]|\b(?:debug|placeholder|locstring|todo)\b", re.I)
 
 
+def display_text(original):
+    """Decode the visible English used by fieldbook records and sentence grouping."""
+    return html.unescape(re.sub(r"<[^>]*>", "", original))
+
+
 def matching_text(project, text):
     """Expose visible game text for matching while retaining the original source."""
     if project == "the-sims":
@@ -272,7 +277,7 @@ def build(project, source, language, meanings, examples, ipa):
             supplemental[rid] = [rid, original, zh or site_labels.get(rid,""), location, bool(zh)]
         if SPANISH_CAPTION.search(original):
             continue
-        original = html.unescape(re.sub(r"<[^>]*>", "", original))
+        original = display_text(original)
         # An interpolated Sim name can split two words that never form a phrase on screen.
         line = MASK.sub(";", matching_text(project, original)).strip()
         groups = blocks(line)

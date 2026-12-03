@@ -7,13 +7,35 @@ const gameLexiconUI = (() => {
         if (text !== undefined) node.textContent = text;
         return node;
     };
+    const part = String.raw`(?:n|v|vt|vi|a|adj|ad|adv|pron|prep|conj|art|det|num|interj|int|aux|modal|abbr|pl|vbl|phr|pref|suf|exclam|comb|na|un|ph)\.`;
+    const form = "(?:过去式|过去分词|现在分词|第三人称单数|复数形式|复数|比较级|最高级)";
+    const lemma = String.raw`[a-zA-Z][a-zA-Z'’-]*(?: +[a-zA-Z][a-zA-Z'’-]*)* *的 *`;
+    const grammar = "(?:" + part + "|" + lemma + form + ")";
+    const separator = new RegExp(String.raw`[ \t]+/[ \t]+(?=${grammar})|(?<=[。；;）)]) *(?=${grammar})`,"gu");
+    const parentheticForm = new RegExp("[（(] *("+lemma+form+"(?:[、和与及或]"+form+")*) *[）)](?=$|[。；;，,\\n])","gu");
+    const inlinePart = new RegExp("(?<=[\\p{Script=Han}]) +(?="+part+")","gu");
+    const pairedForms = new RegExp("("+lemma+")("+form+") *(、|和|与|及|或|, *) *("+form+")","gu");
+    const pairedParts = new RegExp("^("+part+") *(?:& *|和 *)?("+part+") *(.*)$","u");
+    function formatMeaning(text) {
+        // Only grammatical boundaries start a line. A slash inside a gloss or an English phrase stays intact.
+        const lines = text.replaceAll("　","\n").replace(separator,"\n").replace(inlinePart,"\n")
+            .replace(parentheticForm,(_,description)=>"\n"+description)
+            .replace(pairedForms,(phrase,base,first,join,second)=>{
+                if ((first==="过去式" && second==="过去分词") || (first==="过去分词" && second==="过去式")) return phrase;
+                return base+first+"\n"+(join==="或" ? "或 " : "")+base+second;
+            });
+        return lines.split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{
+            const pair=line.match(pairedParts);
+            return pair ? pair[1]+" "+pair[3]+"\n"+pair[2]+" "+pair[3] : line;
+        }).join("\n");
+    }
     function listEntry({key, title, ipa, gloss, stars, open, expand, toggle, select}) {
         const row = el("details","lex-entry"), summary = el("summary");
         row.dataset.word = key;
         const head = el("div","lex-headword"), word = el("strong","", title);
         word.lang = "en";
         head.append(word,el("small","ipa",ipa));
-        summary.append(head,stars,el("span","lex-gloss",gloss));
+        summary.append(head,stars,el("span","lex-gloss",formatMeaning(gloss)));
         row.append(summary);
         row.open = open;
         if (select) summary.addEventListener("click", () => { if (!row.open) select(); });
@@ -131,5 +153,5 @@ const gameLexiconUI = (() => {
         panel.append(credit);
         return panel;
     }
-    return {listEntry, pattern, markedText, sourcePages, appendPageControls, registerPanel, editorialRegisters};
+    return {listEntry, formatMeaning, pattern, markedText, sourcePages, appendPageControls, registerPanel, editorialRegisters};
 })();

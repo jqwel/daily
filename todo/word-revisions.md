@@ -8,10 +8,11 @@ AI 校对每一行时，先回查项目已收录的原形、变形（如复数�
 
 清单中的词及其相关词汇全部核验完毕后，由 AI 删除对应的清单行。只要还有待确认的用例，或相关词形尚未查完，就保留该行。
 
-## 待确认用例
-
-- `SuperCoochie`（GTA VI，`core/0219/7bf1f793`）。原句 “I ain't playing, goddammit! I'm 'bout to blow you a SuperCoochie right through yo' damn throat!” 同版简中译成要对方“吃枪子”。能确认这是开枪威胁，尚缺能说明这个临时造词具体指什么的对白或画面。
-
 ## 待校对词汇
-
-coochie
+battering ram
+ram
+come in for
+preggers
+scramble
+nat
+like a shot

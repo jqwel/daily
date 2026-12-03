@@ -84,7 +84,10 @@ python games/gta-vi/tools/build_evidence.py INPUT_DIR --local-copy
 python games/gta-vi/tools/verify_lexicon.py INPUT_DIR/en.tsv
 python games/gta-vi/tools/audit_meanings.py INPUT_DIR LOCAL_REPORT.tsv
 node shared/build-word-index.mjs
+python games/fieldbook/build_source_groups.py GAME_INPUTS INPUT_DIR
 ```
+
+`GAME_INPUTS` 指向其余三款游戏的固定语料目录。跨作品合并原文的规则与所需文件见[游戏词典重建说明](../../fieldbook/SOURCES.md#重建与验证)。
 
 音标生成器使用 `espeakng-loader==0.2.4`，语域释义生成器使用 `opencc-python-reimplemented==0.1.7`。两处 `--local-copy` 均可省略，仅生成公开索引。个人离线副本不纳入仓库。核验器逐项读取英中记录，检查来源、词形、完整双语记录、中文译文与说明、音标、俚义和本地副本。
 

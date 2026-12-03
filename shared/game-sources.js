@@ -33,7 +33,7 @@ const mergedGameSources = (() => {
         return pool.get(member.id);
     }
 
-    async function fieldbook(member,offset,limit,base,dialog,signal,samples) {
+    async function fieldbook(member,offsets,base,dialog,signal,samples) {
         const {frame,ready} = reader(member,base,dialog);
         await ready;
         signal.throwIfAborted();
@@ -43,7 +43,7 @@ const mergedGameSources = (() => {
                 clearTimeout(timer);
                 signal.removeEventListener("abort",abort);
                 channel.port1.close();
-                if (data?.records) resolve(data);
+                if (data?.records || data?.keys) resolve(data);
                 else reject(Error("出处读取失败"));
             }
             const abort = () => finish();
@@ -56,131 +56,212 @@ const mergedGameSources = (() => {
                 }
                 finish(event.data);
             };
-            frame.contentWindow.postMessage({type:"daily-game-sources",word:member.word,order:member.order,offset,limit,samples},
+            frame.contentWindow.postMessage({type:"daily-game-sources",word:member.word,order:member.order,offsets,samples},
                 location.protocol === "file:" ? "*" : location.origin,[channel.port2]);
         });
     }
 
-    function gtaReader(member,load,counts) {
-        let groups;
-        return async (offset,limit) => {
-            if (!groups) {
-                if (typeof gameExamples === "undefined") await load("games/gta-vi/lexicon/game-examples.js");
-                groups = await gameExamples.occurrences([member.recordKey,null,counts]);
+    function gtaFeed(member,load,counts) {
+        let pending;
+        async function locations() {
+            if (typeof gameExamples === "undefined") await load("games/gta-vi/lexicon/game-examples.js");
+            return pending ??= gameExamples.occurrences([member.recordKey,null,counts])
+                .then(groups=>groups.flatMap((group,channel)=>Array.from(group,offset=>[offset,channel])))
+                .catch(error=>{ pending=null; throw error; });
+        }
+        return {
+            keys:async ()=>(await locations()).map(([offset])=>offset),
+            async read(indices) {
+                const pairs=await locations();
+                return Promise.all(indices.map(async index=>{
+                    const [offset,channel]=pairs[index];
+                    try {
+                        const {id,en,zh,supplement}=await gameExamples.evidence(offset,channel);
+                        return {id,en,zh,label:"游戏简中",place:["对白","界面","游戏内社交","说话人名称"][channel],
+                            note:supplement && ["本站中文说明",supplement]};
+                    } catch { return null; }
+                }));
             }
-            const batch = [];
-            const total = groups.reduce((n,group)=>n+group.length,0);
-            let start = 0;
-            for (const [channel,group] of groups.entries()) {
-                for (let i=Math.max(0,offset-start); i<group.length && batch.length<limit; i++) {
-                    batch.push(gameExamples.evidence(group[i],channel).then(({en,zh,supplement})=>({
-                        en,zh,label:"游戏简中",place:["对白","界面","游戏内社交","说话人名称"][channel],
-                        note:supplement && ["本站中文说明",supplement]
-                    })));
-                }
-                start += group.length;
-            }
-            return {records:await Promise.all(batch),total};
         };
     }
 
-    // Seek into the interleaved records without allocating a list for a common word's entire corpus.
-    function pageRows(feeds,start,size) {
-        const max = Math.max(...feeds.map(feed=>feed.total));
-        const before = round=>feeds.reduce((n,feed)=>n+Math.min(round,feed.total),0);
-        let low = 0, high = max;
-        while (low < high) {
-            const mid = Math.ceil((low+high)/2);
-            if (before(mid) <= start) low = mid;
-            else high = mid-1;
+    function feedFor(member,evidence,examples,metadata,load,base,dialog,signal) {
+        const [,total]=metadata[member.id];
+        if (!total) {
+            const scenes=examples.filter(([ids,sample])=>ids.includes(member.id) && sample[0]==="游戏画面原文");
+            return {member,total:scenes.length,keys:()=>scenes.map(([,sample])=>sample[1]),
+                read:indices=>indices.map(i=>{
+                    const [,[label,en,zh,,,note,scene]]=scenes[i];
+                    return {en,zh,label,place:scene[0],note,scene};
+                })};
         }
-        let skip = start-before(low);
-        const rows = [];
-        for (let offset=low; offset<max && rows.length<size; offset++) {
-            for (const feed of feeds) {
-                if (offset>=feed.total) continue;
-                if (skip) { skip--; continue; }
-                rows.push({feed,offset});
-                if (rows.length===size) break;
-            }
-        }
-        return rows;
+        const refs=evidence[member.id];
+        if (member.id==="gta") return {member,total,...gtaFeed(member,load,refs)};
+        const samples=refs.map(([id,place,origin,i])=>{
+            const [,en,zh]=examples[i][1];
+            return [id,en,origin===null ? "" : zh,place,origin];
+        });
+        const request=indices=>fieldbook(member,indices,base,dialog,signal,samples);
+        return {member,total,keys:async ()=>total===1 && samples.length===1 ? [samples[0][0]] : (await request(null)).keys,
+            read:async indices=>{
+                const response=await request(indices);
+                if (response.total!==total) throw Error("出处版本不匹配");
+                return response.records;
+            }};
     }
 
-    function pages(root,members,evidence,examples,metadata,load,base,signal,renderRecord,renderScene) {
-        const dialog = root.closest("dialog, .lookup-page") || document, feeds = [];
-        for (const member of members) {
-            const [,total] = metadata[member.id];
-            if (!total) {
-                const local = examples.filter(([ids,sample])=>ids.includes(member.id) && sample[0]==="游戏画面原文");
-                if (local.length) feeds.push({member,total:local.length,local});
-                continue;
-            }
-            const refs = evidence[member.id];
-            const samples = member.id === "gta" ? [] : refs.map(([id,place,origin,i])=>{
-                const [,en,zh] = examples[i][1];
-                return [id,en,origin === null ? "" : zh,place,origin];
-            });
-            feeds.push({member,total,read:member.id==="gta" ? gtaReader(member,load,refs) :
-                (offset,limit)=>fieldbook(member,offset,limit,base,dialog,signal,samples)});
+    function shard(id,key) {
+        if (id==="gta") return Math.floor(key/1048576);
+        if (id==="missions") return 0;
+        let sum=0;
+        for (const letter of key) sum+=letter.codePointAt(0);
+        return sum%16;
+    }
+    async function groupNumbers(feed,keys,load) {
+        const buckets=new Map();
+        for (const key of keys) {
+            const bucket=shard(feed.member.id,key);
+            if (!buckets.has(bucket)) buckets.set(bucket,load("shared/game-source-groups/"+feed.member.id+"-"+bucket+".js"));
         }
+        const parts=new Map(await Promise.all([...buckets].map(async ([i,p])=>[i,await p])));
+        return keys.map(key=>{
+            const rows=parts.get(shard(feed.member.id,key));
+            if (Object.hasOwn(rows,key)) return rows[key];
+            // Two scene cards may cite the same on-screen text without a corpus record.
+            if (feed.member.id==="missions") return dailyWords.sentenceText(key);
+        });
+    }
+
+    // Interleave titles first. The first occurrence determines a sentence's position in every scope.
+    async function groupedRecords(feeds,load,usage) {
+        const total=feeds.reduce((n,feed)=>n+feed.total,0);
+        const overlaps=usage && await load("shared/game-source-groups/usage.js");
+        const matches=overlaps && Object.hasOwn(overlaps,usage.english) ? overlaps[usage.english] : [];
+        const numbers=await Promise.all(feeds.map(async feed=>{
+            const wanted=matches.filter(([id])=>id===feed.member.id).map(([,key])=>key);
+            if (total<=1 && !wanted.length) return [];
+            const keys=await feed.keys();
+            if (keys.length!==feed.total) throw Error("出处数量与索引不符");
+            if (wanted.some(key=>keys.includes(key))) usage.matched();
+            return total>1 ? groupNumbers(feed,keys,load) : [];
+        }));
+        const byNumber=new Map(), groups=[];
+        const last=Math.max(0,...feeds.map(feed=>feed.total));
+        for (let offset=0; offset<last; offset++) {
+            feeds.forEach((feed,index)=>{
+                if (offset>=feed.total) return;
+                const key=numbers[index]?.[offset];
+                let group=byNumber.get(key);
+                if (!group) {
+                    group=[];
+                    groups.push(group);
+                    if (key!==undefined) byNumber.set(key,group);
+                }
+                group.push({feed,offset});
+            });
+        }
+        return groups;
+    }
+
+    async function pages(root,members,evidence,examples,metadata,load,base,signal,renderGroup,usage) {
+        const dialog=root.closest("dialog, .lookup-page") || document;
+        const feeds=members.map(member=>feedFor(member,evidence,examples,metadata,load,base,dialog,signal))
+            .filter(feed=>feed.total);
         if (!feeds.length) return;
-        const total = feeds.reduce((sum,feed)=>sum+feed.total,0), perPage = 20;
-        const count = Math.ceil(total/perPage);
-        const heading = document.createElement("h3"), list = document.createElement("div");
-        const top = document.createElement("nav"), bottom = document.createElement("nav");
-        heading.textContent = "游戏出处 · "+total.toLocaleString("zh-CN")+" 条";
-        root.append(heading,top,list,bottom);
-        const stateKey = dialog===document ? "bookSourcePage" : "lookupSourcePage";
-        const identity = members.map(m=>m.id).join("/")+"|"+members[0].word;
-        let generation = 0;
+        const heading=document.createElement("h3");
+        heading.textContent="游戏出处";
+        const list=document.createElement("div"), top=document.createElement("nav"), bottom=document.createElement("nav");
+        root.replaceChildren(heading,top,list,bottom);
+        list.textContent="正在读取出处…";
+        let groups;
+        try { groups=await groupedRecords(feeds,load,usage); }
+        catch {
+            if (!signal.aborted && list.isConnected) {
+                const retry=document.createElement("button");
+                retry.textContent="重新读取出处";
+                retry.onclick=()=>pages(root,members,evidence,examples,metadata,load,base,signal,renderGroup,usage);
+                list.replaceChildren(retry);
+            }
+            return;
+        }
+        if (signal.aborted || !list.isConnected) return;
+        const size=20, count=Math.ceil(groups.length/size);
+        const stateKey=dialog===document ? "bookSourcePage" : "lookupSourcePage";
+        const identity=members.map(m=>m.id).join("/")+"|"+members[0].word;
+        let generation=0;
         function show(page,scroll) {
-            const ticket = ++generation, start = (page-1)*perPage;
-            const byFeed = new Map();
+            const ticket=++generation, start=(page-1)*size, end=Math.min(start+size,groups.length);
             list.replaceChildren();
-            for (const {feed,offset} of pageRows(feeds,start,perPage)) {
-                const box = document.createElement("section");
-                box.className = "game-quotation";
+            const pending=[];
+            for (const records of groups.slice(start,end)) {
+                const box=document.createElement("section");
+                box.className="game-quotation";
                 list.append(box);
-                if (feed.local) {
-                    renderScene(box,feed.local[offset]);
-                    continue;
-                }
-                box.textContent = gameWordProjects[feed.member.id]+" · 正在读取出处…";
-                if (!byFeed.has(feed)) byFeed.set(feed,{offset,boxes:[]});
-                byFeed.get(feed).boxes.push(box);
+                const view={box,records,rows:new Map(),limit:records.length>size ? 1 : records.length};
+                pending.push(view);
+                box.textContent="正在读取出处…";
             }
-            for (const [feed,{offset,boxes}] of byFeed) {
-                async function fill(i) {
-                    try {
-                        while (i < boxes.length && ticket === generation && !signal.aborted) {
-                            const {records,total} = await feed.read(offset+i,boxes.length-i);
-                            if (ticket !== generation || signal.aborted) return;
-                            if (total!==feed.total || !records.length || records.length>boxes.length-i)
-                                throw Error("出处版本不匹配");
-                            for (const row of records) renderRecord(boxes[i++],feed.member.id,row);
-                        }
-                    } catch {
-                        if (ticket !== generation || signal.aborted) return;
-                        for (const box of boxes.slice(i)) box.textContent=gameWordProjects[feed.member.id]+" · 出处暂时无法读取";
-                        const retry = document.createElement("button");
-                        retry.textContent = "重试"; retry.onclick = ()=>{ retry.disabled=true; fill(i); };
-                        boxes[i].append(" ",retry);
+            // Only read visible sentences. Large groups expose additional source records in bounded batches.
+            function paint(view,loading) {
+                const {box,rows,records,limit}=view;
+                const loaded=records.slice(0,limit).flatMap((ref,i)=>rows.get(i) ? [{id:ref.feed.member.id,row:rows.get(i)}] : []);
+                renderGroup(box,loaded);
+                if (loading) {
+                    box.append("正在读取出处…");
+                    return;
+                }
+                function action(label,nextLimit) {
+                    const button = document.createElement("button");
+                    button.textContent = label;
+                    button.onclick = ()=>{
+                        for (const control of box.querySelectorAll(":scope > button")) control.disabled = true;
+                        view.limit = nextLimit;
+                        fill([view]);
+                    };
+                    box.append(button);
+                }
+                if (loaded.length<limit) action("重新读取出处",limit);
+                if (limit<records.length) action("查看其余出处",Math.min(limit+size,records.length));
+            }
+            async function fill(views) {
+                const requests=new Map(), remaining=new Map();
+                for (const view of views) view.records.slice(0,view.limit).forEach(({feed,offset},i)=>{
+                    if (view.rows.has(i)) return;
+                    if (!requests.has(feed)) requests.set(feed,[]);
+                    requests.get(feed).push({offset,view,i});
+                    remaining.set(view,(remaining.get(view) || 0)+1);
+                });
+                await Promise.all([...requests].map(async ([feed,items])=>{
+                    for (let start=0; start<items.length; start+=size) {
+                        if (ticket!==generation || signal.aborted) return;
+                        const batch=items.slice(start,start+size);
+                        let rows;
+                        try { rows=await feed.read(batch.map(item=>item.offset)); }
+                        catch { rows=[]; }
+                        if (ticket!==generation || signal.aborted) return;
+                        const changed=new Set();
+                        batch.forEach(({view,i},j)=>{
+                            if (rows[j]) view.rows.set(i,rows[j]);
+                            remaining.set(view,remaining.get(view)-1);
+                            changed.add(view);
+                        });
+                        for (const view of changed) paint(view,remaining.get(view));
                     }
-                }
-                fill(0);
+                }));
             }
-            if (count > 1) {
-                for (const bar of [top,bottom]) gameLexiconUI.sourcePages(bar,"游戏",page,count,start,Math.min(start+perPage,total),p=>show(p,true));
+            fill(pending);
+            if (count>1) for (const bar of [top,bottom]) {
+                bar.className="source-pages";
+                bar.replaceChildren();
+                gameLexiconUI.appendPageControls(bar,"游戏出处",page,count,p=>show(p,true));
             }
             if (scroll) {
                 history.replaceState({...history.state,[stateKey]:{identity,page}},"");
                 heading.scrollIntoView({block:"start"});
             }
         }
-        const saved = history.state?.[stateKey];
-        const page = saved?.identity===identity && Number.isInteger(saved.page) ? saved.page : 1;
-        show(Math.max(1,Math.min(page,count)),false);
+        const saved=history.state?.[stateKey];
+        show(saved?.identity===identity && Number.isInteger(saved.page) ? Math.max(1,Math.min(saved.page,count)) : 1,false);
     }
-    return {pages};
+    return {pages,groupedRecords};
 })();

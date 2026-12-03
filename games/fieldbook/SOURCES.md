@@ -16,6 +16,7 @@ DLC 索引从固定快照的职业路线、抱负、特征、物件、互动和�
 
 ## 词形、例句与计数
 
+- 「游戏出处」在「例句」前展示完整英中原文。两处引用同一句时，只在游戏出处展示，保留不同译文、校注及署名。出处先按完整英文合并，再以每页 20 段分页。大小写、标点或用词不同的原文各占一段。游戏标签放在英文原文上方，英文下方紧接全部中文译文。标签只显示游戏名，同作同链接合并，不同链接各自保留。有链接的标签打开原出处，无链接的标签禁用。
 - 各作按实际英文记录独立计数。同行中重复出现的完整词形分别计数；同一来源的男女声共享完全相同的台词时合并。频率包含同形词的各种用法，可在出处中核对。各作独立排位，采用与 GTA VI 相同的五枚分色星。
 - 普通词的中文义项由 ECDICT 提供。独立变形按词性与可核对的原形关系补义。优先选择与词形完全匹配、直接英中相连的 Tatoeba 例句，并优先选择词义在中文例句中有对应表达的记录。许可、作者和句号在每条例句下可查。对没有配对句的条目可使用原词形游戏例句。专题词条另有结合上下文编写的双语例句。普通词的词典义、机器参考译文与人工校订的场景义项应分别看待。[ECDICT 词典及许可证](../gta-vi/lexicon/ECDICT-LICENSE.txt) · [Tatoeba 使用条款](https://tatoeba.org/en/terms_of_use)
 - 所有音标均为美式宽式参考读音；根据拼写给出的专名读音不等同于游戏配音。分词和 IPA 规范化复用 GTA VI 的实现。[ipa-dict 许可](../../meridian-atlas/assets/licenses/ipa-dict.txt) · [发音工具](https://github.com/espeak-ng/espeak-ng)
@@ -45,11 +46,14 @@ python games/fieldbook/translate_sources.py OPUS_MODEL TRANSLATION_CACHE.sqlite
 python games/fieldbook/audit_spellings.py GAME_INPUTS OUTPUT_DIR
 node games/fieldbook/verify.mjs
 node shared/build-word-index.mjs
+python games/fieldbook/build_source_groups.py GAME_INPUTS DICTIONARY_INPUTS
 python shared/build_example_dictionary.py DICTIONARY_INPUTS
 node shared/verify-example-words.mjs
 node shared/verify-game-words.mjs
 python shared/verify_chinese.py
 ```
+
+更换游戏原文、出处记录或代表例句后，运行 `build_source_groups.py`。它用固定版本的语料重建 `shared/game-source-groups/`，关联同句的原始记录，并核对独立选取的例句是否也出现在游戏中。第二个参数指向含 GTA VI `en.tsv` 的目录。
 
 `audit_spellings.py` 将三作的英文字幕、界面或双语对白与各自已发布的词形逐项对照，按出现次数导出未收拼写、记录数、示例键和原文。报告保留带撇号的口语与带重音符的专名，排除占位符、网址和带外语标签的记录。未标记的外语、错别字和名称片段仍需结合语境辨别。
 

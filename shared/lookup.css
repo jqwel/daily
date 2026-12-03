@@ -143,7 +143,18 @@ button.word-review-button:enabled:is(:hover,:focus-visible) {
 .merged-game-word .game-ipa { margin:.3rem 0 .8rem; font:1rem/1.6 var(--daily-ipa-sans); }
 .game-total,.merged-game-word small { font-size:var(--daily-small-size); }
 .merged-game-word .game-credit { display:block; margin:.25rem 0; line-height:1.6; }
+.game-source-tags { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem; margin:.25rem 0; }
+.game-source-tags .game-source-tag {
+    display:inline-flex; align-items:center; min-height:1.25rem; box-sizing:border-box; margin:0; padding:0 .35rem;
+    border:1px solid var(--night-line,#c2d3c4); border-radius:.25rem; background:var(--night-panel,#fffef9);
+    color:var(--night-accent,#285441); font:inherit; font-size:.75rem; line-height:1.35;
+    text-decoration:none; cursor:pointer;
+}
+.game-source-tags button.game-source-tag:disabled { color:var(--night-muted,#496051); cursor:not-allowed; opacity:1; }
+.game-source-tags a.game-source-tag:is(:hover,:focus-visible) { background:var(--night-hover,#eaf0e8); }
+.game-source-tags .game-source-tag:focus-visible { outline:2px solid var(--night-accent,#285441); outline-offset:2px; }
 .merged-game-word .game-meaning { margin:.65rem 0; }
+.game-meaning,.lex-gloss { white-space:pre-line; }
 .merged-game-word .game-quotation { padding:.6rem 0 .6rem .85rem; margin:.7rem 0; border-left:2px solid var(--night-line,#c2d3c4); }
 .merged-game-word .game-quotation p { margin:.3rem 0; }
 .merged-game-word .example { font:var(--daily-example-font); }

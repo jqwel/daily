@@ -12,6 +12,14 @@ const load = (file, expression) => vm.runInContext(read(file)+"\n"+expression,co
 const projects = load("word-index.js","gameWordProjects");
 const catalogue = load("lookup-index.js","dailyLookupCollections");
 const words = load("words.js","dailyWords");
+const {formatMeaning} = load("../games/fieldbook/lexicon-ui.js","gameLexiconUI");
+assert.equal(formatMeaning("n. 少量 / vt. 控制 / bite 的过去式、过去分词（咬）"),
+    "n. 少量\nvt. 控制\nbite 的过去式、过去分词（咬）");
+assert.equal(formatMeaning("vt.& vi. 催促 / hustle 的现在分词"),"vt. 催促\nvi. 催促\nhustle 的现在分词");
+assert.equal(formatMeaning("v. 立基于（base的过去式和过去分词）"),"v. 立基于\nbase的过去式和过去分词");
+assert.equal(formatMeaning("cut 的过去分词或过去式"),"cut 的过去分词或过去式");
+assert.equal(formatMeaning("run 的复数、第三人称单数"),"run 的复数\nrun 的第三人称单数");
+assert.equal(formatMeaning("is / was 表示「是」；Mr. A. 是称呼。"),"is / was 表示「是」；Mr. A. 是称呼。");
 const links = records("word-links.js");
 const phrases = links.phrases;
 const swiss = catalogue.atlas.find(([word])=>word==="Cheese fondue");
@@ -39,6 +47,33 @@ function records(file) {
     vm.runInNewContext(read(file),{document:script});
     return script.currentScript.records;
 }
+// Use the shipped shards and the reader's grouping before taking page slices.
+const sources = load("game-sources.js","mergedGameSources");
+const feed = (id,keys)=>({member:{id},total:keys.length,keys:()=>keys});
+const grouped = (feeds,usage)=>sources.groupedRecords(feeds,file=>records(file.slice("shared/".length)),usage);
+const sprinterGta = feed("gta",[32626639,32667968,32678627,40322211,40346908]);
+const sprinterDisco = feed("disco-elysium",["523/17"]);
+const sprinterGroups = await grouped([sprinterGta,sprinterDisco]);
+assert.deepEqual(Array.from(sprinterGroups,group=>group.length),[1,1,2,2]);
+assert.deepEqual(Array.from(sprinterGroups.at(-1),r=>r.offset),[3,4]);
+assert.equal((await grouped([sprinterGta])).length,3);
+assert.equal((await grouped([sprinterDisco])).length,1);
+// The same English at distant positions and in another game keeps all three credits on page one.
+const sameAcrossPages = feed("gta",[185349,...Array.from({length:21},(_,i)=>i),50767428]);
+const crossGame = await grouped([sameAcrossPages,feed("cyberpunk-2077",["3205829464387133440:female"])]);
+assert.equal(crossGame.length,22);
+assert.deepEqual(Array.from(crossGame[0],r=>[r.feed.member.id,r.offset]),[["gta",0],["cyberpunk-2077",0],["gta",22]]);
+assert.equal(crossGame.slice(20).length,2);
+assert.equal(crossGame.flat().length,24);
+// The same licensed example can be a source on another page, or independent in a different scope.
+let matched = 0;
+const usage = {english:"Cut it out!",matched() { matched++; }};
+await grouped([feed("gta",[...Array.from({length:21},(_,i)=>i),1886897])],usage);
+assert.equal(matched,1);
+await grouped([sprinterDisco],usage);
+assert.equal(matched,1);
+await grouped([feed("gta",[1886897])],usage);
+assert.equal(matched,2);
 const fullRows = new Map(vm.runInContext("gameCatalogueRows",context).map(row=>[words.spelling(row[0]),row]));
 const randomExcluded = randomGameExclusions(fullRows.values(),words);
 for (const word of ["@vicecityPD","Martin Wiklund","Wiklund","mxmtoon","Raney Shockne","Barksy","marina",

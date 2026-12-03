@@ -1,6 +1,7 @@
 import {createHash} from "node:crypto";
 import {existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync} from "node:fs";
 import {writeGeneratedText} from "./write-generated-text.mjs";
+import {sentenceText} from "./words.js";
 import path from "node:path";
 
 const atom = /\d+(?:,\d{3})*(?:\.\d+)?(?:st|nd|rd|th)(?![\p{L}\p{N}'-])|'?[\p{Script=Latin}\d][\p{Script=Latin}\p{M}\d]*(?:(?:-'|'[-]|['-])[\p{Script=Latin}\d][\p{Script=Latin}\p{M}\d]*)*'?/giu;
@@ -50,8 +51,7 @@ export const spanishFragments = new Set([
 const pack = value => "document.currentScript.records = "+JSON.stringify(value)+";\n";
 
 export function sentenceKey(english) {
-    const text = english.normalize("NFC").trim().replace(/\s+/gu," ");
-    return createHash("sha256").update(text).digest("hex");
+    return createHash("sha256").update(sentenceText(english)).digest("hex");
 }
 
 export function exampleVocabulary(root, bucket, localPairs) {
