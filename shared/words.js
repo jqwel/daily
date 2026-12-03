@@ -70,7 +70,20 @@ const dailyWords = (() => {
         return read;
     }
     function review(container,word) {
-        if (!localReview) return;
+        if (!localReview) {
+            const url = new URL("https://github.com/jqwel/daily/issues/new");
+            url.searchParams.set("title","词条校对 · "+word);
+            url.searchParams.set("body","待校对词条：`"+word+"`\n来源页面："+document.title+"\n\n补充说明：\n");
+            const link = document.createElement("a");
+            link.className = "word-review-button";
+            link.textContent = "提 Issue ↗";
+            link.title = "在 GitHub 新标签页反馈词条 "+word;
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            container.append(link);
+            return;
+        }
         const button = document.createElement("button");
         button.type = "button";
         button.className = "word-review-button";

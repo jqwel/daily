@@ -56,7 +56,7 @@
     font-size:var(--daily-small-size);
 }
 
-.lookup-translation, button.word-review-button:enabled {
+.lookup-translation, .word-review-button:not(:disabled) {
     display:inline-flex;
     align-items:center;
     box-sizing:border-box;
@@ -73,7 +73,7 @@
     cursor:pointer;
 }
 .lookup-translation:is(:hover,:focus-visible,[aria-selected="true"]),
-button.word-review-button:enabled:is(:hover,:focus-visible) {
+.word-review-button:not(:disabled):is(:hover,:focus-visible) {
     background:var(--night-hover,#eaf0e8);
     text-decoration:underline;
 }
@@ -656,5 +656,5 @@ button.word-review-button:disabled {
     font:400 var(--daily-small-size)/1.5 var(--daily-reading-sans); opacity:1; cursor:default;
 }
 @media (pointer:coarse) {
-    .word-actions > :is(.lookup-translation,button.word-review-button) { min-height:44px; }
+    .word-actions > :is(.lookup-translation,.word-review-button) { min-height:44px; }
 }

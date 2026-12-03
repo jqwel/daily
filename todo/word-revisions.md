@@ -10,11 +10,5 @@ AI 校对每一行时，先回查项目已收录的原形、变形（如复数�
 
 ## 待确认用例
 
-- `nat`（GTA VI，`core/0677/e6f62105`）。界面原文只有“NAT”，简中也显示“NAT”。同组是三个字符的短标签，尚缺展开全称或标明用途的画面。对白“She didn't mean it, Nat!”有简中“她不是故意的，娜塔莉！”，可单独确认是人名。
-- `nat nat`（GTA VI）。在“Tell that nat nat to pipe down.”中译作“小东西”，另几句译作“骚货”或“疯子”。“She not a nat nat but she a lil nat-ish.”却译作“她不是原装的，但看起来挺天然。”目前能辨别各句语气，仍缺能把两种用法联系起来的上下文。
-- `scrambler`（GTA VI，`core/0898/8fb6eb10`）。界面只列“Scrambler”，游戏简中为“攀爬者”。本站例句“The scrambler was parked beside the old scrapper's truck.”明确指越野摩托车；缺少能确认游戏标签具体所指的画面或同项说明。
-
 ## 待校对词汇
-
-scramble
-nat
+headstart
