@@ -135,7 +135,7 @@ const mergedGameWord = (() => {
         head.append(title);
         if (item.rating) head.append(dailyWords.frequencyBadge(item.rating,item.count),
             el("span","共 "+item.count.toLocaleString("zh-CN")+" 次","game-total"));
-        head.append(dailyWords.entryActions(item.word));
+        head.append(dailyWords.entryActions(item.word,"games"));
         root.replaceChildren(head,el("p",ipa.map(v=>"/"+v+"/").join(" · "),"game-ipa"));
         root.append(dailyWords.links(item.word,item.scope || "games"));
         root.append(el("h3","释义"));

@@ -7,7 +7,7 @@ Daily 是一套双语主题图鉴。地图、城市、作品与人物各有入�
 - [Daily 项目首页](https://jqwel.github.io/daily/)
 - [Meridian Atlas 世界地图集](https://jqwel.github.io/daily/meridian-atlas/)
 
-在 GitHub Pages 或其他静态页面打开世界地图以外的词条时，点「提 Issue」可在新标签页打开本仓库的 GitHub 反馈表单。表单会带入当前词条和页面名称，登录 GitHub 后即可补充说明并提交。
+在 GitHub Pages 或其他静态页面打开世界地图以外的词条时，点「提 Issue」可在新标签页打开本仓库的 GitHub 反馈表单。正文会带入词条、来源页面和本站 GitHub Pages 的「在全站查词中查看」链接。点开链接即可查看对应词库中这条词的释义。登录 GitHub 后可补充说明并提交反馈。
 
 ## 本地词条校对
 

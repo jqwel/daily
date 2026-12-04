@@ -28,7 +28,7 @@
         usage.textContent = entry.parentElement.textContent;
         result.replaceChildren(title, " /" + entry.dataset.ipa + "/ · " + entry.dataset.meaning, usage,
             entry.parentElement.nextElementSibling?.textContent || "", dailyWords.links(entry.dataset.word, project));
-        result.append(dailyWords.entryActions(entry.dataset.word));
+        result.append(dailyWords.entryActions(entry.dataset.word,project));
     }
     function question(restored) {
         if (entries.length < 2) return;

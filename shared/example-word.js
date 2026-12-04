@@ -91,7 +91,7 @@ const exampleWord = (() => {
         const header = element("header",null,"example-word-header");
         const title = element("h2",item.word);
         title.lang = "en";
-        header.append(title,dailyWords.entryActions(item.word));
+        header.append(title,dailyWords.entryActions(item.word,"examples"));
         root.replaceChildren(header);
         if (ipa || game?.ipa) root.append(element("p","/"+(ipa || game.ipa)+"/","game-ipa"));
         const senses = new Set([extra,...(game?.senses || []).map(([,sense])=>sense)].filter(Boolean));

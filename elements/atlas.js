@@ -126,7 +126,7 @@
             const [word,ipa]=elementSpellings[x.symbol];
             name.append(el("p","美式拼写 "+word+" /"+ipa+"/"));
         }
-        name.append(dailyWords.entryActions(x.en));
+        name.append(dailyWords.entryActions(x.en,"elements"));
         heading.append(el("span",x.symbol||"◇","sigil"),name);
         const facts=el("div",undefined,"specimen-facts");
         if (x.n) {

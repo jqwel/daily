@@ -28,7 +28,8 @@ function dismissLookupSurface(surface, dismiss) {
 
 function createLookupView(page, selectionPanel) {
     const directory = document.getElementById("home-directory");
-    const routed = () => !!history.state?.dailyLookupPage || (directory && location.hash === "#lookup");
+    const lookupParams = () => directory && new URLSearchParams(location.hash.slice(1));
+    const routed = () => !!history.state?.dailyLookupPage || lookupParams()?.has("lookup");
     const originalTitle = document.title;
     let field, submit, exit, controls, initial, directoryScroll = window.scrollY;
 
@@ -89,7 +90,7 @@ function createLookupView(page, selectionPanel) {
         dismissLookupSurface(page, () => {
             if (initial) { history.back(); return; }
             const url = new URL(location.href);
-            if (directory && url.hash === "#lookup") url.hash = "";
+            if (lookupParams()?.has("lookup")) url.hash = "";
             history.replaceState({...history.state,homeLookup:null,dailyLookupPage:null,dailyRandomLookup:null}, "", url);
             hide();
         });
@@ -127,7 +128,10 @@ function createLookupView(page, selectionPanel) {
         });
         function route() {
             if (routed()) {
-                if (page.hidden) restore(history.state?.dailyLookupPage || history.state?.homeLookup,history.state?.dailyRandomLookup);
+                const params = lookupParams();
+                if (page.hidden || params?.get("lookup")) {
+                    restore(history.state?.dailyLookupPage || history.state?.homeLookup,history.state?.dailyRandomLookup,params);
+                }
             } else hide();
         }
         window.addEventListener("popstate",route);
@@ -871,7 +875,7 @@ const dailyLookup = (() => {
                 selected = savedItem(hits.map(hit=>hit.item),saved,activeScope);
                 if (saved.id === "atlas" && typeof saved.country === "string" && /^[\w-]+$/.test(saved.country))
                     selected = {id:"atlas", word:saved.word, href:"meridian-atlas/index.html#country/" + saved.country};
-                if (!selected) searchStatus.textContent = "这条历史记录对应的词条已不在词库中。";
+                if (!selected && !indexFailed) searchStatus.textContent = "词库中已找不到这条词条。";
             } else if (!selected && value && options.commit && hits.length && (options.first || !hits[0].rank)) {
                 selected = hits[0].item;
             }
@@ -933,7 +937,13 @@ const dailyLookup = (() => {
         form.append(field,clearQuery,submit); bar.append(form);
         const saved = history.state?.dailyRandomLookup;
         function enter() { open(field.value,null,{global:true,keepQuery:true}); }
-        function restore(state,random) {
+        function restore(state,random,params) {
+            const word = params?.get("lookup")?.trim();
+            if (!state && word) {
+                const id = params.get("project");
+                open(word,null,{global:true,historyEntry:Object.hasOwn(wordProjects,id) ? {id,word} : undefined});
+                return;
+            }
             const scope = state?.scope || random?.scope;
             open(state?.query || "",scope,{global:!scope,keepQuery:true,restored:true,historyEntry:state?.entry,
                 suggestions:random?.suggestions,randomSelection:random?.selected});

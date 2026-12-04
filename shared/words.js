@@ -37,11 +37,11 @@ const dailyWords = (() => {
         link.setAttribute("aria-label","在百度翻译标签页查询 " + query);
         return link;
     }
-    function entryActions(word) {
+    function entryActions(word,project) {
         const actions = document.createElement("span");
         actions.className = "word-actions";
         actions.append(translationLink(word));
-        review(actions,word);
+        review(actions,word,project);
         return actions;
     }
     const localReview = typeof document !== "undefined" && document.querySelector('meta[name="daily-local-review"][content="enabled"]');
@@ -69,11 +69,15 @@ const dailyWords = (() => {
         pendingReviewList = read;
         return read;
     }
-    function review(container,word) {
+    function review(container,word,project) {
         if (!localReview) {
+            const lookup = new URL("https://jqwel.github.io/daily/");
+            const params = new URLSearchParams({lookup:word});
+            if (project) params.set("project",project);
+            lookup.hash = params.toString();
             const url = new URL("https://github.com/jqwel/daily/issues/new");
             url.searchParams.set("title","词条校对 · "+word);
-            url.searchParams.set("body","待校对词条：`"+word+"`\n来源页面："+document.title+"\n\n补充说明：\n");
+            url.searchParams.set("body","待校对词条：`"+word+"`\n来源页面："+document.title+"\n\n[在全站查词中查看]("+lookup.href+")\n\n补充说明：\n");
             const link = document.createElement("a");
             link.className = "word-review-button";
             link.textContent = "提 Issue ↗";
