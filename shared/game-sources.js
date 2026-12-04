@@ -90,6 +90,7 @@ const mergedGameSources = (() => {
         if (!total) {
             const scenes=examples.filter(([ids,sample])=>ids.includes(member.id) && sample[0]==="游戏画面原文");
             return {member,total:scenes.length,keys:()=>scenes.map(([,sample])=>sample[1]),
+                translated:(_key,_status,i)=>hasChinese(scenes[i][1][2]),
                 read:indices=>indices.map(i=>{
                     const [,[label,en,zh,,,note,scene]]=scenes[i];
                     return {en,zh,label,place:scene[0],note,scene};
@@ -97,18 +98,30 @@ const mergedGameSources = (() => {
         }
         const refs=evidence[member.id];
         if (member.id==="gta") return {member,total,...gtaFeed(member,load,refs)};
+        const localTranslations=new Map();
         const samples=refs.map(([id,place,origin,i])=>{
-            const [,en,zh]=examples[i][1];
-            return [id,en,origin===null ? "" : zh,place,origin];
+            const [label,en,zh,,,note]=examples[i][1];
+            const clipped=en.startsWith("…") || en.endsWith("…");
+            const translated=hasTranslation(label,zh) || (!!note && hasTranslation(...note));
+            localTranslations.set(id,{clipped,translated});
+            return [id,en,origin===null ? "" : zh,place,origin,clipped];
         });
         const request=indices=>fieldbook(member,indices,base,dialog,signal,samples);
         return {member,total,keys:async ()=>total===1 && samples.length===1 ? [samples[0][0]] : (await request(null)).keys,
+            translated(key,status) {
+                const sample=localTranslations.get(key);
+                if (sample && !sample.clipped) return sample.translated;
+                return status ?? sample?.translated ?? false;
+            },
             read:async indices=>{
                 const response=await request(indices);
                 if (response.total!==total) throw Error("出处版本不匹配");
                 return response.records;
             }};
     }
+
+    const hasChinese=text=>/[\u3400-\u9fff]/u.test(text || "");
+    const hasTranslation=(label,text)=>/译|简中/.test(label) && hasChinese(text);
 
     function shard(id,key) {
         if (id==="gta") return Math.floor(key/1048576);
@@ -132,32 +145,47 @@ const mergedGameSources = (() => {
         });
     }
 
-    // Interleave titles first. The first occurrence determines a sentence's position in every scope.
+    // Visit translated sources in title order first. A shared sentence keeps its best source's position.
     async function groupedRecords(feeds,load,usage) {
         const total=feeds.reduce((n,feed)=>n+feed.total,0);
         const overlaps=usage && await load("shared/game-source-groups/usage.js");
         const matches=overlaps && Object.hasOwn(overlaps,usage.english) ? overlaps[usage.english] : [];
-        const numbers=await Promise.all(feeds.map(async feed=>{
-            const wanted=matches.filter(([id])=>id===feed.member.id).map(([,key])=>key);
-            if (total<=1 && !wanted.length) return [];
+        const matchingSources=[];
+        const sources=await Promise.all(feeds.map(async feed=>{
+            const wanted=new Set(matches.filter(([id])=>id===feed.member.id).map(([,key])=>key));
+            if (total<=1 && !wanted.size) return [];
             const keys=await feed.keys();
             if (keys.length!==feed.total) throw Error("出处数量与索引不符");
-            if (wanted.some(key=>keys.includes(key))) usage.matched();
-            return total>1 ? groupNumbers(feed,keys,load) : [];
+            if (wanted.size && keys.some(key=>wanted.has(key))) usage.matched();
+            if (total<=1) return [];
+            const [numbers,index]=await Promise.all([groupNumbers(feed,keys,load),feed.member.id==="missions" ? null :
+                load("shared/game-source-groups/"+feed.member.id+"-translations.js")]);
+            return keys.map((key,i)=>{
+                const status=index && (Object.hasOwn(index.overrides,key) ? index.overrides[key] : index.default);
+                const translated=feed.translated ? feed.translated(key,status,i) : !!status;
+                const source={number:numbers[i],translated};
+                if (wanted.has(key)) matchingSources.push(source);
+                return source;
+            });
         }));
+        if (total===1) return [[{feed:feeds.find(feed=>feed.total),offset:0}]];
+        // A matching usage example supplies its translation on the source card itself.
+        if (hasChinese(usage?.translation) && !matchingSources.some(source=>source.translated)) {
+            for (const source of matchingSources) source.translated=true;
+        }
         const byNumber=new Map(), groups=[];
-        const last=Math.max(0,...feeds.map(feed=>feed.total));
-        for (let offset=0; offset<last; offset++) {
+        for (const translated of [true,false]) {
             feeds.forEach((feed,index)=>{
-                if (offset>=feed.total) return;
-                const key=numbers[index]?.[offset];
-                let group=byNumber.get(key);
-                if (!group) {
-                    group=[];
-                    groups.push(group);
-                    if (key!==undefined) byNumber.set(key,group);
-                }
-                group.push({feed,offset});
+                sources[index].forEach((source,offset)=>{
+                    if (source.translated!==translated) return;
+                    let group=byNumber.get(source.number);
+                    if (!group) {
+                        group=[];
+                        groups.push(group);
+                        if (source.number!==undefined) byNumber.set(source.number,group);
+                    }
+                    group.push({feed,offset});
+                });
             });
         }
         return groups;

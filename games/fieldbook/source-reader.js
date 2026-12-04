@@ -26,7 +26,7 @@
         const ids = await gameSources.ids(word,order);
         const saved = new Map(samples.map(sample=>[sample[0],sample]));
         if ([...saved.keys()].some(key=>!ids.includes(key))) throw Error("出处版本不匹配");
-        const clipped = row=>row[1].startsWith("…") || row[1].endsWith("…");
+        const clipped = row=>row[5];
         const complete = samples.filter(row=>!clipped(row)).map(row=>row[0]);
         current = {word,saved,complete:complete.length,ids:[...complete,...samples.filter(clipped).map(row=>row[0]),
             ...ids.filter(id=>!saved.has(id))]};

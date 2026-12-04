@@ -1,12 +1,12 @@
-"""Index records with identical complete English text before the reader paginates them."""
+"""Index matching English texts and available Chinese translations before pagination."""
 import argparse
 import hashlib
 import json
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
-from build import HERE, SOURCES, display_text, records
+from build import CJK, HERE, SOURCES, display_text, records
 from atomic_text import atomic_text
 from pair_examples import HASHES, lines
 from verify_lexicon import clean
@@ -22,26 +22,40 @@ def payload(file):
 
 def verified(path, digest):
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-        raise ValueError(f"Unexpected English source snapshot: {path}")
+        raise ValueError(f"Unexpected source snapshot: {path}")
     return path
 
 
 def corpus(game_inputs, gta_inputs):
     index = ROOT / "games/gta-vi/lexicon/source-index"
     wanted = {int(offset) for part in index.glob("*.js") for offset in payload(part)}
-    for row, offset, _ in lines(verified(gta_inputs / "en.tsv", HASHES[0])):
+    english = lines(verified(gta_inputs / "en.tsv", HASHES[0]))
+    chinese = lines(verified(gta_inputs / "zh-game.tsv", HASHES[1]))
+    for (row, offset, _), (zh, _, _) in zip(english, chinese, strict=True):
         if offset in wanted:
+            if row[0] != zh[0]:
+                raise ValueError(f"Mismatched GTA localization at {offset}")
             wanted.remove(offset)
-            yield "gta", offset, clean(row[6])
+            yield "gta", offset, clean(row[6]), bool(CJK.search(clean(zh[6])))
     if wanted:
         raise ValueError("GTA source offsets no longer match the English snapshot")
 
     for project, (name, digest) in SOURCES.items():
-        wanted = set(payload(ROOT / "games" / project / "source-ids.js"))
-        for rid, en, _, _ in records(project, verified(game_inputs / name, digest)):
+        folder = ROOT / "games" / project
+        wanted = set(payload(folder / "source-ids.js"))
+        reviewed = payload(folder / "reviewed-lines.js")
+        notes = payload(folder / "translation-notes.js")
+        for rid, en, zh, _ in records(project, verified(game_inputs / name, digest)):
             if rid in wanted:
                 wanted.remove(rid)
-                yield project, rid, display_text(en)
+                note = notes.get(rid)
+                if rid in reviewed:
+                    zh = reviewed[rid][2] if not note or reviewed[rid][4] is True else ""
+                translated = bool(CJK.search(zh or "") or
+                                  (note and ("译" in note[0] or "简中" in note[0]) and CJK.search(note[1])))
+                # The reader can fill an absent translation with the current word's local excerpt.
+                status = translated if note or any(c.isalnum() for c in zh or "") else None
+                yield project, rid, display_text(en), status
         if wanted:
             raise ValueError(f"{project}: missing {len(wanted)} source records")
 
@@ -72,9 +86,11 @@ def main():
     parser.add_argument("gta_inputs", type=Path)
     args = parser.parse_args()
     sentences = defaultdict(list)
+    translations = defaultdict(dict)
 
-    for project, rid, english in corpus(args.game_inputs.resolve(), args.gta_inputs.resolve()):
+    for project, rid, english, status in corpus(args.game_inputs.resolve(), args.gta_inputs.resolve()):
         sentences[sentence_key(english)].append((project, rid))
+        translations[project][rid] = status
     scenes, usage = set(), set()
     for part in (ROOT / "shared/game-words").glob("*.js"):
         for _, examples, _, evidence, metadata in payload(part).values():
@@ -100,6 +116,10 @@ def main():
 
     folder = ROOT / "shared/game-source-groups"
     folder.mkdir(exist_ok=True)
+    for project, statuses in translations.items():
+        default = Counter(statuses.values()).most_common(1)[0][0]
+        overrides = {rid: status for rid, status in statuses.items() if status != default}
+        write_pack(folder / f"{project}-translations.js", {"default": default, "overrides": overrides})
     sizes = {"gta": 1 + max(int(p.stem) for p in (ROOT / "games/gta-vi/lexicon/source-index").glob("*.js")),
              "missions": 1, **dict.fromkeys(SOURCES, SHARDS)}
     for project, count in sizes.items():

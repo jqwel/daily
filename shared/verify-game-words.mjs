@@ -54,17 +54,31 @@ const grouped = (feeds,usage)=>sources.groupedRecords(feeds,file=>records(file.s
 const sprinterGta = feed("gta",[32626639,32667968,32678627,40322211,40346908]);
 const sprinterDisco = feed("disco-elysium",["523/17"]);
 const sprinterGroups = await grouped([sprinterGta,sprinterDisco]);
-assert.deepEqual(Array.from(sprinterGroups,group=>group.length),[1,1,2,2]);
-assert.deepEqual(Array.from(sprinterGroups.at(-1),r=>r.offset),[3,4]);
+assert.deepEqual(Array.from(sprinterGroups,group=>group.length),[1,2,2,1]);
+assert.deepEqual(Array.from(sprinterGroups[2],r=>r.offset),[3,4]);
 assert.equal((await grouped([sprinterGta])).length,3);
 assert.equal((await grouped([sprinterDisco])).length,1);
 // The same English at distant positions and in another game keeps all three credits on page one.
 const sameAcrossPages = feed("gta",[185349,...Array.from({length:21},(_,i)=>i),50767428]);
 const crossGame = await grouped([sameAcrossPages,feed("cyberpunk-2077",["3205829464387133440:female"])]);
 assert.equal(crossGame.length,22);
-assert.deepEqual(Array.from(crossGame[0],r=>[r.feed.member.id,r.offset]),[["gta",0],["cyberpunk-2077",0],["gta",22]]);
+assert.deepEqual(Array.from(crossGame[0],r=>[r.feed.member.id,r.offset]),[["gta",0],["gta",22],["cyberpunk-2077",0]]);
 assert.equal(crossGame.slice(20).length,2);
 assert.equal(crossGame.flat().length,24);
+// Each translation tier respects title order, including untranslated credits on a shared sentence.
+const mixedGta=feed("gta",[732255,185349,1384436]);
+const mixedCyber=feed("cyberpunk-2077",["3205829464387133440:female","planner:attribute.body"]);
+const mixedDisco=feed("disco-elysium",["20/22","523/17"]);
+const mixed=await grouped([mixedGta,mixedCyber,mixedDisco]);
+assert.deepEqual(Array.from(mixed,group=>group.map(r=>r.feed.member.id+":"+r.offset).join(",")),[
+    "gta:1,cyberpunk-2077:0","cyberpunk-2077:1","disco-elysium:1","gta:0","gta:2","disco-elysium:0"
+]);
+// The translated side of a shared sentence may also be a word-specific local translation.
+mixedGta.translated=()=>false;
+mixedCyber.translated=()=>true;
+const promoted=await grouped([mixedGta,mixedCyber]);
+assert.deepEqual(Array.from(promoted[0],r=>r.feed.member.id),["cyberpunk-2077","gta"]);
+assert.deepEqual(Array.from(promoted,group=>group[0].offset),[0,1,0,2]);
 // The same licensed example can be a source on another page, or independent in a different scope.
 let matched = 0;
 const usage = {english:"Cut it out!",matched() { matched++; }};
@@ -74,6 +88,10 @@ await grouped([sprinterDisco],usage);
 assert.equal(matched,1);
 await grouped([feed("gta",[1886897])],usage);
 assert.equal(matched,2);
+const comeNear = feed("cyberpunk-2077",["3205829464387133440:female","1897985373717929988:female"]);
+const useTranslation = {english:"Don't come near me.",translation:"别靠近我。",matched() {}};
+assert.deepEqual(Array.from(await grouped([comeNear]),group=>group[0].offset),[0,1]);
+assert.deepEqual(Array.from(await grouped([comeNear],useTranslation),group=>group[0].offset),[1,0]);
 const fullRows = new Map(vm.runInContext("gameCatalogueRows",context).map(row=>[words.spelling(row[0]),row]));
 const randomExcluded = randomGameExclusions(fullRows.values(),words);
 for (const word of ["@vicecityPD","Martin Wiklund","Wiklund","mxmtoon","Raney Shockne","Barksy","marina",

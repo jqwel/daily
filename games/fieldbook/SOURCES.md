@@ -53,7 +53,7 @@ node shared/verify-game-words.mjs
 python shared/verify_chinese.py
 ```
 
-更换游戏原文、出处记录或代表例句后，运行 `build_source_groups.py`。它用固定版本的语料重建 `shared/game-source-groups/`，关联同句的原始记录，并核对独立选取的例句是否也出现在游戏中。第二个参数指向含 GTA VI `en.tsv` 的目录。
+更换游戏原文、出处译文、记录或代表例句后，运行 `build_source_groups.py`。它用固定版本的语料重建 `shared/game-source-groups/`，记录哪些出处有中文译文，关联同句的原始记录，并核对独立选取的例句是否也出现在游戏中。第二个参数指向含 GTA VI `en.tsv` 和 `zh-game.tsv` 的目录。
 
 `audit_spellings.py` 将三作的英文字幕、界面或双语对白与各自已发布的词形逐项对照，按出现次数导出未收拼写、记录数、示例键和原文。报告保留带撇号的口语与带重音符的专名，排除占位符、网址和带外语标签的记录。未标记的外语、错别字和名称片段仍需结合语境辨别。
 

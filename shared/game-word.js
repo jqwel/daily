@@ -149,7 +149,7 @@ const mergedGameWord = (() => {
             id!=="gta" && evidence[id]?.some(row=>textKey(examples[row[3]][1][1])===english));
         const usage = english && !fromSource ? usageExample(sample,item.word,first) : null;
         let matched = false;
-        const check = usage && {english,matched() { matched=true; usage.remove(); }};
+        const check = usage && {english,translation:sample[2],matched() { matched=true; usage.remove(); }};
         await mergedGameSources.pages(sources,members,evidence,examples,metadata,load,base,signal,
             (box,records)=>sourceGroup(box,records,item.word,sample,english),check);
         if (usage && !matched && !signal.aborted && root.isConnected) root.append(usage);
