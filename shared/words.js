@@ -71,17 +71,14 @@ const dailyWords = (() => {
     }
     function review(container,word,project) {
         if (!localReview) {
-            const lookup = new URL("https://jqwel.github.io/daily/");
-            const params = new URLSearchParams({lookup:word});
+            const url = new URL("shared/review-issue.html",root);
+            const params = new URLSearchParams({word,source:document.title});
             if (project) params.set("project",project);
-            lookup.hash = params.toString();
-            const url = new URL("https://github.com/jqwel/daily/issues/new");
-            url.searchParams.set("title","词条校对 · "+word);
-            url.searchParams.set("body","待校对词条：`"+word+"`\n来源页面："+document.title+"\n\n[在全站查词中查看]("+lookup.href+")\n\n补充说明：\n");
+            url.hash = params.toString();
             const link = document.createElement("a");
             link.className = "word-review-button";
             link.textContent = "提 Issue ↗";
-            link.title = "在 GitHub 新标签页反馈词条 "+word;
+            link.title = "在新标签页查找 "+word+" 的开放 Issue，已有反馈可直接补充";
             link.href = url.href;
             link.target = "_blank";
             link.rel = "noopener noreferrer";

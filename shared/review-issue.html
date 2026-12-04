@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <title>词条校对 · Daily</title>
+    <script src="theme.js"></script>
+    <link rel="icon" sizes="any" href="daily-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="fonts/typography.css">
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="masthead.css">
+    <link rel="stylesheet" href="lookup.css">
+    <script defer src="words.js"></script>
+    <script defer src="review-issue.js"></script>
+    <script defer src="word-index.js"></script>
+    <script defer src="lookup.js"></script>
+</head>
+<body>
+    <header class="daily-masthead"><div class="daily-bar">
+        <a class="daily-home" href="../index.html" aria-label="Daily · 返回首页"><img src="daily-mark.svg" width="38" height="38" alt="">Daily</a>
+        <div class="daily-center"><span class="daily-page-title">词条校对</span></div>
+    </div></header>
+    <main class="connections">
+        <p role="status" id="issue-status">正在查询开放的 Issue…</p>
+        <nav id="issue-recovery" class="related" hidden>
+            <button type="button" id="issue-retry">重新查询</button>
+            <a href="https://github.com/jqwel/daily/issues?q=is%3Aissue+is%3Aopen">查看开放的 Issue ↗</a>
+        </nav>
+    </main>
+</body>
+</html>
