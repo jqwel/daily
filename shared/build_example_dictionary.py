@@ -106,7 +106,12 @@ def build(dictionaries):
     known = {key: value[1] for key,value in wiki.items()} | glosses | games
     known.update({key: value[1] for key,value in project.items()})
     contextual = json.loads((HERE / "example-words/contextual-senses.json").read_text(encoding="utf8"))
-    known.update(contextual)
+    contextual_readings = {}
+    for key, entry in contextual.items():
+        if isinstance(entry, str):
+            known[key] = entry
+        else:
+            contextual_readings[key], known[key] = entry
     known.update({key: " ".join(senses) for key, (_,senses) in reviewed.items()})
     readings = load_dictionary(dictionaries / "en_US.txt")
     speak = transcriber()
@@ -114,7 +119,7 @@ def build(dictionaries):
     gaps = 0
     for key in sorted(needed | reviewed.keys()):
         custom = reviewed.get(key)
-        ipa = (custom and custom[0]) or project.get(key,[""])[0] or reference_reading(key,readings,speak)
+        ipa = (custom and custom[0]) or contextual_readings.get(key) or project.get(key,[""])[0] or reference_reading(key,readings,speak)
         gloss = known.get(key) or grammatical_form(key,known,terms)
         if not gloss:
             gaps += 1

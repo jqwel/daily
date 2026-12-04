@@ -490,7 +490,7 @@ document.currentScript.records = {
 ["mommas"]:"[\"mommas\",\"ˈmɑməz\",[[[\"gta\"],\"n. <口>妈妈（尤儿语）( momma的复数形式 ); （雌性哺乳动物的）乳房; （雄性哺乳动物的）乳房残迹\"]],[[\"gta\",8,13644,\"\",5,\"mommas\"]],1]",
 ["off guard"]:"[\"off guard\",\"ɔf ɡɑrd\",[[[\"gta\",\"cyberpunk-2077\",\"disco-elysium\",\"the-sims\"],\"丧失警惕, 不提防\"]],[[\"gta\",8,13672,\"\",3,\"off guard\"],[\"cyberpunk-2077\",1,19755,\"\",1],[\"disco-elysium\",9,7400,\"\",1],[\"the-sims\",12,11412,\"\",1]],0]",
 ["on cash"]:"[\"on cash\",\"ɔn kæʃ\",[[[\"gta\"],\"[经] 现金买卖\"]],[[\"gta\",8,13675,\"\",3,\"on cash\"]],0]",
-["peed"]:"[\"peed\",\"pid\",[[[\"gta\",\"the-sims\"],\"v. 小便, 撒尿 / pee 的过去式、过去分词（小便）\"]],[[\"gta\",8,13699,\"\",5,\"peed\"],[\"the-sims\",7,15177,\"\",1]],0]",
+["peed"]:"[\"peed\",\"pid\",[[[\"gta\",\"the-sims\"],\"pee 的过去式或过去分词，指小便了。peed oneself 是尿了裤子；be peed on 指被人或动物尿在身上。\"]],[[\"gta\",8,13699,\"\",5,\"peed\"],[\"the-sims\",7,15177,\"\",1]],0]",
 ["pilates"]:"[\"pilates\",\"pɪˈlɑˌtis\",[[[\"gta\"],\"n. 普拉提, 一种健身体操\"]],[[\"gta\",8,13708,\"\",1,\"pilates\"]],0]",
 ["responsive"]:"[\"responsive\",\"rɪˈspɑnsɪv\",[[[\"gta\",\"the-sims\"],\"a. 回答的, 应答的, 易感应的\"]],[[\"gta\",8,13782,\"\",3,\"responsive\"],[\"the-sims\",1,35303,\"\",1]],0]",
 ["rhino"]:"[\"rhino\",\"ˈraɪˌnoʊ\",[[[\"gta\",\"cyberpunk-2077\",\"disco-elysium\"],\"n. 钱, 现金, 犀牛\"]],[[\"gta\",8,13784,\"\",3,\"rhino\"],[\"cyberpunk-2077\",4,9318,\"\",1],[\"disco-elysium\",14,5429,\"\",1]],0]",

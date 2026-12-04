@@ -524,7 +524,7 @@ document.currentScript.records = {
 ["line of sight"]:"[\"line of sight\",\"laɪn ʌv saɪt\",[[[\"gta\",\"disco-elysium\",\"the-sims\"],\"视线\"]],[[\"gta\",5,17434,\"\",3,\"line of sight\"],[\"disco-elysium\",11,6387,\"\",1],[\"the-sims\",1,33156,\"\",1]],0]",
 ["mattered"]:"[\"mattered\",\"ˈmætɚd\",[[[\"gta\",\"cyberpunk-2077\",\"disco-elysium\",\"the-sims\"],\"v. 要紧; 化脓; 有重大影响; 有重要性 / matter 的过去式、过去分词（有关系）\"]],[[\"gta\",5,17498,\"\",1,\"mattered\"],[\"cyberpunk-2077\",8,5938,\"\",1],[\"disco-elysium\",1,24289,\"\",1],[\"the-sims\",2,25905,\"\",1]],0]",
 ["pallet"]:"[\"pallet\",\"ˈpælət\",[[[\"gta\",\"disco-elysium\"],\"n. 草铺, 简陋小床, 调色板, 棘爪\"]],[[\"gta\",5,17651,\"\",3,\"pallet\"],[\"disco-elysium\",2,18102,\"\",1]],0]",
-["peepee"]:"[\"peepee\",\"ˈpipi\",[[[\"gta\"],\"n. 溺尿；尿 / vi. 溺尿\"]],[[\"gta\",5,17672,\"\",5,\"peepee\"]],0]",
+["peepee"]:"[\"peepee\",\"ˈpipi\",[[[\"gta\"],\"儿语。作名词可指小鸡鸡（阴茎），也可指尿、尿液；作动词指尿尿。游戏对白有意模仿小孩说话，用来取笑对方。社交帖里前一个 my peepee 指身体部位，后一个 full of peepee 指马桶里的尿。\"]],[[\"gta\",5,17672,\"\",5,\"peepee\"]],0]",
 ["personal security"]:"[\"personal security\",\"ˈpɝsɪnəl sɪkˈjʊrəti\",[[[\"gta\"],\"[经] 动产抵押, 动产担保, 第三者担保\"]],[[\"gta\",5,17682,\"\",3,\"personal security\"]],0]",
 ["refrigerator"]:"[\"refrigerator\",\"rɪˈfrɪdʒəˌreɪtɚ, rəˈfrɪdʒəˌreɪtɚ\",[[[\"gta\",\"disco-elysium\",\"the-sims\"],\"n. 电冰箱, 冷藏库\"]],[[\"gta\",5,17798,\"\",3,\"refrigerator\"],[\"disco-elysium\",8,8114,\"\",1],[\"the-sims\",80,3184,\"\",1]],0]",
 ["sandpiper"]:"[\"sandpiper\",\"ˈsændpɪpɚ\",[[[\"gta\"],\"n. 鹬\"]],[[\"gta\",5,17856,\"\",2,\"sandpiper\"]],0]",

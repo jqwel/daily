@@ -1314,7 +1314,7 @@ document.currentScript.records = {
 ["paneled"]:"[\"paneled\",\"ˈpænəld\",[[[\"gta\",\"the-sims\"],\"vt. 选定（panel的过去式与过去分词形式）\"]],[[\"gta\",1,41885,\"\",2,\"paneled\"],[\"the-sims\",15,10118,\"\",1]],0]",
 ["patient zero"]:"[\"patient zero\",\"ˈpeɪʃənt ˈziroʊ\",[[[\"gta\"],\"首例病例 / 第一感染源 / 零号患者\"]],[[\"gta\",1,41977,\"\",1,\"patient zero\"]],0]",
 ["patronizing"]:"[\"patronizing\",\"ˈpeɪtrəˌnaɪzɪŋ\",[[[\"gta\",\"cyberpunk-2077\",\"disco-elysium\",\"the-sims\"],\"a. 屈尊俯就的, 显示优越感的 / patronize 的现在分词（保护、支援、赞助、庇护、惠顾）\"]],[[\"gta\",1,41982,\"\",2,\"patronizing\"],[\"cyberpunk-2077\",4,9177,\"\",1],[\"disco-elysium\",5,10912,\"\",1],[\"the-sims\",1,34499,\"\",1]],0]",
-["pees"]:"[\"pees\",\"piz\",[[[\"gta\",\"the-sims\"],\"abbr. former South Vietnam piasters 前南越皮阿斯特（货币单位） / v. 小便, 撒尿 / pee 的复数、第三人称单数（(英)便士、小便）\"]],[[\"gta\",1,42037,\"\",1,\"pees\"],[\"the-sims\",4,19835,\"\",1]],0]",
+["pees"]:"[\"pees\",\"piz\",[[[\"gta\",\"the-sims\"],\"pee 的第三人称单数，指人或动物小便。he pees when he’s excited 是说他一兴奋就会撒尿。\"]],[[\"gta\",1,42037,\"\",1,\"pees\"],[\"the-sims\",4,19835,\"\",1]],0]",
 ["perseverance"]:"[\"perseverance\",\"ˌpɝsəˈvɪrəns\",[[[\"gta\",\"disco-elysium\",\"the-sims\"],\"n. 毅力, 忍耐, 锲而不舍, 不屈不挠\"]],[[\"gta\",1,42099,\"\",1,\"perseverance\"],[\"disco-elysium\",3,14689,\"\",1],[\"the-sims\",13,10964,\"\",3]],0]",
 ["petty theft"]:"[\"petty theft\",\"ˈpɛˌti θɛft\",[[[\"gta\",\"cyberpunk-2077\",\"disco-elysium\"],\"[法] 小偷\"]],[[\"gta\",1,42136,\"\",1,\"petty theft\"],[\"cyberpunk-2077\",1,20163,\"\",1],[\"disco-elysium\",2,18181,\"\",1]],0]",
 ["phobia"]:"[\"phobia\",\"ˈfoʊbiə\",[[[\"gta\",\"the-sims\"],\"n. 恐怖病, 恐惧症, 惧怕, 憎恶\"]],[[\"gta\",1,42150,\"\",1,\"phobia\"],[\"the-sims\",7,15184,\"\",1]],0]",

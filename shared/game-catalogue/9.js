@@ -918,7 +918,7 @@ document.currentScript.records = {
 ["supermax"]:"[\"supermax\",\"ˈsupɚˌmæks\",[[[\"gta\"],\"n. 超最大值；速伯玛公司（经销及出口胶乳手套的公司）\"]],[[\"gta\",2,29819,\"\",1,\"supermax\"]],0]",
 ["surgically"]:"[\"surgically\",\"ˈsɝdʒɪkli\",[[[\"gta\"],\"adv. 如外科手术般地\"]],[[\"gta\",2,29834,\"\",1,\"surgically\"]],0]",
 ["take flight"]:"[\"take flight\",\"teɪk flaɪt\",[[[\"gta\",\"disco-elysium\",\"the-sims\"],\"出奔；逃走；逃跑\"]],[[\"gta\",2,29893,\"\",2,\"take flight\"],[\"disco-elysium\",1,26991,\"\",1],[\"the-sims\",5,18273,\"\",1]],0]",
-["tankard"]:"[\"tankard\",\"ˈtæŋkɚd\",[[[\"gta\",\"the-sims\"],\"n. 大啤酒杯, 一大杯的容量\"]],[[\"gta\",2,29918,\"\",2,\"tankard\"],[\"the-sims\",2,27383,\"\",1]],0]",
+["tankard"]:"[\"tankard\",\"ˈtæŋkɚd\",[[[\"gta\",\"the-sims\"],\"有柄的大酒杯，常用来喝啤酒；a tankard of beer 也指这样满满一杯啤酒。\"],[[\"gta\"],\"物品名 Jade-Lobe Tankard 在游戏简中译作“玉耳垂大口杯”。另一处描述中的 gold tankard 是金酒杯。\"],[[\"the-sims\"],\"The Clinking Tankard 中的 clinking 是酒杯相碰时发出的叮当声。\"]],[[\"gta\",2,29918,\"\",2,\"tankard\"],[\"the-sims\",2,27383,\"\",1]],0]",
 ["taxpayers"]:"[\"taxpayers\",\"ˈtækˌspeɪɚz\",[[[\"gta\"],\"n. 纳税人, 纳税的机构 / taxpayer 的复数（纳税人）\"]],[[\"gta\",2,29934,\"\",1,\"taxpayers\"]],0]",
 ["temporarily suspended"]:"[\"temporarily suspended\",\"ˌtɛmpəˈrɛrəli səˈspɛndɪd\",[[[\"gta\",\"disco-elysium\"],\"[经] 暂停支付\"]],[[\"gta\",2,29964,\"\",3,\"temporarily suspended\"],[\"disco-elysium\",1,27070,\"\",1]],0]",
 ["terminally"]:"[\"terminally\",\"ˈtɝmənəli\",[[[\"gta\",\"disco-elysium\",\"the-sims\"],\"adv. 在末端, 末尾, 每期\"]],[[\"gta\",2,29969,\"\",1,\"terminally\"],[\"disco-elysium\",2,19115,\"\",1],[\"the-sims\",2,27420,\"\",1]],0]",

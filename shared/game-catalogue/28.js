@@ -1302,7 +1302,7 @@ document.currentScript.records = {
 ["pass time"]:"[\"pass time\",\"pæs taɪm\",[[[\"gta\",\"disco-elysium\"],\"打发时间,消磨时间\"]],[[\"gta\",1,41953,\"\",2,\"pass time\"],[\"disco-elysium\",1,25083,\"\",1]],0]",
 ["pause button"]:"[\"pause button\",\"pɔz ˈbʌtən\",[[[\"gta\"],\"暂停按钮\"]],[[\"gta\",1,41986,\"\",2,\"pause button\"]],0]",
 ["pawing"]:"[\"pawing\",\"pɔɪŋ\",[[[\"gta\"],\"vt. 用爪抓 / paw 的现在分词（以蹄扒地、用爪子抓、拼命抓、向...乱抓、笨拙地使用、费力地前进）\"]],[[\"gta\",1,41990,\"\",1,\"pawing\"]],0]",
-["pee's"]:"[\"pee's\",\"piz\",[[[\"gta\"],\"pee 加 's，可表示所属（……的），也可连写 pee is 或 pee has。 pee：n. (英)便士, 小便 / vi. 小便\"]],[[\"gta\",1,42029,\"\",1,\"pee's\"]],0]",
+["pee's"]:"[\"pee's\",\"piz\",[[[\"gta\"],\"iguana pee’s another 中的 pee’s 是 pee is 的缩写：前面说的是一回事，鬣蜥尿又是另一回事。\"]],[[\"gta\",1,42029,\"\",1,\"pee's\"]],0]",
 ["piece out"]:"[\"piece out\",\"pis aʊt\",[[[\"gta\",\"the-sims\"],\"把…拼凑起来\"]],[[\"gta\",1,42195,\"\",4,\"piece out\"],[\"the-sims\",1,34634,\"\",1]],0]",
 ["piqued"]:"[\"piqued\",\"pikt\",[[[\"gta\"],\"v. 伤害…的自尊心; 激起（好奇心） / pique 的过去式、过去分词（伤害...自尊心、激怒、刺激、引起兴趣、使兴奋）\"],[[\"cyberpunk-2077\",\"disco-elysium\",\"the-sims\"],\"v. 伤害…的自尊心( pique的过去式和过去分词 ); 激起（好奇心）\"]],[[\"gta\",1,42232,\"\",2,\"piqued\"],[\"cyberpunk-2077\",1,20208,\"\",1],[\"disco-elysium\",2,18215,\"\",1],[\"the-sims\",4,19862,\"\",1]],0]",
 ["plant site"]:"[\"plant site\",\"plænt saɪt\",[[[\"gta\"],\"[化] 现场\"]],[[\"gta\",1,42274,\"\",1,\"plant site\"]],0]",
