@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path transform="translate(1 1) scale(.98)" fill="#f7fbf5" fill-opacity=".65" stroke="#2f5d41" stroke-opacity=".22" stroke-width="2"
+    d="M35 0H65C77 0 83 0 89 3.2C92.5 5.1 94.9 7.5 96.8 11C100 17 100 23 100 35V65C100 77 100 83 96.8 89C94.9 92.5 92.5 94.9 89 96.8C83 100 77 100 65 100H35C23 100 17 100 11 96.8C7.5 94.9 5.1 92.5 3.2 89C0 83 0 77 0 65V35C0 23 0 17 3.2 11C5.1 7.5 7.5 5.1 11 3.2C17 0 23 0 35 0Z"/>
+</svg>

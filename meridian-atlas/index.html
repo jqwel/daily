@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta
+      name="description"
+      content="Explore an offline world atlas with bilingual place cards, American English pronunciations and interactive geography exercises."
+    />
+    <title>Meridian — World atlas</title>
+    <script>
+      function readAtlasRoute(hash) {
+        const puzzle = hash === "world-puzzle";
+        const linkedWord = hash.match(/^term\/([^/]+)\/(.+)$/);
+        const country = hash.match(/^country\/([\w-]+)$/);
+        const wordQuestion = hash.match(/^word-quiz\/(.+)$/);
+        const action = hash.match(/^action=(quiz|lookup)$/)?.[1];
+        const page = puzzle || linkedWord || country || wordQuestion || action
+          ? "guide"
+          : ["guide", "index"].includes(hash) ? hash : "explorer";
+        return { page, puzzle, linkedWord, country, wordQuestion, action };
+      }
+      if (readAtlasRoute(location.hash.slice(1)).page !== "explorer")
+        document.documentElement.classList.add("atlas-route-pending");
+    </script>
+    <script src="../shared/theme.js"></script>
+    <link rel="stylesheet" href="../shared/fonts/typography.css">
+    <link rel="stylesheet" href="assets/mono.css">
+    <link rel="icon" sizes="32x32" href="../shared/daily-mark-32.png" type="image/png">
+    <link rel="icon" sizes="any" href="../shared/daily-mark.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../shared/word-index.js"></script>
+    <script defer src="../shared/hashed/words.6d076a2e4d9870c0e8f9f94f.js"></script>
+    <script defer src="../shared/lookup.js"></script>
+    <script defer src="../shared/guides.js"></script>
+    <script defer src="../shared/speech.js"></script>
+    <script defer src="places.js"></script>
+    <script defer src="geography-status.js"></script>
+    <script defer src="country-facts.js"></script>
+    <script defer src="flag-notes.js"></script>
+    <script defer src="lookup-supplements.js"></script>
+    <script defer src="supplement-media.js"></script>
+    <script defer src="geometry.js?v=2"></script>
+    <script defer src="installed-data.js"></script>
+    <script defer src="introduction-names.js"></script>
+    <script defer src="assets/geo-projection.js"></script>
+    <script defer src="map-targets.js"></script>
+    <script defer src="globe.js"></script>
+    <script defer src="map.js"></script>
+    <script defer src="world-puzzle.js"></script>
+    <script defer src="word-examples.js"></script>
+    <script defer src="word-catalogue.js"></script>
+    <script defer src="study.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../shared/masthead.css">
+    <link rel="stylesheet" href="../shared/lookup.css">
+</head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="daily-masthead">
+        <div class="daily-bar">
+            <a class="daily-home" href="../index.html" aria-label="Daily · 返回首页"><img src="../shared/daily-mark.svg" width="38" height="38" alt="">Daily</a>
+            <div class="daily-center"><nav aria-label="Main navigation">
+          <a data-page="explorer" href="#explorer"
+            >Map explorer</a
+          >
+          <a data-page="index" href="#index">Place index</a>
+          <a data-page="guide" href="#guide">Study guide</a>
+          <a data-page="world-puzzle" href="#world-puzzle">World Puzzle</a>
+        </nav>
+                <button class="sources-link" id="sources-open" type="button">
+          <span data-icon="book"></span><span>Sources</span>
+        </button></div>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="explorer-page" class="page">
+        <div class="page-heading">
+          <div>
+            <h1>World <em>atlas</em></h1>
+            <p>Explore the coastlines, capitals and landmarks of the world.</p>
+          </div>
+          <div class="atlas-counts">
+            <div>
+              <strong id="world-count">250</strong
+              ><span>Countries &amp; regions</span>
+            </div>
+            <div><strong>50</strong><span>U.S. states</span></div>
+          </div>
+        </div>
+        <div class="explorer-grid">
+          <section
+            class="map-card panel"
+            id="map-card"
+            aria-label="Interactive atlas"
+          >
+            <div class="map-toolbar">
+              <span class="map-title"
+                ><span data-icon="globe"></span>Interactive map</span
+              >
+              <div class="map-views" role="group" aria-label="Map projection">
+                <button
+                  type="button"
+                  data-projection="flat"
+                  aria-pressed="false"
+                >
+                  Flat map
+                </button>
+                <button
+                  type="button"
+                  data-projection="globe"
+                  aria-pressed="false"
+                >
+                  Globe
+                </button>
+              </div>
+              <button
+                type="button"
+                id="expand-map"
+                class="icon-button"
+                aria-label="Expand map"
+                title="Expand map"
+              >
+                <span data-icon="expand"></span>
+              </button>
+            </div>
+            <div class="map-surface" id="map-surface">
+              <svg
+                id="atlas-map"
+                class="flat-map"
+                role="group"
+                tabindex="0"
+                aria-label="World map. Use the place finder to select a location. Use arrow keys to pan, plus and minus to zoom, or Home to reset."
+                hidden
+              ></svg>
+              <svg
+                id="globe-map"
+                class="globe-map"
+                role="group"
+                tabindex="0"
+                aria-label="Rotating globe. Drag or use arrow keys to rotate. Plus and minus zoom."
+                viewBox="0 0 1000 510"
+                hidden
+              ></svg>
+              <div class="compass" aria-hidden="true">
+                <span>N</span
+                ><svg viewBox="0 0 56 56">
+                  <circle cx="28" cy="28" r="16" />
+                  <circle cx="28" cy="28" r="13" />
+                  <path d="M28 2l4 22 20 4-20 4-4 22-4-22-20-4 20-4z" />
+                  <path
+                    class="dark"
+                    d="M28 2v26l-4-4zm24 26H28l4-4zM28 54V28l4 4zM4 28h24l-4 4z"
+                  />
+                </svg>
+              </div>
+              <div id="hover-label" class="map-tooltip" hidden></div>
+              <div class="map-controls" aria-label="Map controls">
+                <button id="zoom-in" aria-label="Zoom in" title="Zoom in">
+                  <span data-icon="plus"></span>
+                </button>
+                <button id="zoom-out" aria-label="Zoom out" title="Zoom out">
+                  <span data-icon="minus"></span>
+                </button>
+                <button
+                  id="reset-map"
+                  aria-label="Reset map view"
+                  title="Reset map view"
+                >
+                  <span data-icon="focus"></span>
+                </button>
+              </div>
+            </div>
+            <div class="map-caption">
+              <span
+                ><i class="status-dot"></i
+                ><b id="view-caption">World view</b></span
+              ><span class="map-tip"></span>
+            </div>
+            <label class="zoom-setting"
+              ><input id="click-zoom" type="checkbox" role="switch" /><span
+                >Zoom on map click
+                <small lang="zh-Hans">点选地点时自动缩放</small></span
+              ></label
+            >
+            <label class="zoom-setting" lang="zh-Hans">
+              <input id="show-supplements" type="checkbox" role="switch" />
+              <span>显示补充地理资料<small class="supplements-help" hidden></small></span>
+            </label>
+            <label class="zoom-setting" lang="zh-Hans">
+              <input id="show-rivers" type="checkbox" role="switch" aria-label="显示河流"
+                title="同时显示海洋、海湾、湖泊和河流的英文名称" />
+              <span>显示河流<small class="river-status" role="status"></small></span>
+            </label>
+          </section>
+          <aside class="finder panel">
+            <div class="finder-head">
+              <div class="section-title">
+                <span class="title-icon" data-icon="locate"></span>
+                <h2>Place finder</h2>
+              </div>
+              <label for="place-search" class="sr-only"
+                >Search places, capitals, or landmarks</label
+              >
+              <div class="search-bar">
+                <span data-icon="search"></span
+                ><input
+                  id="place-search"
+                  type="text"
+                  inputmode="search"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Place, capital, or landmark…"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-controls="place-results"
+                  aria-expanded="true"
+                /><kbd id="search-hint">/</kbd
+                ><button
+                  id="clear-search"
+                  class="clear"
+                  aria-label="Clear search"
+                  hidden
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="finder-body">
+              <div class="list-kicker">
+                <h3 id="finder-list-title">Quick locations</h3>
+                <span id="finder-count"></span>
+              </div>
+              <div
+                id="place-results"
+                role="listbox"
+                aria-label="Locations"
+              ></div>
+              <div id="place-detail" hidden></div>
+            </div>
+            <a class="finder-bottom" href="#index"
+              ><span data-icon="list"></span> Browse the place index</a
+            >
+          </aside>
+        </div>
+        <section class="field-section">
+          <div class="section-heading">
+            <div>
+              <h2>Try a geography question</h2>
+            </div>
+            <a href="#guide" class="text-link"
+              >Open study guide <span data-icon="book"></span
+            ></a>
+          </div>
+          <div class="clue-cards" id="clue-cards"></div>
+        </section>
+      </section>
+      <section class="page" id="index-page" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Place <em>index</em></h1>
+            <p>
+              Look up flags, capitals and pronunciations, or compare places by
+              size.
+            </p>
+          </div>
+        </div>
+        <div class="panel reference-panel">
+          <div class="reference-tools">
+            <div class="search-bar wide">
+              <span data-icon="search"></span
+              ><input
+                id="index-search"
+                aria-label="Search the place index"
+                type="search"
+                placeholder="Search by name, code, or capital…"
+                autocomplete="off"
+              />
+            </div>
+            <label class="select-label"
+              >Sort by
+              <select id="index-sort">
+                <option value="name">Name A–Z</option>
+                <option value="area">Largest area</option>
+                <option value="population">Largest population</option>
+              </select></label
+            >
+          </div>
+          <div class="result-summary" id="index-summary"></div>
+          <small>¹ Exercise figures. See individual place cards for reference values and population years.</small>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Place · 地点</th>
+                  <th>Capital · 首都或州府</th>
+                  <th>Region · 地区</th>
+                  <th class="numeric">Area (km²)¹</th>
+                  <th class="numeric">Population¹</th>
+                  <th>Study · 学习</th>
+                </tr>
+              </thead>
+              <tbody id="index-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="guide-page" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Study <em>guide</em></h1>
+            <p>
+              Read bilingual place cards, explore the picture atlas and test your geography.
+            </p>
+          </div>
+          <a class="outlined-link" href="geo-book-1.0.8.0.json" download="meridian-atlas-data.json"
+            ><span data-icon="download"></span>Download study data</a
+          >
+        </div>
+        <section
+          id="study-desk"
+          class="panel study-desk"
+          aria-label="Geography study desk"
+        >
+          <div class="study-tabs" role="group" aria-label="Study sections">
+            <button data-study-tab="practice" aria-pressed="true">
+              Lessons <span lang="zh-Hans">教程与练习</span>
+            </button>
+            <button data-study-tab="lookup" aria-pressed="false">
+              Lookup <span lang="zh-Hans">地理速查</span>
+            </button>
+            <button data-study-tab="library" aria-pressed="false">
+              Library <span lang="zh-Hans">配图图鉴</span>
+            </button>
+            <button data-study-tab="checks" aria-pressed="false">
+              Fact checks <span lang="zh-Hans">辨错</span>
+            </button>
+          </div>
+          <div id="study-content"></div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <span
+        ><img alt="" src="assets/compass.svg" width="19" height="19" />Meridian
+        Atlas</span
+      ><span>Bilingual world atlas</span>
+    </footer>
+    <nav class="random-actions" aria-label="专题随机入口">
+      <button type="button" id="next-tour-question">随机下一题</button>
+      <button type="button" id="random-place">随机速查</button>
+    </nav>
+    <dialog id="sources-dialog" aria-labelledby="sources-title">
+      <div class="dialog-top">
+        <h2 id="sources-title">Atlas sources</h2>
+        <button
+          class="icon-button"
+          id="sources-close"
+          aria-label="Close sources"
+        >
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <dl class="sources-list">
+        <dt>Exercise data and illustrations</dt>
+        <dd>
+          The download includes place records, English vocabulary, illustrations and
+          coordinates for the practice maps. Illustration sources:
+          <a
+            href="https://www.xbox.com/zh-CN/games/store/geo-book/9pbcspvh57n2"
+            target="_blank"
+            rel="noreferrer"
+            >Original collection</a
+          >
+          ·
+          <a
+            href="https://www.xbox.com/zh-CN/games/store/geo-book-scholar-edition/9p1gqx08j2p8"
+            target="_blank"
+            rel="noreferrer"
+            >Expanded collection</a
+          >
+        </dd>
+        <dt>Geography</dt>
+        <dd>
+          Both atlas views use Natural Earth boundaries and lakes. Alaska and
+          Hawaii appear at their geographic locations. Map Pins and World Puzzle
+          use a separate practice map.
+        </dd>
+        <dt>Reference facts</dt>
+        <dd>
+          Area is in square kilometres. Population figures carry their reference
+          year. A dash indicates missing data.
+        </dd>
+        <dt>American English IPA · 美式音标</dt>
+        <dd lang="zh-Hans">
+          斜线内是美式英语读音。本站用词典常见的 /r/ 表示 red
+          开头的音，舌尖不用颤动。ˈ 后面是主重读音节，ˌ
+          表示次重读。比较 surfer /ˈsɝfɚ/，前一个卷舌元音重读，后一个轻读。
+          部分地名和地方文化词采用美式近似读法。朗读使用设备上的美式英语语音。
+        </dd>
+      </dl>
+      <a
+        href="data-sources.txt"
+        class="text-link"
+        target="_blank"
+        rel="noreferrer"
+        >View data credits and licenses</a
+      >
+    </dialog>
+    <div class="sr-only" aria-live="polite" id="announcement"></div>
+  </body>
+</html>

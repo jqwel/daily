@@ -1,0 +1,15 @@
+# 本地词典构建与调试产物
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.sync-tmp
+*.log
+
+# 浏览器测试的报告、截图与追踪文件
+/playwright-report/
+/test-results/
+
+# 本机离线语料副本
+/games/gta-vi/lexicon/local-game-examples.js
+/games/gta-vi/lexicon/local-source/

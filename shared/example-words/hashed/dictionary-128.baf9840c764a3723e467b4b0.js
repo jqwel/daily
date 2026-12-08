@@ -1,0 +1,1 @@
+document.currentScript.records = {"algos":["ˈælɡoʊz","[医] 痛"],"bilvet":["ˈbɪlvɪt",""],"elias's":["ɪˈlaɪəsɪz","elias 加 's 的写法，可表示所属，也可缩约 is 或 has。n. 伊莱亚斯（希伯来先知, 等于Elijah）"],"geneva":["dʒəˈnivə","日内瓦"],"ghost-families":["ˈɡoʊstˈfæmɪliz",""],"koala-ty":["koʊˈɑləˈtaɪ",""],"ribbiting":["ˈrɪbɪtɪŋ",""],"tumtum":["ˈtʌmtəm","n. (弦乐器发出的)当的一声"],"tune-humming":["ˈtunˈhʌmɪŋ",""]};

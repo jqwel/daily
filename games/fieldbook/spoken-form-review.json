@@ -1,0 +1,506 @@
+{
+  "gta-vi": {
+    "actin'": [
+      "core/0195/591271a9",
+      "表现得像；act like 是装作、假装。"
+    ],
+    "askin'": [
+      "story/0273/3cfddf02",
+      "问、请求。ask for help 是开口请人帮忙。"
+    ],
+    "bein'": [
+      "core/0421/838ba594",
+      "being 作 be 的分词。keep bein’ 后接对人的评价，意思是「继续那样表现」。"
+    ],
+    "blastin'": [
+      "story/0798/9b716945",
+      "炸开、打爆。这里拿西瓜不会自己炸开打趣。"
+    ],
+    "braidin'": [
+      "core/0087/3ae07ec7",
+      "把毛发分股编成辫子。"
+    ],
+    "breathin'": [
+      "story/0867/8448ceab",
+      "呼吸、吸入空气。"
+    ],
+    "bringin'": [
+      "story/0970/1827da3e",
+      "带来。说音乐 bring in the heat、bring in the vibes，是说它把气氛带起来了。"
+    ],
+    "bullshittin'": [
+      "core/0224/721300e4",
+      "粗俗口语，胡扯、瞎说，或用假话糊弄人。"
+    ],
+    "callin'": [
+      "story/0130/33d2f6c7",
+      "呼喊、打电话，也可指给人起称呼。"
+    ],
+    "checkin'": [
+      "core/0217/7645b95d",
+      "检查、查看、核实。对白拿检查骨密度开玩笑。"
+    ],
+    "cleanin'": [
+      "minigame/0000/f89ff312",
+      "打扫、清理。clean up 指清除；这里拿消灭动物戏称「搞大清洗」。"
+    ],
+    "closin'": [
+      "story/0310/7420356c",
+      "关闭；close in 指靠拢、逼近，这里说更多船正靠过来。"
+    ],
+    "comin'": [
+      "story/0310/d1518cfc",
+      "来、过来、朝某处接近。这里是说又有人从基地侧面过来了。"
+    ],
+    "complainin'": [
+      "story/0870/0cb06a12",
+      "发牢骚、向人抱怨。"
+    ],
+    "continuin'": [
+      "core/0221/6c4bd879",
+      "继续、接着做。continue with 是把一件事继续下去。"
+    ],
+    "coolin'": [
+      "core/0462/fd4b1db0",
+      "冷却、平静下来；街头口语中也可指放松、没想惹事。"
+    ],
+    "countin'": [
+      "story/0356/db9347d5",
+      "数、计算。calorie countin’ 指计算摄入的热量。"
+    ],
+    "coverin'": [
+      "story/0310/9055f0ac",
+      "覆盖、遮住；在人物彼此配合的对白里指掩护。"
+    ],
+    "cryin'": [
+      "core/0279/85abd4a4",
+      "哭、掉眼泪。start cryin’ 即哭起来。"
+    ],
+    "darlin'": [
+      "story/0976/7eba1360",
+      "亲爱的、宝贝，用作对人的亲昵称呼。"
+    ],
+    "distractin'": [
+      "core/0283/e90274ba",
+      "分散注意力、打扰。"
+    ],
+    "dreamin'": [
+      "story/0244/198d3b30",
+      "做梦。keep dreamin’ 也可揶揄对方「想得美」。"
+    ],
+    "drownin'": [
+      "story/0739/168cc7a1",
+      "正在溺水、快淹死了。"
+    ],
+    "enjoyin'": [
+      "story/0204/4fd84e5c",
+      "享受、喜欢。enjoy each other’s company 是享受彼此作伴的时光。"
+    ],
+    "feelin'": [
+      "story/0130/19535d21",
+      "感觉、觉得；feelin’ good 指感觉不错。"
+    ],
+    "findin'": [
+      "core/0147/732e30bc",
+      "找到、发现。在例句中是替人找到理想对象。"
+    ],
+    "fishin'": [
+      "story/0606/313c7a29",
+      "钓鱼。go out fishin’ 是出去钓鱼。"
+    ],
+    "flyin'": [
+      "story/0310/bb3dff67",
+      "飞行；说人飞飞机时指驾驶、掌舵。"
+    ],
+    "foamin'": [
+      "story/0850/03a0f89d",
+      "起泡，foamin’ at the mouth 指口吐白沫，也用来夸张地形容一个人气疯了。"
+    ],
+    "fuckin'": [
+      "core/0009/3013215b",
+      "粗俗。放在词前加强语气，可译「他妈的、简直」；作动词也可指性交，fuck around 指瞎搞。"
+    ],
+    "gettin'": [
+      "story/0734/63028136",
+      "得到、变得；get away 是逃脱。例句里说对方正在逃走。"
+    ],
+    "goin'": [
+      "core/0049/c8d69e77",
+      "去、离开、进行；引出动词时也可表示打算做或即将发生。本句是质问对方是否打算一言不发。"
+    ],
+    "growin'": [
+      "core/0432/0c2b65a5",
+      "生长、长大。grow up 指从小到大的成长过程。"
+    ],
+    "havin'": [
+      "core/0194/c7bdce4b",
+      "有、经历、正在做；having to 后接动词表示「不得不」，这里是指不得不顶着那张脸过日子。"
+    ],
+    "headin'": [
+      "story/0143/8c92aa62",
+      "走向、朝某处去。head the wrong way 是走错方向。"
+    ],
+    "holdin'": [
+      "core/0217/b912883b",
+      "拿着、握住。hold the strings 字面是握着牵线，比喻幕后操纵。"
+    ],
+    "honkin'": [
+      "story/0130/03b5be51",
+      "按喇叭；此处指开车时鸣笛。"
+    ],
+    "hustlin'": [
+      "core/0149/78d22f6b",
+      "奔忙、拼命想办法挣钱。与 get a bag 并用时，说的是靠忙活谋生。"
+    ],
+    "jokin'": [
+      "core/0421/f27437c8",
+      "说笑、开玩笑。质问 You think I’m jokin’? 是强调自己动真格。"
+    ],
+    "keepin'": [
+      "core/0217/a9858028",
+      "保持、继续。keep away from 指与人或物保持距离。"
+    ],
+    "knockin'": [
+      "core/0337/8a40d192",
+      "敲、叩。knock on death’s door 把面临死亡比作敲到死神门前。"
+    ],
+    "knowin'": [
+      "story/0849/aa204997",
+      "知道、认识。nice knowin’ you 常在分别或预感要出事时说「认识你很高兴」。"
+    ],
+    "kvetchin'": [
+      "core/0298/dc44f638",
+      "口语，没完没了地抱怨、发牢骚。"
+    ],
+    "laughin'": [
+      "core/0054/be066556",
+      "笑、发笑。laugh one’s ass off 是粗俗夸张说法，指笑得停不下来。"
+    ],
+    "leadin'": [
+      "core/0217/7fb40ad4",
+      "带领、领导。这里指领导反抗行动。"
+    ],
+    "listenin'": [
+      "story/0810/9007923e",
+      "听、听着。这里说暗中监听别人谈话。"
+    ],
+    "livin'": [
+      "core/0037/787fc5fe",
+      "生活、过日子。livin’ the dream 字面是过着理想生活，也能用来打趣自己的处境。"
+    ],
+    "lockin'": [
+      "story/0810/6aad4265",
+      "锁定。lock in 用于选定目标或位置。"
+    ],
+    "lookin'": [
+      "core/0142/803fd4d9",
+      "看、寻找；作系动词时表示「看起来」。lookin’ all fragile 是说对方显得很脆弱。"
+    ],
+    "losin'": [
+      "story/0311/a8c162e3",
+      "失去、输掉。lose time 是耽误、浪费时间。"
+    ],
+    "lyin'": [
+      "core/0304/24b75388",
+      "说谎、骗人的；lying 也可以是 lie「躺」的分词。这里形容人爱撒谎。"
+    ],
+    "makin'": [
+      "story/0359/8e16d3c3",
+      "做、制作；make a call 是打电话，start makin’ calls 是着手给人打电话。"
+    ],
+    "meetin'": [
+      "core/0076/fceb1788",
+      "会面、会议。a business meetin’ 是一场商务会议。"
+    ],
+    "messin'": [
+      "core/0559/feb69af3",
+      "捣乱、胡闹。mess with someone’s money 指妨碍对方挣钱或动对方的钱。"
+    ],
+    "missin'": [
+      "core/0221/1555fdf8",
+      "失踪的、不见的。go missin’ 是失踪，这里用作威胁。"
+    ],
+    "motherfuckin'": [
+      "core/0234/b4aae6ee",
+      "粗俗骂词，用于强烈强调或表示愤怒，这里相当于「他妈的」。"
+    ],
+    "movin'": [
+      "core/0044/10054ff1",
+      "移动、继续走。keep movin’ 是催人别停下、赶紧往前走。"
+    ],
+    "nothin'": [
+      "core/0578/de0b224e",
+      "什么也没有、没什么。nothin’ … couldn’t fix 用双重否定表示「没什么是……解决不了的」。"
+    ],
+    "parkin'": [
+      "core/0366/db3dcf78",
+      "停车。no parkin’ 是禁止停车。"
+    ],
+    "pimpin'": [
+      "core/0141/664f6943",
+      "给性交易拉客、拉皮条。此处是人物夸耀自己的行当。"
+    ],
+    "playin'": [
+      "core/0058/d7eeda79",
+      "玩、演奏、扮演；这里只是逗着玩、开玩笑。"
+    ],
+    "pointin'": [
+      "core/0355/0878758c",
+      "指向、对准。这里是说所指的目标不是对方的肩。"
+    ],
+    "poppin'": [
+      "story/0817/b5b39151",
+      "突然冒出或发出声响；pop off shots 指砰砰开枪。对白抱怨有人在需要安静时放枪。"
+    ],
+    "provin'": [
+      "core/0058/89e2e4ee",
+      "证明。prove someone wrong 是用事实表明对方判断错了。"
+    ],
+    "pushin'": [
+      "story/0309/8d1a1bf6",
+      "推、推进。keep it pushin’ 是让人再加把劲、继续往前。"
+    ],
+    "quittin'": [
+      "story/0408/4359d73c",
+      "放弃、退出。quit on someone 指半途撂挑子、把对方丢下。"
+    ],
+    "repeatin'": [
+      "core/0626/9b98f51f",
+      "重复。repeat myself 指把自己刚才说的话再讲一遍。"
+    ],
+    "rippin'": [
+      "core/1092/780ac062",
+      "撕开、撑破。rip at the seams 指衣服接缝绷开。"
+    ],
+    "ruinin'": [
+      "core/0217/5e195902",
+      "毁掉、搞砸。"
+    ],
+    "runnin'": [
+      "core/0363/02524fd3",
+      "跑、奔跑；也可指运转、经营。本句是说人试图跑开。"
+    ],
+    "sacrificin'": [
+      "core/0217/ecfbe490",
+      "献祭、牺牲，把某人或某物当祭品。"
+    ],
+    "sayin'": [
+      "core/0399/1c133653",
+      "说、表达。what I’m sayin’ 是「我说的话、我的意思」。"
+    ],
+    "screamin'": [
+      "story/0841/7b9b9ad9",
+      "尖声叫喊；Screamin’ Beagle 是以「尖叫」起头的戏称。"
+    ],
+    "seein'": [
+      "story/0681/ababb8c8",
+      "看见、目睹。you seein’ this? 是问对方有没有看到眼前这件事。"
+    ],
+    "sendin'": [
+      "story/0487/b9ee7614",
+      "送、派。send people to do something 是派人去做事。"
+    ],
+    "shinin'": [
+      "story/1199/96c97720",
+      "照耀、发光。the sun is shinin’ 是说阳光正好。"
+    ],
+    "shittin'": [
+      "story/1179/e20889be",
+      "粗俗。字面为拉屎，出现在 what the shittin’ shit 一类感叹中时，是连用粗话加强震惊或恼怒的语气。"
+    ],
+    "shootin'": [
+      "core/0304/4dbbd105",
+      "开枪、射出。例句以粗俗的性比喻挖苦对方出身。"
+    ],
+    "showin'": [
+      "story/0085/b3e01e7d",
+      "展示、表现。show off 指炫耀、显摆。"
+    ],
+    "sightseein'": [
+      "core/0335/bd00cebf",
+      "观光、游览。"
+    ],
+    "sittin'": [
+      "core/0087/7197e4b8",
+      "坐着；got you sittin’ there 指让你就坐在那儿。"
+    ],
+    "slippin'": [
+      "core/0217/2d04e2de",
+      "滑倒。slip up 是犯错、露出破绽，catch someone slippin’ up 是抓到把柄。"
+    ],
+    "smellin'": [
+      "story/1169/b0e57b66",
+      "闻、嗅，或散发气味。smellin’ loud 是说身上的气味浓烈刺鼻。"
+    ],
+    "speakin'": [
+      "core/0378/61551645",
+      "说话、开口。speak to someone 是对某人讲话。"
+    ],
+    "spillin'": [
+      "story/0758/a616918a",
+      "流出、溢出。人多到 spill out of the house 是说屋里挤不下、一直挤到门外。"
+    ],
+    "standin'": [
+      "core/0334/012004bb",
+      "站着、立在某处。standin’ on a graveyard 字面是站在坟场上。"
+    ],
+    "starvin'": [
+      "core/0059/e4ea81e6",
+      "挨饿。I’m starvin’ 也常夸张地说「我快饿死了」。"
+    ],
+    "stayin'": [
+      "core/0628/ca833c68",
+      "停留、保持。stay the course 指坚持到底。"
+    ],
+    "stickin'": [
+      "story/1206/bc0cb33d",
+      "粘住、坚持。stick to the right 指一直沿右边走。"
+    ],
+    "stressin'": [
+      "story/0849/093b2d9d",
+      "使人紧张、焦虑。stress someone out 是让人压力很大。"
+    ],
+    "supportin'": [
+      "core/0373/d2cd86bb",
+      "支持、给人撑腰。"
+    ],
+    "takin'": [
+      "story/0842/41d166b7",
+      "拿、带走、接受；take 也可指需要或耗费。这里是说还需要一点时间适应。"
+    ],
+    "talkin'": [
+      "core/0002/efa04614",
+      "说话、交谈。talk to you 指在跟你说话。"
+    ],
+    "teachin'": [
+      "core/0124/5deb4a1a",
+      "教、教导。teach someone a lesson 可指给对方一个教训。"
+    ],
+    "tearin'": [
+      "story/0224/6b85288f",
+      "tear up 在这里指眼里涌上泪水、快哭出来。tearing 在「撕扯」义下另有读音。"
+    ],
+    "tellin'": [
+      "core/0141/5b300c14",
+      "告诉、说。I’m tellin’ you 可用于提醒、警告，强调自己说得很认真。"
+    ],
+    "thinkin'": [
+      "story/0126/5ab922c5",
+      "想、考虑；也可表示有某个念头或打算。"
+    ],
+    "threatenin'": [
+      "story/0577/bbe52aab",
+      "威胁、恐吓。"
+    ],
+    "tippin'": [
+      "story/1185/2da93240",
+      "给小费、打赏。done tippin’ 是说不再给小费。"
+    ],
+    "truckin'": [
+      "story/0266/4286a3b7",
+      "卡车运输。a truckin’ company 是一家用卡车运货的公司。"
+    ],
+    "tryin'": [
+      "story/0697/79b516bb",
+      "试图、尝试。shoot the shit 在闲聊的语境中是随便扯聊。"
+    ],
+    "waitin'": [
+      "core/0307/3256a9db",
+      "等候、等待。wait for a treat 是在等人给点好吃的或好处。"
+    ],
+    "warnin'": [
+      "core/0058/73cac6cc",
+      "告诫、警告。I’m warnin’ you 是郑重警告对方。"
+    ],
+    "wastin'": [
+      "core/0141/89c4f1db",
+      "浪费、白白耗费。wastin’ my time 是耽误我的时间。"
+    ],
+    "winnin'": [
+      "story/0027/3df149b1",
+      "赢、获胜。congrats on winnin’ 是祝贺对方赢了。"
+    ],
+    "wishin'": [
+      "story/0656/1d80e699",
+      "希望、巴望，常用来表达与现实有距离的愿望。"
+    ],
+    "workin'": [
+      "story/0842/e795d509",
+      "工作、干活；也可以表示起作用、有效。这里说人今天还得上班。"
+    ],
+    "yappin'": [
+      "core/0501/092e2fc4",
+      "口语贬称，没完没了地絮叨、说废话。"
+    ]
+  },
+  "disco-elysium": {
+    "analysin'": [
+      "481/299",
+      "分析。说话人一本正经地分析堵在货车之间的心理和处境。"
+    ],
+    "avoidin'": [
+      "652/398",
+      "躲开、回避。avoid the truth 指回避真相。"
+    ],
+    "breathin'": [
+      "481/155",
+      "呼吸。still breathin’ 也就是「至少你还活着」。"
+    ],
+    "chasin'": [
+      "481/524",
+      "追逐、寻求。chase transient pleasures 指追求转瞬即逝的快乐。"
+    ],
+    "dreamin'": [
+      "603/351",
+      "做梦。you’re dreamin’ 在驳斥别人时相当于「你想得美」。"
+    ],
+    "feelin'": [
+      "705/334",
+      "感觉、感受。not feelin’ it 表示提不起兴趣、对这件事没有感觉。"
+    ],
+    "likin'": [
+      "204/67",
+      "喜欢。坤诺用第三人称称呼自己，说他喜欢眼前这套东西。"
+    ],
+    "milkin'": [
+      "552/234",
+      "挤奶。这里拿给母山羊挤奶作粗俗的性比喻。"
+    ],
+    "mournin'": [
+      "1189/366",
+      "哀悼、感到悲伤。对白拿别人为同伴难过的样子说事。"
+    ],
+    "playin'": [
+      "19/484",
+      "玩、演。quit playin’ 在这里是催对方别闹了、说正经的。"
+    ],
+    "reflectin'": [
+      "481/524",
+      "反省、思索。在「思考、反省、观察」的列举中指审视自己的人生。"
+    ],
+    "representin'": [
+      "1168/147",
+      "代表、为某地发声。孩子用它表明自己代表瑞瓦肖西部。"
+    ],
+    "snitchin'": [
+      "1210/20",
+      "口语，打小报告、告密。坤诺指自己会替人保守秘密。"
+    ],
+    "spookin'": [
+      "353/37",
+      "吓人、弄得阴森。对白中指有人把放音乐跳舞的地方搞得让人害怕。"
+    ],
+    "surfin'": [
+      "481/197",
+      "冲浪。人物把意识中的起伏比作浪头，借「冲浪」描写用药后的体验。"
+    ],
+    "thinkin'": [
+      "481/524",
+      "思考。这里与反省、观察并列。"
+    ],
+    "wastin'": [
+      "481/298",
+      "浪费。waste time 指耗时间、打发时间。"
+    ]
+  }
+}

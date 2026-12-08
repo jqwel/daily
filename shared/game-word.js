@@ -1,0 +1,225 @@
+"use strict";
+
+const mergedGameWord = (() => {
+    function el(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+    }
+    function external(label, url) {
+        const link = el("a",label);
+        link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        return link;
+    }
+    const owners = ids => ids.map(id=>gameWordProjects[id]).join("、");
+    function credit(data) {
+        const line = el("small",null,"game-credit");
+        for (const [side,id,author,cc] of [["英",...data.slice(0,3)],["中",...data.slice(3)]]) {
+            if (line.childNodes.length) line.append(" · ");
+            if (!id) { line.append("本站参考译文"); continue; }
+            line.append(external(side+" · "+(author && author !== "\\N" ? author : "Tatoeba"),"https://tatoeba.org/en/sentences/show/"+id),
+                " ",external(cc ? "CC0" : "CC BY 2.0 FR",cc ? "https://creativecommons.org/publicdomain/zero/1.0/" : "https://creativecommons.org/licenses/by/2.0/fr/"));
+        }
+        return line;
+    }
+    function sceneSources(id,[place,surface,source,capture]) {
+        const links = [source,capture && ["游戏画面",capture]].filter(Boolean);
+        if (!links.length) return [{id,description:[place,surface].filter(Boolean).join(" · ")}];
+        return links.map(([label,href])=>({id,href,description:[place,surface,label].filter(Boolean).join(" · ")}));
+    }
+    function prependSourceTags(box,sources) {
+        if (!sources.length) return;
+        const destinations = new Map();
+        for (const {id,href,description,lookupWord,translation} of sources) {
+            const game = dailyWords.gameOwner(id);
+            const key = JSON.stringify([game,href || null]);
+            if (!destinations.has(key)) destinations.set(key,{game,id,href,lookupWord,descriptions:new Set()});
+            const detail = [description,translation].filter(Boolean).join(" · ");
+            if (detail) destinations.get(key).descriptions.add(detail);
+        }
+        const tags = el("div",null,"game-source-tags");
+        for (const {game,id,href,lookupWord,descriptions} of destinations.values()) {
+            const name = gameWordProjects[game];
+            const tag = lookupWord ? el("a",name) : href ? external(name,href) : el("button",name);
+            tag.className = "game-source-tag";
+            if (!href) { tag.type = "button"; tag.disabled = true; }
+            if (lookupWord) {
+                tag.href = href;
+                tag.dataset.lookupWord = lookupWord;
+                tag.dataset.lookupProject = id;
+            }
+            if (descriptions.size) tag.setAttribute("aria-description",[...descriptions].join("；"));
+            tags.append(tag);
+        }
+        box.prepend(tags);
+    }
+    const textKey = dailyWords.sentenceText;
+
+    function bilingualText(box,english,word,translations) {
+        box.append(gameLexiconUI.markedText(english,word));
+        for (const text of translations) if (text) box.append(el("p",text));
+    }
+    function exampleTranslation(box,sample,translations) {
+        const [,,zh,citation,,note] = sample;
+        if (zh && !translations?.has(textKey(zh))) box.append(el("p",zh));
+        if (citation) box.append(credit(citation));
+        if (note && !translations?.has(textKey(note[1]))) box.append(el("small",note.join(" · "),"game-credit"));
+    }
+    function usageExample(sample,word,id,fromSource) {
+        const box = el("section",null,"game-quotation"), section = el("section",null,"game-example");
+        box.append(gameLexiconUI.markedText(sample[1],word));
+        exampleTranslation(box,sample);
+        const scene = sample[6];
+        if (scene) {
+            prependSourceTags(box,sceneSources(id,scene));
+            if (scene[4]?.length) box.append(el("p",scene[4].join(" · "),"game-phrases"));
+        } else if (fromSource) prependSourceTags(box,[{id,description:sample[0]}]);
+        section.append(el("h3","例句"),box);
+        return section;
+    }
+    function sourceGroup(box,records,word,sample,english) {
+        box.replaceChildren();
+        if (!records.length) return;
+        const {en} = (records.find(({row})=>!row.excerpt) || records[0]).row;
+        const translations = new Map();
+        function addTranslation(text,id,row,label) {
+            const normalized = textKey(text);
+            if (!translations.has(normalized)) translations.set(normalized,{text,sources:[]});
+            const {sources} = translations.get(normalized);
+            if (row.scene) sources.push(...sceneSources(id,row.scene));
+            else sources.push({id,href:row.url,description:[row.place,label].filter(Boolean).join(" · ")});
+        }
+        for (const {id,row} of records) {
+            if (row.zh || !row.note) addTranslation(row.zh || "",id,row,row.zh ? row.label : "英文原文");
+            if (row.note) addTranslation(row.note[1],id,row,row.note[0]);
+        }
+        const variants = [...translations.values()];
+        bilingualText(box,en,word,variants.map(({text})=>text));
+        if (english===textKey(en)) exampleTranslation(box,sample,translations);
+        const reference = sample[4];
+        if (reference?.[2] && !translations.has(textKey(reference[2])) &&
+            records.some(({id,row})=>id==="gta" && row.id===reference[1][0])) {
+            box.append(el("small","本站补充 · "+reference[2],"game-credit"));
+        }
+        const phrases = new Set(records.flatMap(({row})=>row.scene?.[4] || []));
+        if (phrases.size) box.append(el("p",[...phrases].join(" · "),"game-phrases"));
+        prependSourceTags(box,variants.flatMap(({text,sources})=>
+            variants.length===1 ? sources : sources.map(source=>({...source,translation:text}))));
+    }
+
+    async function selected(item,load) {
+        const [ipa,examples,registers,evidence,metadata] = await gameLibrary.definition(item.word,load);
+        const contributors = gameLibrary.entry(item.word).members;
+        const members = item.members ? contributors.filter(m=>item.members.some(member=>member.id===m.id)) : contributors;
+        const first = members[0].id, index = metadata[first][0];
+        return {ipa,examples,registers,evidence,metadata,members,first,sample:examples[index][1]};
+    }
+    async function sourcedExample(reference,load) {
+        if (typeof gameExamples === "undefined") await load("games/gta-vi/lexicon/game-examples.js");
+        return gameExamples.pair(...reference.slice(0,2));
+    }
+    async function quizExample(item) {
+        const {first,sample} = await selected(item,dailyWords.load);
+        const [label,en,zh,,reference,note] = sample;
+        if (!reference) return [en,[zh,note?.[1]].filter(Boolean).join(" · "),owners([first])+" · "+label];
+        const [english,chinese] = await sourcedExample(reference,dailyWords.load);
+        return [english,[chinese,reference[2]].filter(Boolean).join(" · "),owners([first])+" · "+label];
+    }
+    function representative(sample,word,id,fromSource,load,signal) {
+        if (!sample[4]) return usageExample(sample,word,id,fromSource);
+        const body = el("section",null,"game-example");
+        const reference = sample[4];
+        async function read() {
+            body.replaceChildren(el("h3","例句"),el("p","正在读取例句…"));
+            try {
+                const [en,zh] = await sourcedExample(reference,load);
+                if (signal.aborted || !body.isConnected) return;
+                const quote = el("section",null,"game-quotation");
+                bilingualText(quote,en,word,[zh]);
+                if (reference[2]) quote.append(el("small","本站补充 · "+reference[2],"game-credit"));
+                prependSourceTags(quote,[{id,description:sample[0]}]);
+                body.replaceChildren(el("h3","例句"),quote);
+            } catch {
+                if (signal.aborted || !body.isConnected) return;
+                const retry = el("button","重新读取例句");
+                retry.type = "button";
+                retry.onclick = read;
+                body.replaceChildren(el("h3","例句"),retry);
+            }
+        }
+        read();
+        return body;
+    }
+    function deferSources(sources,signal,read,{direct,restore}) {
+        const heading = el("h3","游戏出处");
+        const button = el("button","加载游戏出处");
+        button.type = "button";
+        const slot = el("div",null,"game-sources-pending");
+        slot.append(button);
+        sources.append(heading,slot);
+        const observer = new IntersectionObserver(([entry])=>{
+            if (entry.isIntersecting) start();
+        });
+        function stop() {
+            observer.disconnect();
+            signal.removeEventListener("abort",stop);
+        }
+        async function start() {
+            if (signal.aborted || !sources.isConnected || button.disabled) return;
+            stop();
+            button.disabled = true;
+            button.textContent = "正在读取出处…";
+            try {
+                await read();
+                if (direct && !signal.aborted && sources.isConnected)
+                    sources.querySelector("h3")?.scrollIntoView({block:"start"});
+            } catch {
+                if (signal.aborted || !sources.isConnected) return;
+                button.disabled = false;
+                button.textContent = "重新读取出处";
+            }
+        }
+        button.onclick = start;
+        signal.addEventListener("abort",stop,{once:true});
+        if (restore) return start();
+        if (direct) start();
+        else observer.observe(button);
+    }
+    async function render(root,item,load,base,signal,{restoreSources = false} = {}) {
+        const [data] = await Promise.all([selected(item,load),
+            typeof gameLexiconUI === "undefined" ? load("games/fieldbook/lexicon-ui.js") : null]);
+        if (signal.aborted || !root.isConnected) return;
+        const {ipa,examples,registers,evidence,metadata,members,sample,first} = data;
+        const {senses} = gameLibrary.entry(item.word);
+        const head = el("header"), title = el(root.closest("#entry-panel") ? "h1" : "h2",item.word);
+        title.lang = "en";
+        head.append(title);
+        if (item.rating) head.append(dailyWords.frequencyBadge(item.rating,item.count),
+            el("span","共 "+item.count.toLocaleString("zh-CN")+" 次","game-total"));
+        head.append(dailyWords.entryActions(item.word,"games"));
+        root.replaceChildren(head,el("p",ipa.map(v=>"/"+v+"/").join(" · "),"game-ipa"));
+        root.append(el("h3","释义"));
+        for (const [,meaning] of senses) root.append(el("p",gameLexiconUI.formatMeaning(meaning),"game-meaning"));
+        if (registers.length) root.append(gameLexiconUI.registerPanel(registers.map(([ids,[label,gloss,source,word]])=>
+            [label,gloss,source,word,owners(ids)])));
+        const english = sample[1] && textKey(sample[1]);
+        const fromSource = sample[4] || sample[0]==="游戏画面原文" || members.some(({id})=>
+            id!=="gta" && evidence[id]?.some(row=>textKey(examples[row[3]][1][1])===english));
+        if (english || sample[4]) root.append(representative(sample,item.word,first,fromSource,load,signal));
+        root.append(dailyWords.links(item.word,item.scope || "games"));
+        if (!members.some(({id})=>metadata[id][1] ||
+            examples.some(([ids,example])=>ids.includes(id) && example[0]==="游戏画面原文"))) return;
+        const sources = el("section",null,"game-sources");
+        root.append(sources);
+        const usage = english && !fromSource ? {english,translation:sample[2]} : null;
+        const direct = root.closest("#entry-panel") && new URLSearchParams(location.hash.slice(1)).has("source");
+        return deferSources(sources,signal,async()=>{
+            await load("shared/game-sources.js");
+            if (signal.aborted || !sources.isConnected) return;
+            await mergedGameSources.pages(sources,members,evidence,examples,metadata,load,base,signal,
+                (box,records)=>sourceGroup(box,records,item.word,sample,english),usage);
+        },{direct:direct && !restoreSources,restore:restoreSources});
+    }
+    return {render,quizExample,credit,prependSourceTags,sceneSources,bilingualText};
+})();
