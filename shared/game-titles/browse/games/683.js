@@ -1,0 +1,1 @@
+document.currentScript.records = [["Daisuke","da.i.sɯ.ke","大介，本作里的餐具角色。音标按名字的日语读法参考。",156,47,["date-everything"]],["Cabrizzio","kəˈbrɪtsioʊ","卡布里齐奥，本作的橱柜角色。音标是按拼写给出的英语参考读音。",71,44,["date-everything"]],["grandly","ˈɡrændli","气派地、隆重地或姿态夸张地。",1,1,["date-everything"]]];

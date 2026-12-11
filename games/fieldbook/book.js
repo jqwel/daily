@@ -48,7 +48,8 @@
     }
     const channels = {
         gta:["对白","界面","游戏内社交","说话人名称"],"cyberpunk-2077":["游戏字幕","官方配点器"],
-        "the-sims":["其他四代文本","资料片关联文本"],"disco-elysium":["游戏对白","说话人及技能"]
+        "the-sims":["其他四代文本","资料片关联文本"],"disco-elysium":["游戏对白","说话人及技能"],
+        "date-everything":["对白与叙述","玩家选项"]
     };
     let view = new AbortController();
     const pageSizes = [10, 20, 35, 50, 100];

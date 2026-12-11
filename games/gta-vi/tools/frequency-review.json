@@ -1,4 +1,11 @@
 {
+  "moment of truth": {"meaning": "惯用语。决定性的时刻，见真章的时候。事情到了要接受检验、揭晓结果或作出关键行动的关头。", "example": "story/0086/0760738c", "ipa": "ˈmoʊmənt əv truθ", "additional": ["story/0086/0760738c"], "usage": ["With the prototype on the launchpad, the engineers knew it was the moment of truth.", "原型机已上了发射台，工程师们知道，见真章的时候到了。"]},
+  "the moment of truth": {"meaning": "惯用语。决定性的时刻，见真章的时候。事情到了要接受检验、揭晓结果或作出关键行动的关头。", "example": "story/1225/001730d0", "ipa": "ðə ˈmoʊmənt əv truθ"},
+  "compost": {"meaning": "名词，堆肥。动植物残余等有机物分解后制成的土壤改良材料。作动词指把有机废料制成堆肥，也可指给土壤施堆肥。", "example": "core/0198/e6a23be4"},
+  "composting": {"meaning": "堆肥，指把厨余、落叶等有机废料分解并制成堆肥的过程。也是 compost 的现在分词。放在 system 或 container 前，表示该系统或容器用于堆肥。", "example": "core/1092/9ea51813"},
+  "minster": {"meaning": "英国用语。重要的大教堂，常见于教堂名称，如 York Minster。GTA VI 原文 Prime Minster 是 Prime Minister（总理、首相）的误拼。", "example": "story/0544/6870a09c", "usage": ["We toured York Minster before taking the train home.", "我们参观了约克大教堂，随后坐火车回家。"]},
+  "bullpen": {"meaning": "美式英语。棒球中指后援投手的热身区，也指整组后援投手。另可指候审人员的集体拘留室、开放式办公区或圈公牛的栏。", "example": "core/0654/4852a693", "usage": ["The manager sent two relief pitchers to warm up in the bullpen.", "主教练让两名后援投手去牛棚热身。"]},
+  "prime minister": {"meaning": "总理、首相。指政府首脑，中文职衔随国家而定。", "example": "story/1020/ac3e1541"},
   "phat ass": {"meaning": "美式俚语。这里 phat 用来夸东西很棒，phat ass black-card 指一张「屌炸天的黑卡」。社交标签 #PhatAss 出现在夸大屁股的语境中。", "example": "story/0226/c1b47638", "register": ["俚语", "美式俚语。这里 phat 用来夸东西很棒，phat ass black-card 指一张「屌炸天的黑卡」。社交标签 #PhatAss 出现在夸大屁股的语境中。"], "ipa": "ˌfæt ˈæs"},
   "fatass": {"meaning": "美式粗俗俚语。名词，辱骂身材胖或屁股大的人，可译「死胖子」「肥猪」；my fatass 可用来自嘲「我这身肥肉」。作定语也可粗俗地强调体形或尺寸，如 fatass bears、fatass finger。也写作 fat-ass 或 fat ass。", "example": "core/0293/4c9d469e", "register": ["粗俗", "美式粗俗俚语。名词，辱骂身材胖或屁股大的人，可译「死胖子」「肥猪」；my fatass 可用来自嘲「我这身肥肉」。作定语也可粗俗地强调体形或尺寸，如 fatass bears、fatass finger。也写作 fat-ass 或 fat ass。"], "ipa": "ˈfætæs", "additional": ["core/1092/e9bcb3ce"]},
   "fat-ass": {"meaning": "美式粗俗俚语。作名词可骂人「死胖子」「肥猪」，熟人打趣时也可按语气译成较轻的称呼。作定语强调体形、尺寸或数量夸张，如「肥大的」「特大号的」「一大笔」。也见 fatass、fat ass。", "example": "story/0346/eff9d868", "register": ["粗俗", "美式粗俗俚语。作名词可骂人「死胖子」「肥猪」，熟人打趣时也可按语气译成较轻的称呼。作定语强调体形、尺寸或数量夸张，如「肥大的」「特大号的」「一大笔」。也见 fatass、fat ass。"], "ipa": "ˈfætˌæs", "additional": ["story/0669/72d598ec", "story/0669/c0b3de0d"]},

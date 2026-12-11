@@ -75,7 +75,7 @@ const mergedGameWord = (() => {
             prependSourceTags(box,sceneSources(id,scene));
             if (scene[4]?.length) box.append(el("p",scene[4].join(" · "),"game-phrases"));
         } else if (fromSource) prependSourceTags(box,[{id,description:sample[0]}]);
-        section.append(el("h3","例句"),box);
+        section.append(el("h3",sample[0]==="本站例句" ? sample[0] : "例句"),box);
         return section;
     }
     function sourceGroup(box,records,word,sample,english) {
@@ -151,13 +151,14 @@ const mergedGameWord = (() => {
         read();
         return body;
     }
-    function deferSources(sources,signal,read,{direct,restore}) {
+    function deferSources(sources,signal,read,{direct,restore,eager}) {
         const heading = el("h3","游戏出处");
         const button = el("button","加载游戏出处");
         button.type = "button";
         const slot = el("div",null,"game-sources-pending");
         slot.append(button);
-        sources.append(heading,slot);
+        sources.append(heading);
+        sources.append(slot);
         const observer = new IntersectionObserver(([entry])=>{
             if (entry.isIntersecting) start();
         });
@@ -183,9 +184,10 @@ const mergedGameWord = (() => {
         button.onclick = start;
         signal.addEventListener("abort",stop,{once:true});
         if (restore) return start();
-        if (direct) start();
+        if (direct || eager) start();
         else observer.observe(button);
     }
+
     async function render(root,item,load,base,signal,{restoreSources = false} = {}) {
         const [data] = await Promise.all([selected(item,load),
             typeof gameLexiconUI === "undefined" ? load("games/fieldbook/lexicon-ui.js") : null]);
@@ -205,11 +207,17 @@ const mergedGameWord = (() => {
             [label,gloss,source,word,owners(ids)])));
         const english = sample[1] && textKey(sample[1]);
         const fromSource = sample[4] || sample[0]==="游戏画面原文" || members.some(({id})=>
-            id!=="gta" && evidence[id]?.some(row=>textKey(examples[row[3]][1][1])===english));
+            id!=="gta" && evidence[id]?.some(row=>row[3]!==null && textKey(examples[row[3]][1][1])===english));
         if (english || sample[4]) root.append(representative(sample,item.word,first,fromSource,load,signal));
         root.append(dailyWords.links(item.word,item.scope || "games"));
-        if (!members.some(({id})=>metadata[id][1] ||
-            examples.some(([ids,example])=>ids.includes(id) && example[0]==="游戏画面原文"))) return;
+        const textSources = members.filter(({id})=>!metadata[id][2] &&
+            (id==="gta" || !evidence[id]?.some(row=>row[3]===null)));
+        const hasText = textSources.some(({id})=>metadata[id][1] ||
+            examples.some(([ids,example])=>ids.includes(id) && example[0]==="游戏画面原文"));
+        const localOrigin = ["localhost","127.0.0.1","[::1]"].includes(location.hostname) || location.protocol==="file:";
+        const localMember = localOrigin && members.find(({id})=>
+            id==="date-everything" && metadata[id][2] && metadata[id][1]);
+        if (!hasText && !localMember) return;
         const sources = el("section",null,"game-sources");
         root.append(sources);
         const usage = english && !fromSource ? {english,translation:sample[2]} : null;
@@ -217,9 +225,16 @@ const mergedGameWord = (() => {
         return deferSources(sources,signal,async()=>{
             await load("shared/game-sources.js");
             if (signal.aborted || !sources.isConnected) return;
-            await mergedGameSources.pages(sources,members,evidence,examples,metadata,load,base,signal,
-                (box,records)=>sourceGroup(box,records,item.word,sample,english),usage);
-        },{direct:direct && !restoreSources,restore:restoreSources});
+            const local = localMember && await mergedGameSources.localInkFeed(
+                {...localMember,word:item.word},metadata,load).catch(()=>null);
+            if (signal.aborted || !sources.isConnected) return;
+            if (!hasText && !local) {
+                sources.remove();
+                return;
+            }
+            await mergedGameSources.pages(sources,textSources,evidence,examples,metadata,load,base,signal,
+                (box,records)=>sourceGroup(box,records,item.word,sample,english),usage,local ? [local] : []);
+        },{direct:direct && !restoreSources,restore:restoreSources,eager:!!localMember});
     }
     return {render,quizExample,credit,prependSourceTags,sceneSources,bilingualText};
 })();

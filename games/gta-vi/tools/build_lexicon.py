@@ -81,7 +81,6 @@ GLOSS = {
     "on a bum": "原句 on a bum leg 指拖着伤腿", "pack together": "原句 lead the pack together 指一起带领团队",
     "physical life": "现实生活；身体的存在", "pickin": "picking 的口语拼写，原句 pickin up 指顺手买点东西",
     "salt out": "原记录中 Salt 是名称的一部分，out 属于后面的 out of",
-    "sick up": "原句 sick up there 中 sick 指酷极了，up there 指在上面",
     "skippy": "原句 damn skippy 是俚语，意为那当然、没错", "strafe": "（游戏操作）保持朝向并侧移",
     "street value": "（物品在街头或黑市上的）市价", "suppressors": "（复数）消音器",
     "tfl": "美式橄榄球统计，造成对方损失码数的擒抱次数", "thole": "原记录只留下被星号遮去一部分的词尾 thole",

@@ -583,5 +583,9 @@
       "story/0375/8e16e41b"
     ],
     "reason": "对白只说了 Ze… 就改口问 seriously?，简中对应“零……”。未说完的 zero 无独立词义。"
+  },
+  "sick up": {
+    "records": ["story/0878/e3aee9bb"],
+    "reason": "原句中 sick 表示酷极了，up there 是独立的方位短语。该记录没有使用动词短语 sick up。"
   }
 }

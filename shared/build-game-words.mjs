@@ -51,7 +51,7 @@ function writeTitleCatalogues(dir,catalogue,gameOwner) {
 
 export function gameDefinitions({spelling,definitionBucket,catalogueBucket,gameOwner,shardCounts}, reviewedSenses) {
     const words = new Map();
-    function add(id, word, {ipa,meaning,examples,registers = [],evidence,primary = 0,sourceCount = 0}, listing) {
+    function add(id, word, {ipa,meaning,examples,registers = [],evidence,primary = 0,sourceCount = 0,sourceLocations}, listing) {
         const key = spelling(word);
         if (!words.has(key)) words.set(key,{word,listings:[],readings:new Set(),senses:new Map(),examples:new Map(),registers:new Map(),evidence:{},sources:{}});
         const entry = words.get(key);
@@ -60,9 +60,10 @@ export function gameDefinitions({spelling,definitionBucket,catalogueBucket,gameO
         entry.listings.push([id,...listing]);
         addValue(entry.senses,meaning,id);
         const positions = examples.map(sample=>addValue(entry.examples,sample,id));
-        entry.sources[id] ??= [positions[primary],sourceCount];
+        entry.sources[id] ??= sourceLocations ? [positions[primary],sourceCount,sourceLocations] :
+            [positions[primary],sourceCount];
         if (evidence) entry.evidence[id] = id === "gta" ? evidence :
-            evidence.map(([rid,place,origin,index])=>[rid,place,origin,positions[index]]);
+                evidence.map(([rid,place,origin,index])=>[rid,place,origin,index===null ? null : positions[index]]);
         for (const register of registers) addValue(entry.registers,register,id);
     }
     function write(dir, indexExample) {

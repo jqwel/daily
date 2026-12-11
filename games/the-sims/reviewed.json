@@ -1,5 +1,176 @@
 [
   {
+    "word": "compost",
+    "ipa": "ˈkɑmpoʊst",
+    "meaning": "名词，堆肥。动植物残余等有机物分解后制成的土壤改良材料。作动词指把有机废料制成堆肥，也可指给土壤施堆肥。",
+    "scene": "",
+    "refs": {
+      "0x0B75D9F4": "用堆肥喂蟋蟀",
+      "0x1205F655": "用回收机、在垃圾容器中翻找或分类可回收物和堆肥，或者跳进大型垃圾箱翻找，都能获得更多零件和材料。",
+      "0x2E7A4950": "在昆虫养殖箱里堆肥",
+      "0x353937E4": "给植物补充养分可以促进它进化。堆肥越好，效果越明显。",
+      "0x35DE4D7B": "用堆肥喂甲虫",
+      "0x56C7C64C": "堆肥容器能让这个马桶更省水，还会产生可燃的堆肥。记得装个昆虫养殖箱，不然可就要着火了！",
+      "0x7306C9ED": "夜里觉得孤单？有了这张爬满床虱的脏兮兮双人床，你就再也不用一个人睡了！这床从破败的街角捡来，闻起来像一堆腐烂的堆肥，还糊着一层可疑的黏液。这笔买卖，你能不心动吗？",
+      "0x7FA5D152": "用堆肥喂幼虫",
+      "0x8980AFDA": "堆肥",
+      "0xB6B090A8": "把废料变成堆肥，并减少用水。堆肥如果一直不用，可能会自燃。",
+      "0xBE3A2E80": "目前没有可用的堆肥。",
+      "0xD4236F98": "用堆肥喂放屁甲虫",
+      "0xE05B2C90": "堆肥堆"
+    },
+    "example": [
+      "Adding nutrients to a plant will boost its ability to Evolve; the better the compost, the greater the boost.",
+      "给植物补充养分可以促进它进化。堆肥越好，效果越明显。",
+      "source"
+    ]
+  },
+  {
+    "word": "composting",
+    "ipa": "ˈkɑmpoʊstɪŋ",
+    "meaning": "堆肥，指把厨余、落叶等有机废料分解并制成堆肥的过程。也是 compost 的现在分词。放在 system 或 container 前，表示该系统或容器用于堆肥。",
+    "scene": "",
+    "refs": {
+      "0x1CABA061": "在这次新机遇中，{0.SimFirstName} 要用更环保的新技术改善模拟市民的生活。大胆设想，尽情享受装上第一个堆肥容器的成就感。",
+      "0x56C7C64C": "堆肥容器能让这个马桶更省水，还会产生可燃的堆肥。记得装个昆虫养殖箱，不然可就要着火了！",
+      "0x688B42DB": "在马桶上安装一个堆肥容器。",
+      "0x6CE6A242": "在亮堂堂的冰柜上，可爱的社交兔蹦蹦跳跳。它又蹦了一下，才停下来打量一只小母鸡。小鸡正看着模拟市民尝试堆肥，看得出了神。「我赌一千，你撑不过这场社交平台垃圾帖大赛。」「没问题！」小鸡说。它坚信自己能坚持，因为它的喙经得起碰撞。但要避免受伤，小鸡必须稳住性子，慢慢来。兔子发帖飞快，是社交平台上的发帖高手，小鸡却不慌不忙。兔子一时起意，丢下正当劲头的小鸡歇去了。没过多久，小鸡走了好运，发帖数悄悄超过了兔子。它慢慢发帖，反倒赢了比赛。兔子想不到小鸡竟比它这个老手还会玩文字梗。小鸡得意地说：「这下可丢脸了吧！」通过帮助商人完成了这则寓言。",
+      "0x6FF9DFD2": "继续升级堆肥容器",
+      "0x840BC0B0": "用环保零件制作的堆肥容器",
+      "0xB7A85E21": "在亮堂堂的冰柜上，可爱的社交兔蹦蹦跳跳。它又蹦了一下，才停下来打量一只小母鸡。小鸡正看着模拟市民尝试堆肥，看得出了神。「我赌一千，你撑不过这场社交平台垃圾帖大赛。」「没问题！」小鸡说。它坚信自己能坚持，因为它的喙经得起碰撞。但要避免受伤，小鸡必须稳住性子，慢慢来……取得一件物品、回归自然，并与模拟市民交谈。",
+      "0xE162B198": "堆肥容器",
+      "0xF23EC692": "安装一个堆肥容器"
+    },
+    "example": [
+      "A composting container makes this toilet use less water and produce flammable compost. Just be sure to install an Insect Farm or things could get toasty!",
+      "堆肥容器能让这个马桶更省水，还会产生可燃的堆肥。记得装个昆虫养殖箱，不然可就要着火了！",
+      "source"
+    ]
+  },
+  {
+    "word": "compostable",
+    "ipa": "ˈkɑmpoʊstəbəl",
+    "meaning": "可堆肥的。指能在适当的堆肥条件下分解的材料或垃圾。",
+    "scene": "",
+    "refs": {
+      "0x1666064C": "看着挺美味，但这些东西可不能吃。它们由上等的可堆肥塑料制成，让你尽享地上堆满食物残渣的效果，还几乎闻不到臭味！",
+      "0x5DDE229F": "有了带香味的可堆肥锯末、雨水回收系统和手工雕刻的马桶座圈，「可靠乡村」随时能帮你解决内急。",
+      "0x9913AA67": "看着挺美味，但这些东西可不能吃。它们由上等的可堆肥塑料制成，让你尽享地上堆满食物残渣的效果，还几乎闻不到臭味！",
+      "0xE87712A9": "这块用地会产生可堆肥垃圾和可回收垃圾，户外垃圾桶也有容量上限。你得主动管理垃圾！需要「绿色生活」。"
+    },
+    "example": [
+      "It may look scrumptious, but this food is not for eating. Made from the finest compostable plastics, enjoy all the benefits of a floor littered with food scraps without hardly any of the stench!",
+      "看着挺美味，但这些东西可不能吃。它们由上等的可堆肥塑料制成，让你尽享地上堆满食物残渣的效果，还几乎闻不到臭味！",
+      "source"
+    ]
+  },
+  {
+    "word": "compost pile",
+    "ipa": "ˈkɑmpoʊst paɪl",
+    "meaning": "堆肥堆。把厨余、落叶等有机原料集中堆放，让它们分解成堆肥。",
+    "scene": "",
+    "refs": {
+      "0xE05B2C90": "堆肥堆"
+    },
+    "example": [
+      "Do add lime, small amounts of wood ashes or crushed eggshells to the compost pile.",
+      "在堆肥堆中添加石灰、少量木灰或碎蛋壳。",
+      [
+        11602539,
+        "Cangarejo",
+        1,
+        null,
+        "",
+        0
+      ]
+    ]
+  },
+  {
+    "word": "composting container",
+    "ipa": "ˈkɑmpoʊstɪŋ kənˈteɪnɚ",
+    "meaning": "堆肥容器。游戏中是可为马桶安装的升级部件，用来把废料变成堆肥。",
+    "scene": "",
+    "refs": {
+      "0x1CABA061": "在这次新机遇中，{0.SimFirstName} 要用更环保的新技术改善模拟市民的生活。大胆设想，尽情享受装上第一个堆肥容器的成就感。",
+      "0x56C7C64C": "堆肥容器能让这个马桶更省水，还会产生可燃的堆肥。记得装个昆虫养殖箱，不然可就要着火了！",
+      "0x688B42DB": "在马桶上安装一个堆肥容器。",
+      "0x6FF9DFD2": "继续升级堆肥容器",
+      "0x840BC0B0": "用环保零件制作的堆肥容器",
+      "0xE162B198": "堆肥容器",
+      "0xF23EC692": "安装一个堆肥容器"
+    },
+    "example": [
+      "Install a Composting Container on a toilet.",
+      "在马桶上安装一个堆肥容器。",
+      "source"
+    ]
+  },
+  {
+    "word": "moment of truth",
+    "ipa": "ˈmoʊmənt əv truθ",
+    "meaning": "惯用语。决定性的时刻，见真章的时候。事情到了要接受检验、揭晓结果或作出关键行动的关头。",
+    "scene": "",
+    "refs": {
+      "0x16BCC519": "关键时刻",
+      "0x3B32D406": "关键时刻到了……该做神仙菜了。完成「关键时刻」和「劳动的果实」这两项任务，一起庆祝这件大事吧！"
+    },
+    "example": [
+      "This is the moment of truth…  It’s time to cook the Ambrosia. Complete the quests The Moment of Truth and Fruits of Your Labor and let's celebrate this monumental occasion!",
+      "关键时刻到了……该做神仙菜了。完成「关键时刻」和「劳动的果实」这两项任务，一起庆祝这件大事吧！",
+      "source"
+    ]
+  },
+  {
+    "word": "the moment of truth",
+    "ipa": "ðə ˈmoʊmənt əv truθ",
+    "meaning": "惯用语。决定性的时刻，见真章的时候。事情到了要接受检验、揭晓结果或作出关键行动的关头。",
+    "scene": "",
+    "refs": {
+      "0x16BCC519": "关键时刻",
+      "0x3B32D406": "关键时刻到了……该做神仙菜了。完成「关键时刻」和「劳动的果实」这两项任务，一起庆祝这件大事吧！"
+    },
+    "example": [
+      "This is the moment of truth…  It’s time to cook the Ambrosia. Complete the quests The Moment of Truth and Fruits of Your Labor and let's celebrate this monumental occasion!",
+      "关键时刻到了……该做神仙菜了。完成「关键时刻」和「劳动的果实」这两项任务，一起庆祝这件大事吧！",
+      "source"
+    ]
+  },
+  {
+    "word": "redoubt",
+    "ipa": "rɪˈdaʊt",
+    "meaning": "军事用语。堡垒、独立防御工事，通常为封闭式。也可比喻某种势力、制度或观念最后据守的堡垒。",
+    "scene": "",
+    "refs": {
+      "0x324E1E24": "水闸堡"
+    },
+    "example": [
+      "Let them hole up in the redoubt -- our troops will pass right by.",
+      "就让他们躲在堡垒里吧，我们的部队会直接从旁边过去。",
+      [
+        8965560,
+        "earthsophagus",
+        0,
+        null,
+        "",
+        0
+      ]
+    ]
+  },
+  {
+    "word": "Waterlock Redoubt",
+    "ipa": "ˈwɔtɚlɑk rɪˈdaʊt",
+    "meaning": "专名。水闸堡，《模拟人生 4》温登堡的一处住宅地段。",
+    "scene": "",
+    "refs": {
+      "0x324E1E24": "水闸堡"
+    },
+    "example": [
+      "The Behr household lives on the Waterlock Redoubt lot.",
+      "贝尔一家住在水闸堡地段。",
+      null
+    ]
+  },
+  {
     "word": "Fett",
     "ipa": "fɛt",
     "meaning": "专名。费特，《星球大战》角色波巴·费特（Boba Fett）的姓。波巴·费特是一名赏金猎人。",

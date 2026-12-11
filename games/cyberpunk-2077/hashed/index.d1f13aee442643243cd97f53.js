@@ -1,1 +1,0 @@
-document.currentScript.records = {"book.js":"5e42e0765c1497487ad1205c","reviewed-lines.js":"2613ebc78517a0ccf87b7c58","source-ids.js":"d9616e8274c277b2fe6f141b","supplement.js":"26e78210cfebbc6fa9bf4d60","translation-notes.js":"5b41ec20bd2cbce03fa07e04"};

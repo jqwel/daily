@@ -1,5 +1,6 @@
 import {createServer} from "node:http";
-import {createReadStream, mkdirSync, readFileSync, realpathSync, statSync} from "node:fs";
+import {mkdirSync, readFileSync, realpathSync, statSync} from "node:fs";
+import {open} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {pipeline} from "node:stream/promises";
@@ -89,19 +90,30 @@ function setReviewWord(root,word,listed) {
     return true;
 }
 
-function publicFile(root,pathname) {
+const privatePart = name => name.startsWith(".") || /[. ]$/.test(name) || ["todo","test-results","node_modules"].includes(name.toLowerCase());
+
+function publicPath(pathname) {
     let decoded;
     try { decoded = decodeURIComponent(pathname); } catch { fail(400,"无效路径。"); }
     const parts = decoded.split("/").filter(Boolean);
-    const privatePart = name => name.startsWith(".") || /[. ]$/.test(name) || ["todo","test-results","node_modules"].includes(name.toLowerCase());
     if (/[\\:\x00-\x1f]/.test(decoded) || parts.some(privatePart)) fail(404,"文件不存在。");
-    let file = path.join(root,...parts);
+    return parts.join(path.sep);
+}
+
+function publicFile(root,relative) {
+    let file = path.join(root,relative);
     const directory = statSync(file).isDirectory();
     if (directory) file = path.join(file,"index.html");
     file = realpathSync(file);
     const rel = path.relative(root,file);
     if (path.isAbsolute(rel) || rel.split(path.sep).some(privatePart)) fail(404,"文件不存在。");
     return {file,directory};
+}
+
+async function openPublicFile(root,pathname) {
+    const relative = publicPath(pathname);
+    const {file,directory} = publicFile(root,relative);
+    return {file,directory,handle:await open(file,"r")};
 }
 
 export function createReviewServer(directory = projectRoot) {
@@ -130,28 +142,32 @@ export function createReviewServer(directory = projectRoot) {
                 return;
             }
             if (request.method !== "GET" && request.method !== "HEAD") fail(405,"请求方法无效。");
-            const {file,directory} = publicFile(root,pathname);
-            if (directory && !pathname.endsWith("/")) {
-                response.writeHead(308,{Location:"http://"+host+pathname+"/"+search});
-                response.end();
-                return;
+            const {file,directory,handle} = await openPublicFile(root,pathname);
+            try {
+                if (directory && !pathname.endsWith("/")) {
+                    response.writeHead(308,{Location:"http://"+host+pathname+"/"+search});
+                    response.end();
+                    return;
+                }
+                const ext = path.extname(file).toLowerCase();
+                if (!Object.hasOwn(mime,ext)) fail(404,"文件不存在。");
+                response.setHeader("Content-Type",mime[ext]+(mime[ext].startsWith("text/") ? "; charset=utf-8" : ""));
+                if (ext === ".html") {
+                    response.setHeader("Cache-Control","no-store");
+                    const html = (await handle.readFile("utf8")).replace(/<head\b[^>]*>/i,'$&<meta name="daily-local-review" content="enabled">');
+                    response.end(request.method === "HEAD" ? undefined : html);
+                    return;
+                }
+                const {size,mtimeMs} = await handle.stat();
+                const tag = 'W/"'+size+'-'+mtimeMs+'"';
+                response.setHeader("ETag",tag);
+                if (request.headers["if-none-match"] === tag) { response.writeHead(304); response.end(); return; }
+                response.setHeader("Content-Length",size);
+                if (request.method === "HEAD") response.end();
+                else await pipeline(handle.createReadStream({autoClose:false}),response);
+            } finally {
+                await handle.close();
             }
-            const ext = path.extname(file).toLowerCase();
-            if (!Object.hasOwn(mime,ext)) fail(404,"文件不存在。");
-            response.setHeader("Content-Type",mime[ext]+(mime[ext].startsWith("text/") ? "; charset=utf-8" : ""));
-            if (ext === ".html") {
-                response.setHeader("Cache-Control","no-store");
-                const html = readFileSync(file,"utf8").replace(/<head\b[^>]*>/i,'$&<meta name="daily-local-review" content="enabled">');
-                response.end(request.method === "HEAD" ? undefined : html);
-                return;
-            }
-            const {size,mtimeMs} = statSync(file);
-            const tag = 'W/"'+size+'-'+mtimeMs+'"';
-            response.setHeader("ETag",tag);
-            if (request.headers["if-none-match"] === tag) { response.writeHead(304); response.end(); return; }
-            response.setHeader("Content-Length",size);
-            if (request.method === "HEAD") response.end();
-            else await pipeline(createReadStream(file),response);
         } catch (error) {
             if (response.headersSent || response.destroyed) { response.destroy(); return; }
             const status = error.status || (["ENOENT","ENOTDIR"].includes(error.code) ? 404 : 500);

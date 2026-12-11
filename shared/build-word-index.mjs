@@ -104,11 +104,15 @@ async function visit(dir) {
             projects[id] = title;
             const counts = entries.filter(entry => entry.count > 0).map(entry => entry.count);
             const rating = run("dailyWords.frequencyScale")(counts);
+            const gameAliases = new Map();
             if (game) {
                 gameProjects[id] = game;
                 const reviewFile = path.posix.join(dir,"reviewed.json");
-                if (existsSync(path.join(root,reviewFile))) lookupLemmas.set(id,new Map(
-                    JSON.parse(read(reviewFile)).filter(item=>item.lemma).map(item=>[runSpelling(item.word),item.lemma])));
+                if (existsSync(path.join(root,reviewFile))) {
+                    const reviews = JSON.parse(read(reviewFile));
+                    lookupLemmas.set(id,new Map(reviews.filter(item=>item.lemma).map(item=>[runSpelling(item.word),item.lemma])));
+                    for (const {word,aliases} of reviews) if (aliases?.length) gameAliases.set(runSpelling(word),aliases);
+                }
             }
             if (reviewed) {
                 writeGeneratedText(path.join(root,dir,"reviewed-lines.js"),"const gameReviewedLines = " + JSON.stringify(reviewed) + ";\n");
@@ -118,7 +122,8 @@ async function visit(dir) {
             }
             for (const {word,href,aliases = [],count,definition,scene,channels} of entries) {
                 if (game) gameDetails.add(id,word,definition,[count,null,scene || "",channels]);
-                const metadata = count ? [...aliases, {count, rating:rating(count)}] : aliases;
+                const names = [...aliases,...(gameAliases.get(runSpelling(word)) || [])];
+                const metadata = count ? [...names, {count, rating:rating(count)}] : names;
                 add(word,id,path.posix.join(dir,href),metadata);
             }
             continue;
@@ -189,12 +194,18 @@ for (const [full,game] of gamesBySpelling)
         for (const [project,title,href] of otherProjects.get(part) || []) linkGameTerm(game,project,title,href);
 const phraseLinks = [...related].sort(([a],[b])=>a.localeCompare(b,"en"))
     .map(([word,rows])=>[word,[...rows.values()]]);
+const directoryOrder = new Map([...read("games/index.html").matchAll(/<a class="topic-row" href="([^"]+)"/g)]
+    .map(([,href],index)=>["games/"+href,index]));
+const gameLinkRank = ([,href])=>directoryOrder.get(href.split("#",1)[0]) ?? directoryOrder.size;
 // Keep compression tables local so a new link can only renumber patterns in its own shard.
 function packExactLinks(entries) {
     const prefixes = {}, patterns = [], patternIds = new Map();
     const exact = entries.map(([word,refs])=>{
         const encoded = encodeURIComponent(word), suffix = "#entry="+encoded;
-        const pattern = [...refs].map(([id,href])=>{
+        const orderedGames = [...refs].filter(([id])=>Object.hasOwn(gameProjects,id))
+            .sort((a,b)=>gameLinkRank(a)-gameLinkRank(b)).values();
+        const pattern = [...refs].map(ref=>{
+            const [id,href] = Object.hasOwn(gameProjects,ref[0]) ? orderedGames.next().value : ref;
             if (href.endsWith(suffix)) {
                 prefixes[id] ??= href.slice(0,-suffix.length)+"#entry=";
                 if (href === prefixes[id]+encoded) return id;

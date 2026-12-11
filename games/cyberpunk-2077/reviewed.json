@@ -1,5 +1,29 @@
 [
   {
+    "word": "moment of truth",
+    "ipa": "ˈmoʊmənt əv truθ",
+    "meaning": "惯用语。决定性的时刻，见真章的时候。事情到了要接受检验、揭晓结果或作出关键行动的关头。",
+    "scene": "",
+    "refs": {
+      "1792505507716673536:female": "关键时刻到了。上吧……",
+      "1938634989047885824:female": "噢，关键时刻到了。上吧。",
+      "1938634989047885824:male": "关键时刻到了。开始了。",
+      "2231792818103394308:female": "关键时刻到了！"
+    },
+    "example": [
+      "In Algeria, the moment of truth has come.",
+      "阿尔及利亚迎来了决定性的时刻。",
+      [
+        7863446,
+        "Amastan",
+        0,
+        null,
+        "",
+        0
+      ]
+    ]
+  },
+  {
     "word": "fat-assed",
     "ipa": "ˈfætˌæst",
     "scene": "",
@@ -8754,6 +8778,7 @@
   },
   {
     "word": "bankin'",
+    "aliases": ["bankin"],
     "ipa": "ˈbæŋkɪn",
     "meaning": "banking 的口语省音。bank on 表示把希望寄托在某事上、指望它起作用。",
     "scene": "游戏对白",

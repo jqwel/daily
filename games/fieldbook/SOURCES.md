@@ -16,6 +16,10 @@ DLC 索引从固定快照的职业路线、抱负、特征、物件、互动和�
 
 ## 词形、例句与计数
 
+《Date Everything!》以含 Self Care 对话的社区导出为本体对白底本。按 Ink 路径对照慕容樱媛简中汉化包 v1.0，数字构建号未证实。专题展示已完成语境校订的词条，配以本站编写或保留原署名和许可的双语例句。游戏出处位置保存在构建数据中供回查。DLC 路线和待确认归属的记录不计入本体词频。界面先核对字段或运行时映射，尚未计入对白词频。[英文导出来源](https://bazarowespolszczenia.pl/gra/date_everything)
+
+游戏语料按实际拼写计数。带点或和号的缩写保留为独立词形，卷撇号和直撇号归到同一查词键。对白里的缩约、带连字符的写法和已核实的连续短语可按各自词形查询。
+
 - 「游戏出处」在「例句」前展示完整英中原文。两处引用同一句时，只在游戏出处展示，保留不同译文、校注及署名。出处先按完整英文合并，再以每页 20 段分页。大小写、标点或用词不同的原文各占一段。游戏标签放在英文原文上方，英文下方紧接全部中文译文。标签只显示游戏名，同作同链接合并，不同链接各自保留。有链接的标签打开原出处，无链接的标签禁用。
 - 各作按实际英文记录独立计数。同行中重复出现的完整词形分别计数；同一来源的男女声共享完全相同的台词时合并。频率包含同形词的各种用法，可在出处中核对。各作独立排位，采用与 GTA VI 相同的五枚分色星。
 - 普通词的中文义项由 ECDICT 提供。独立变形按词性与可核对的原形关系补义。优先选择与词形完全匹配、直接英中相连的 Tatoeba 例句，并优先选择词义在中文例句中有对应表达的记录。许可、作者和句号在每条例句下可查。对没有配对句的条目可使用原词形游戏例句。专题词条另有结合上下文编写的双语例句。普通词的词典义、机器参考译文与人工校订的场景义项应分别看待。[ECDICT 词典及许可证](../gta-vi/lexicon/ECDICT-LICENSE.txt) · [Tatoeba 使用条款](https://tatoeba.org/en/terms_of_use)
@@ -25,6 +29,18 @@ DLC 索引从固定快照的职业路线、抱负、特征、物件、互动和�
 - `translation-notes.js` 按原始记录保存中文补充。模拟人生的长文本节选标为「本站节译」。极乐迪斯科有少数分支的简中字段只有引号，另一分支存在完全相同的英文及完整简中时，会注明译文所在分支。找不到对照时注明「本站译文」。
 
 ## 重建与验证
+
+《Date Everything!》的扫描入口是 `games/fieldbook/date_everything.py`。输入波兰语补丁 ZIP、已解压的简中补丁目录和新的 SQLite 目标路径。可加 `--verify-ui-assets` 用 UnityPy 核对实际界面字段，再用 `--publish-reviewed games/date-everything/data.js` 导出已校订词条。随后运行共享索引构建与验证。词条编辑集中在 `date-everything-reviewed.json`，本站例句与游戏出处位置分别保存。
+
+本地简中补丁可放在仓库根目录的 `.local-game-inputs/DateEverything_汉化补丁_v1.0/`。常规共享索引重建使用已生成的词库数据，重新扫描、核对界面资源或导出双语出处时才需读取补丁。
+
+词条批次可追加 `--reuse-scan PREVIOUS.sqlite3`。当英文导出、中文补丁资源、界面核对选项及扫描规则均匹配时，新数据库沿用之前的出处和界面核验结果，只更新词条。指纹缺失或变化时执行全量扫描。
+
+本机核对原句可加 `--export-local-sources`，将对应词条的双语出处生成到 Git 忽略的 `games/date-everything/local-source/`。本地页面在「游戏出处」复用共享排序、去重和分页，标明汉化补丁简中。超过 256 条出处的词条分块写入，页面先读取分组与译文状态，再按页读取所需原句。发现缺译或误译时，可按 Ink 路径在 `games/date-everything/translation-notes.json` 添加人工译文。缺译显示「本站译文」，原译与校译同时存在时分别标明来源。词条或校译更新后重新生成方可匹配新的出处索引。
+
+SQLite 的 `pending_review` 列出全部尚未收录的本体词形、计数和词典线索。用词形在 `pending_review_occurrence` 查对白或选项的全部位置，在 `example_lead` 查可供复核的双语例句编号。仅出现一次和没有词典线索的词形也在待核视图中。
+
+界面资源共核对 4,416 个字段，其中 2,098 个字段含中文，31 个由运行时映射覆盖，2,267 个仍为原英文，另有 5 个英文标点或名称变体。其余 15 个都是补丁缺失的 `base_team17_asset_assets_all.bundle` 内的 `ActivityDefinition.displayText` 字段。补丁内的 PC 程序程序集使用 `NullActivitiesImpl`，其平台支持和适用性检查均返回 false。现有资源无法核实这 15 个活动名称的译文或主机版显示。
 
 `build.py` 的第一个参数指向游戏资源目录，第二个参数指向[与 GTA VI 共用的词典输入](../gta-vi/tools/SOURCES.md)。第三方依赖沿用其中的 fastText、msgpack 和 eSpeak NG 等工具。翻译脚本另用 ctranslate2、sentencepiece 与 OpenCC。原始快照、模型和可续跑的翻译缓存均在生成目录外保存。
 
@@ -73,15 +89,15 @@ python shared/verify_chinese.py
 
 《模拟人生 4》的 Everdew 对应「恒露森林」，Wanderwood Wilds 对应「漫林野地」。悦诗绿境和渡鸦之森分别对应 Innisgreen 与 Ravenwood。萨巴克是巴图的纸牌游戏。死亡学和宝石学各是独立技能，Trendi 是游戏中的时尚应用。游戏原句按字符串键保留，专名沿用发行方的写法。[恒露森林](https://help.ea.com/zh/articles/the-sims/the-sims-4/fairy-guide/) · [悦诗绿境](https://www.ea.com/zh-hans/games/the-sims/the-sims-4/news/enchanted-by-nature-expansion-pack) · [渡鸦之森](https://www.ea.com/zh-hans/games/the-sims/the-sims-4/news/the-sims-4-life-and-death-creator-builds) · [冒险启程](https://www.ea.com/zh-hans/games/the-sims/the-sims-4/news/adventure-awaits-expansion-pack) · [巴图之旅](https://www.ea.com/zh-hans/games/the-sims/the-sims-4/buy/addon/the-sims-4-star-wars-journey-to-batuu-game-pack) · [死亡学](https://help.ea.com/zh/articles/the-sims/the-sims-4/thanatology-skill/) · [宝石学](https://help.ea.com/zh/articles/the-sims/the-sims-4/gemology-skill/) · [Trendi](https://www.ea.com/zh-hans/games/the-sims/the-sims-4/news/ymts-depop-sellers)
 
-### 四款游戏的全部未收词形
+### 游戏语料中的全部未收词形
 
-运行 `python games/fieldbook/cover_forms.py GAME_INPUTS DICTIONARY_INPUTS OUTPUT_DIR --translation-cache TRANSLATION_CACHE.sqlite`。它逐条读取四款游戏的固定原文，区分已收词形、经过双语文本匹配的新增词形、外语或标记疑点、尚待确认的原词义。每款作品的报告列出原词形、出现次数、记录数、示例英中原文、译文来源和全部记录键。只有一次的拼写同样进入报告。完整保留账号中的下划线和连字符。诡奇小镇的异体英文字形在整条原文符合游戏写法时才逐字转写，保留原记录和完整原词，并标明切分时残留的字形片段。产物 `corpus-forms.json` 将能确认归属的词提交给原有游戏词典构建器。自动匹配所得释义仍需逐句复核，单一机器译句不能证明义项。双语资源仅给出社交账号时，展示原账号，并明确区分游戏标签和本站编写的使用例句。
+运行 `python games/fieldbook/cover_forms.py GAME_INPUTS DICTIONARY_INPUTS OUTPUT_DIR --translation-cache TRANSLATION_CACHE.sqlite`。它逐条读取已配置作品的固定原文，区分已收词形、经过双语文本匹配的新增词形、外语或标记疑点、尚待确认的原词义。每款作品的报告列出原词形、出现次数、记录数、示例英中原文、译文来源和全部记录键。只有一次的拼写同样进入报告。完整保留账号中的下划线和连字符。诡奇小镇的异体英文字形在整条原文符合游戏写法时才逐字转写，保留原记录和完整原词，并标明切分时残留的字形片段。产物 `corpus-forms.json` 将能确认归属的词提交给原有游戏词典构建器。自动匹配所得释义仍需逐句复核，单一机器译句不能证明义项。双语资源仅给出社交账号时，展示原账号，并明确区分游戏标签和本站编写的使用例句。
 
 赛博朋克字幕中的 `kiroshi` 记录把义眼显示的英文保存在 `t` 字段。`mothertongue` 的前后句保存在 `b`、`a`，夹入的外语用省略号标出。构建器与页面读取同一英文内容。原始记录仍可按字幕键回查。模拟人生音乐署名按曲名、表演者、创作者和艺名配对。只有每处命中都支持署名义时才按这条规则收词，并保留完整署名、曲名及本站署名节译。资料片情绪状态同时对照调校 XML 的名称和说明键。例如 `S.W.E.A.T.` 的五个字母在同一状态说明中逐项展开。
 
 GTA 的载具、改装和穿戴名称可由同一分类菜单的英中整项配对确认。对白中的省音词同时核对完整拼写及中文语境，人工复核的义项固定到[对应原句](spoken-form-review.json)。极乐迪斯科的姓名成分需要能与说话人全名的简中逐段对应，并在另一句英文对白中以相同拼写指向同一名字。词频覆盖可确认的原文出现次数；单作代表例句优先保留能看出义项的原句。纯资源标记、字幕中有语种标记的外语片段和从未独立出现的社交标识成分保留原文键，核对表不为这些片段套用英语词典义或英文读音。
 
-先重建 GTA 和其他三作，再用同一条命令追加 `--verify`，复查结果与实际发布的游戏词条。仓库的 [inventory](inventory/) 目录保存四款游戏的完整词形清单，每行附出现次数、记录数、处理结果和一条原文键。详表在输出目录另列全部记录键。追加 `--inventory-only` 可只更新详表，`--project` 可单独重建或检查某款游戏。已有未收清单可用 `--baseline PREVIOUS.json` 对照，文件按游戏 ID 保存词形数组；每项都必须有当前候选或已收词条可追溯。译文缓存按完整英文匹配，保留同一快照的缓存可复现机译比对。
+先重建 GTA VI 和其余已接入作品，再用同一条命令追加 `--verify`，复查结果与实际发布的游戏词条。仓库的 [inventory](inventory/) 目录保存各作品的完整词形清单，每行附出现次数、记录数、处理结果和一条原文键。详表在输出目录另列全部记录键。追加 `--inventory-only` 可只更新详表，`--project` 可单独重建或检查某款游戏。已有未收清单可用 `--baseline PREVIOUS.json` 对照，文件按游戏 ID 保存词形数组；每项都必须有当前候选或已收词条可追溯。译文缓存按完整英文匹配，保留同一快照的缓存可复现机译比对。
 
 运行 `python games/fieldbook/prepare_form_review.py OUTPUT_DIR DICTIONARY_INPUTS REVIEW_CACHE.sqlite ALL_FORMS.tsv --model OPUS_MODEL --disco-dialogue GAME_INPUTS/fayde.db` 可生成全量核对表，附参考音标、词义线索及可得的双语上下文。词义线索分别标注本作、跨游戏共享词义、ECDICT、中文维基词典或由已有词形推导。极乐迪斯科按原数据库的分支关系列出前置与后续对白，保留说话人、英中原文和记录键。已有中文校注另列一栏，保留游戏原译和校订依据。审校机译单列，可续跑。人工核准前，保留源数据中的翻译类别。
 
@@ -89,7 +105,7 @@ GTA 的载具、改装和穿戴名称可由同一分类菜单的英中整项配�
 
 ## 从例句收录词形
 
-共享索引逐条读取四款游戏展示的双语例句、地图和元素例句，以及静态专题中成对标注的英中段落。词形索引包含原文中的功能词、屈折形式、缩约、保留标点的缩写，以及连字符复合词和组成词。每个词形指向包含它的原句，使用次数、释义和外部词典命中情况不影响提取。全站速查的「例句用词」候选按需读取分页的原句。按完整英文原句合并重复记录，再按词形分页。合并时统一空白和 Unicode 组合字符，保留大小写、标点与词序。每句保留不同的中文译文、游戏归属、署名、许可和来源链接。游戏词频独立按真实游戏语料计算。
+共享索引逐条读取已接入作品展示的双语例句、地图和元素例句，以及静态专题中成对标注的英中段落。词形索引包含原文中的功能词、屈折形式、缩约、保留标点的缩写，以及连字符复合词和组成词。每个词形指向包含它的原句，使用次数、释义和外部词典命中情况不影响提取。全站速查的「例句用词」候选按需读取分页的原句。按完整英文原句合并重复记录，再按词形分页。合并时统一空白和 Unicode 组合字符，保留大小写、标点与词序。每句保留不同的中文译文、游戏归属、署名、许可和来源链接。游戏词频独立按真实游戏语料计算。
 
 运行 `node shared/verify-example-words.mjs test-results/example-gloss-review.tsv` 可按命中例句数导出待核词形。每行保留实际原句、译文和来源，优先列出可定位的游戏原文。
 

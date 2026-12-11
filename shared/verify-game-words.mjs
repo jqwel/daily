@@ -131,9 +131,15 @@ for (const [id,file] of Object.entries(scopeFiles)) {
         exactLinks.get(spelling).push([id,href]);
     }
 }
-for (const [spelling,refs] of exactLinks)
-    assert.equal(JSON.stringify(words.destinations(links[words.linkBucket(spelling)],spelling)),
-        JSON.stringify(refs.length>1 ? refs : []),spelling);
+const gameDirectory = readFileSync(new URL("../games/index.html",import.meta.url),"utf8");
+const directoryOrder = [...gameDirectory.matchAll(/<a class="topic-row" href="([^"]+)"/g)]
+    .map(([,href])=>"games/"+href);
+for (const [spelling,refs] of exactLinks) {
+    const actual = Array.from(words.destinations(links[words.linkBucket(spelling)],spelling));
+    assert.equal(JSON.stringify([...actual].sort()),JSON.stringify(refs.length>1 ? [...refs].sort() : []),spelling);
+    const ranks = actual.map(([,href])=>directoryOrder.indexOf(href.split("#",1)[0])).filter(rank=>rank>=0);
+    assert.deepEqual(ranks,[...ranks].sort((a,b)=>a-b),spelling+" game directory order");
+}
 assert.equal(links.reduce((count,part)=>count+Object.keys(part.exact).length,0),
     [...exactLinks.values()].filter(refs=>refs.length>1).length);
 const titleFiles = vm.runInContext("gameTitleCatalogues",context);
@@ -223,10 +229,11 @@ function chineseClues(senses) {
     return [...clues];
 }
 let total = 0, bilingual = 0, located = 0, flagged = 0;
+const locatorPacks = new Map();
 for (let bucket=0; bucket<words.shardCounts.definitions; bucket++) {
     const script = read("game-words/"+bucket+".js");
-    const records = JSON.parse(script.slice("document.currentScript.records = ".length).trim().slice(0,-1));
-    for (const [key,[ipa,examples,registers,evidence,metadata]] of Object.entries(records)) {
+    const definitions = JSON.parse(script.slice("document.currentScript.records = ".length).trim().slice(0,-1));
+    for (const [key,[ipa,examples,registers,evidence,metadata]] of Object.entries(definitions)) {
         const members = expected.get(key);
         const {senses,listings} = glossary.get(key);
         assert.deepEqual(new Set(listings.map(row=>row[0])),members,key);
@@ -237,17 +244,32 @@ for (let bucket=0; bucket<words.shardCounts.definitions; bucket++) {
             assert.equal(new Set(group.map(([,value])=>JSON.stringify(value))).size,group.length,key);
         }
         for (const id of members) {
-            const [primary,count] = metadata[id];
+            const [primary,count,locations] = metadata[id];
             assert.ok(examples[primary]?.[0].includes(id),key+" primary example "+id);
             if (id === "missions" || id === "miami") continue;
             assert.ok(Number.isSafeInteger(count) && count>0,key+" total records "+id);
             const data = evidence[id];
+            if (locations) {
+                const [folder,start,size] = locations;
+                assert.equal(folder,"games/"+id+"/locations",key);
+                assert.ok(!data && Number.isSafeInteger(start) && start>=0 && Number.isSafeInteger(size) && size>0,key);
+                const ids = new Set();
+                for (let offset=start;offset<start+count;offset++) {
+                    const file=folder+"/"+Math.floor(offset/size)+".js";
+                    if (!locatorPacks.has(file)) locatorPacks.set(file,records("../"+file));
+                    const [locator,place] = locatorPacks.get(file)[offset%size];
+                    assert.ok(locator && place && !ids.has(locator),key+" unique source locations");
+                    ids.add(locator);
+                }
+                continue;
+            }
             assert.ok(data?.length,key+" source locators "+id);
             assert.ok(id==="gta" ? count===data.reduce((a,b)=>a+b,0) : count>=data.length,key+" evidence count "+id);
             if (id === "gta") assert.ok((data.length === 3 || (data.length === 4 && data[3] > 0)) &&
                 data.every(n=>Number.isSafeInteger(n) && n >= 0),key);
             else for (const [rid,place,,index] of data) {
-                assert.ok(rid && place && examples[index]?.[0].includes(id) && examples[index][1][1],key);
+                assert.ok(rid && place && (index===null || examples[index]?.[0].includes(id) && examples[index][1][1]),key);
+                if (index===null) assert.ok(count===data.length && data.every(row=>row[3]===null),key+" locator coverage "+id);
             }
         }
         for (const [ids,note] of registers) assert.ok(ids.every(id=>members.has(id)) && note[0] && note[1],key);

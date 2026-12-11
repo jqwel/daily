@@ -2,7 +2,7 @@
 
 // One spelling has one set of Chinese senses; the selected title only limits evidence and frequency.
 const gameLibrary = (() => {
-    const order = ["gta","missions","cyberpunk-2077","the-sims","disco-elysium"];
+    const order = ["gta","missions","cyberpunk-2077","the-sims","disco-elysium","date-everything"];
     const priority = id => order.includes(id) ? order.indexOf(id) : order.length;
     const owner = dailyWords.gameOwner;
     const entries = new Map();

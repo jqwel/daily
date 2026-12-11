@@ -1,0 +1,1 @@
+document.currentScript.records = {"book.js":"59cc9aca6ae0753d3a802f0b","pack-sources.js":"75ff2423c86a9d3b755420a8","reviewed-lines.js":"3d420f4d99388741399bd28e","source-ids.js":"c59ae8c42de4fecbaae8c5f3","translation-notes.js":"e9e48b8b2e55f11006fb011a"};

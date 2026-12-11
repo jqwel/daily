@@ -5,11 +5,14 @@ __pycache__/
 *.tmp
 *.sync-tmp
 *.log
+/.retired-shards/
 
 # 浏览器测试的报告、截图与追踪文件
 /playwright-report/
 /test-results/
 
 # 本机离线语料副本
+/.local-game-inputs/
 /games/gta-vi/lexicon/local-game-examples.js
 /games/gta-vi/lexicon/local-source/
+/games/date-everything/local-source/

@@ -124,6 +124,41 @@ const mergedGameSources = (() => {
     const hasChinese=text=>/[\u3400-\u9fff]/u.test(text || "");
     const hasTranslation=(label,text)=>/译|简中/.test(label) && hasChinese(text);
 
+    async function localInkFeed(member,metadata,load) {
+        const [,total,[,start]]=metadata[member.id];
+        const folder="games/date-everything/local-source/";
+        const index=await load(folder+"index.js");
+        const locator=index[dailyWords.spelling(member.word)];
+        if (!locator || locator[0]!==start || locator[1]!==total) return null;
+        const identity=locator[2] || String(start);
+        if (!/^(?:[0-9a-f]{24}|\d+)$/.test(identity)) return null;
+        const records=await load(folder+identity+".js");
+        const inline=Array.isArray(records);
+        const groups=inline ? records.map(([groupId,,zh,,siteTranslation])=>[
+            groupId,hasChinese(zh) || hasChinese(siteTranslation)
+        ]) : records.groups;
+        if (groups.length!==total) return null;
+        const read=inline ? indices=>indices.map(index=>records[index]) : async indices=>{
+            const {size,shards}=records;
+            const pages=new Map();
+            return Promise.all(indices.map(async index=>{
+                const page=Math.floor(index/size);
+                if (!pages.has(page)) pages.set(page,load(folder+shards[page]+".js"));
+                const rows=await pages.get(page);
+                return rows[index%size];
+            }));
+        };
+        return {
+            member,total,
+            localGroups:()=>groups.map(([groupId,translated])=>({groupId,translated})),
+            read:async indices=>(await read(indices)).map(([,en,zh,place,siteTranslation])=>{
+                if (!hasChinese(zh) && siteTranslation) return {en,zh:siteTranslation,label:"本站译文",place};
+                return {en,zh:hasChinese(zh) ? zh : "",label:"汉化补丁简中",place,
+                    note:siteTranslation && ["本站校译",siteTranslation]};
+            })
+        };
+    }
+
     function shard(id,key) {
         if (id==="gta") return Math.floor(key/1048576);
         if (id==="missions") return 0;
@@ -153,6 +188,7 @@ const mergedGameSources = (() => {
         const matches=overlaps && Object.hasOwn(overlaps,usage.english) ? overlaps[usage.english] : [];
         const matchingSources=[];
         const sources=await Promise.all(feeds.map(async feed=>{
+            if (feed.localGroups) return feed.localGroups();
             const wanted=new Set(matches.filter(([id])=>id===feed.member.id).map(([,key])=>key));
             if (total<=1 && !wanted.size) return [];
             const keys=await feed.keys();
@@ -192,9 +228,9 @@ const mergedGameSources = (() => {
         return groups;
     }
 
-    async function pages(root,members,evidence,examples,metadata,load,base,signal,renderGroup,usage) {
+    async function pages(root,members,evidence,examples,metadata,load,base,signal,renderGroup,usage,local=[]) {
         const dialog=root.closest("dialog, .lookup-page") || document;
-        const feeds=members.map(member=>feedFor(member,evidence,examples,metadata,load,base,dialog,signal))
+        const feeds=[...members.map(member=>feedFor(member,evidence,examples,metadata,load,base,dialog,signal)),...local]
             .filter(feed=>feed.total);
         if (!feeds.length) return;
         const heading=document.createElement("h3");
@@ -208,7 +244,7 @@ const mergedGameSources = (() => {
             if (!signal.aborted && list.isConnected) {
                 const retry=document.createElement("button");
                 retry.textContent="重新读取出处";
-                retry.onclick=()=>pages(root,members,evidence,examples,metadata,load,base,signal,renderGroup,usage);
+                retry.onclick=()=>pages(root,members,evidence,examples,metadata,load,base,signal,renderGroup,usage,local);
                 list.replaceChildren(retry);
             }
             return;
@@ -216,7 +252,7 @@ const mergedGameSources = (() => {
         if (signal.aborted || !list.isConnected) return;
         const size=20, count=Math.ceil(groups.length/size);
         const stateKey=dialog===document ? "bookSourcePage" : "lookupSourcePage";
-        const identity=members.map(m=>m.id).join("/")+"|"+members[0].word;
+        const identity=feeds.map(({member})=>member.id).join("/")+"|"+feeds[0].member.word;
         let generation=0;
         function show(page,scroll) {
             const ticket=++generation, start=(page-1)*size, end=Math.min(start+size,groups.length);
@@ -293,5 +329,5 @@ const mergedGameSources = (() => {
         const saved=history.state?.[stateKey];
         return show(saved?.identity===identity && Number.isInteger(saved.page) ? Math.max(1,Math.min(saved.page,count)) : 1,false);
     }
-    return {pages,groupedRecords};
+    return {pages,groupedRecords,localInkFeed};
 })();

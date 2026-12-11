@@ -200,7 +200,7 @@ const dailyLookup = (() => {
         }
         const [,detail,...aliases] = row;
         const stats = typeof aliases.at(-1) === "object" ? aliases.pop() : null;
-        const names = isGame(id) ? [] : aliases.map(dailyWords.key);
+        const names = id === "gta" ? [] : aliases.map(dailyWords.key);
         if (stats?.lemma) names.push(dailyWords.key(stats.lemma));
         return {id,word,spelling,key,order,aliases:names,href:id === "gta" ? null : detail,
             count:id === "gta" ? aliases[0] : stats?.count,rating:id === "gta" ? detail : stats?.rating};
@@ -804,7 +804,8 @@ const dailyLookup = (() => {
         const spelling = dailyWords.spelling(ref.word);
         const id = scope ? ref.id : globalId(ref.id);
         return rows.find(item => item.spelling === spelling && (item.id === id ||
-            (!scope && id === "examples" && item.id === "games")));
+            (!scope && id === "examples" && item.id === "games"))) ||
+            rows.find(item => item.id === id && item.aliases.includes(dailyWords.key(ref.word)));
     }
     const countPreference = randomPreference("count",12,[6,8,12,16,24]);
     async function randomSuggestions(scope, options, current) {
@@ -1132,6 +1133,28 @@ const dailyLookup = (() => {
         const word = selection.toString().trim();
         return word.length <= 180 ? word : "";
     }
+    function wordAtPointer({clientX, clientY, target}) {
+        const position = document.caretPositionFromPoint?.(clientX, clientY);
+        const caret = position ? null : document.caretRangeFromPoint?.(clientX, clientY);
+        const text = position?.offsetNode ?? caret?.startContainer;
+        if (text?.nodeType !== Node.TEXT_NODE || !target.contains(text)) return null;
+
+        const offset = position?.offset ?? caret.startOffset;
+        const range = document.createRange();
+        for (const {0:word, index} of text.data.matchAll(/@?[\p{Script=Latin}\p{M}\d]+(?:['’_-][\p{Script=Latin}\p{M}\d]+)*/gu)) {
+            if (index > offset) break;
+            const end = index + word.length;
+            if (end < offset || word.length > 180 || !/\p{Script=Latin}/u.test(word)) continue;
+            range.setStart(text, index);
+            range.setEnd(text, end);
+            // A caret can snap to neighboring text even when the pointer is in whitespace.
+            if (Array.from(range.getClientRects()).some(rect =>
+                clientX >= rect.left && clientX < rect.right && clientY >= rect.top && clientY < rect.bottom)) {
+                return {word, text, index};
+            }
+        }
+        return null;
+    }
     const selectionButton = node("button", "🔍");
     selectionButton.type = "button";
     selectionButton.className = "daily-selection-search";
@@ -1143,6 +1166,10 @@ const dailyLookup = (() => {
         placement = 0;
         buttonWord = "";
         selectionButton.remove();
+    }
+    function queryPageText(word) {
+        hideSelectionButton();
+        selectionQuery(word);
     }
     function placeSelectionButton() {
         placement = 0;
@@ -1187,11 +1214,7 @@ const dailyLookup = (() => {
         if (!placement && !dragging) placement = requestAnimationFrame(placeSelectionButton);
     }
     selectionButton.addEventListener("pointerdown", event => event.preventDefault());
-    selectionButton.addEventListener("click", () => {
-        const word = buttonWord;
-        hideSelectionButton();
-        selectionQuery(word);
-    });
+    selectionButton.addEventListener("click", () => queryPageText(buttonWord));
     document.addEventListener("selectionchange", queuePlacement);
     document.addEventListener("pointerdown", event => {
         if (event.button === 0 && event.target !== selectionButton) {
@@ -1214,12 +1237,46 @@ const dailyLookup = (() => {
     document.addEventListener("contextmenu", event => {
         // A touch long-press starts selection; the reader can adjust its handles before searching.
         if (event.defaultPrevented || event.pointerType === "touch" || event.target.closest(editable)) return;
-        const selected = selectedWord();
-        if (!selected) return;
+        const canReadPointer = event.button === 2 && !event.target.closest("select");
+        const word = selectedWord() || (canReadPointer && wordAtPointer(event)?.word);
+        if (!word) return;
         event.preventDefault();
-        hideSelectionButton();
-        selectionQuery(selected);
+        queryPageText(word);
     });
+    const tapControls = editable + ",a,button,select,label,summary,[role=button],[role=link]";
+    let touchStart, lastTap;
+    function clearTaps() { touchStart = lastTap = null; }
+    function tapDistance(a, b) { return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); }
+    document.addEventListener("touchstart", event => {
+        if (event.defaultPrevented || event.touches.length !== 1 || event.target.closest(tapControls)) {
+            clearTaps();
+            return;
+        }
+        touchStart = {point:event.touches[0], time:event.timeStamp};
+    }, {passive:true});
+    document.addEventListener("touchmove", event => {
+        if (touchStart && tapDistance(touchStart.point, event.touches[0]) > 12) clearTaps();
+    }, {passive:true});
+    document.addEventListener("touchcancel", clearTaps, {passive:true});
+    document.addEventListener("touchend", event => {
+        if (!touchStart) return;
+        const start = touchStart;
+        touchStart = null;
+        const point = event.changedTouches[0], time = event.timeStamp;
+        if (event.defaultPrevented || time - start.time > 300 || tapDistance(start.point, point) > 12) {
+            lastTap = null;
+            return;
+        }
+        const hit = wordAtPointer({clientX:point.clientX, clientY:point.clientY, target:event.target});
+        const previous = lastTap;
+        lastTap = hit && {hit, point, time};
+        if (!hit || !previous || time - previous.time > 350 || tapDistance(previous.point, point) > 24 ||
+            previous.hit.text !== hit.text || previous.hit.index !== hit.index) return;
+        lastTap = null;
+        // Suppress the browser's double-tap action only after the lookup gesture matches.
+        event.preventDefault();
+        queryPageText(hit.word);
+    }, {passive:false});
     document.addEventListener("click", event => {
         const anchor = event.target.closest("a[data-lookup-project], a[data-word][data-meaning]");
         if (!anchor) return;

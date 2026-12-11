@@ -43,6 +43,8 @@ export function globalLookup(collections, gameProjects, words, excluded) {
             }
             const stats = row.at(-1);
             merged[1] += (id === "gta" ? row[2] : stats?.count) || 0;
+            if (id !== "gta") for (const alias of row.slice(2).filter(value=>typeof value === "string"))
+                if (!merged.includes(alias,4)) merged.push(alias);
             if (stats?.lemma && !merged.includes(stats.lemma,4)) merged.push(stats.lemma);
         }
         groups.push(["games",firstSeen]);

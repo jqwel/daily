@@ -1,4 +1,4 @@
-"""Inventory missing word forms in the three fieldbooks, keeping original records for editorial review."""
+"""Inventory missing word forms in the configured fieldbooks, keeping original records for editorial review."""
 import argparse
 from collections import Counter
 import csv

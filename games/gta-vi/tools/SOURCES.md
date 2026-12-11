@@ -87,7 +87,7 @@ node shared/build-word-index.mjs
 python games/fieldbook/build_source_groups.py GAME_INPUTS INPUT_DIR
 ```
 
-`GAME_INPUTS` 指向其余三款游戏的固定语料目录。跨作品合并原文的规则与所需文件见[游戏词典重建说明](../../fieldbook/SOURCES.md#重建与验证)。
+`GAME_INPUTS` 指向其余已接入作品的固定语料目录。跨作品合并原文的规则与所需文件见[游戏词典重建说明](../../fieldbook/SOURCES.md#重建与验证)。
 
 出处索引按原文偏移每 64 KiB 分块。已有离线出处副本可运行 `python games/gta-vi/tools/source_packs.py games/gta-vi/lexicon/local-source` 生成同样大小的本地分块。
 
