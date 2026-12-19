@@ -1,0 +1,4 @@
+**/hashed/*.js text eol=lf
+/build.sh text eol=lf
+/squash-init.sh text eol=lf
+/games/date-everything/locations/index.json.z binary

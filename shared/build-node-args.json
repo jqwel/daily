@@ -1,0 +1,1 @@
+["--expose-gc","--max-semi-space-size=8","--heap-growing-percent=40"]

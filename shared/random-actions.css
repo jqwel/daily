@@ -1,0 +1,47 @@
+.random-actions {
+  position: fixed;
+  z-index: 5;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  pointer-events: none;
+}
+.random-actions > :is(button, a) {
+  pointer-events: auto;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px 9px 13px;
+  border: 1px solid var(--night-control-line,#315e4d);
+  border-radius: 26px;
+  background: var(--night-selected,#285441);
+  color: var(--night-ink,white);
+  box-shadow: 0 3px 12px #1b3f312b;
+  text-align: left;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.random-actions > :is(button, a):hover {
+  background: var(--night-accent,#173f32);
+  color: var(--night-paper,white);
+}
+@media (max-width: 640px) {
+  .random-actions {
+    right: max(8px, env(safe-area-inset-right));
+  }
+  .random-actions > :is(button, a) {
+    padding: 7px 10px;
+    font-size: 0.75rem;
+  }
+}
+.random-actions > :first-child::before { content: "▤" / ""; }
+.random-actions > :last-child::before { content: "⤨" / ""; }
+body:has(.random-actions) { padding-bottom: max(112px, env(safe-area-inset-bottom)); }

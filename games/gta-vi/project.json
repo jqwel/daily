@@ -1,0 +1,10 @@
+{
+  "id": "gta",
+  "channels": [
+    "对白",
+    "界面",
+    "游戏内社交",
+    "说话人名称"
+  ],
+  "source": "games/gta-vi/tools/source-translations.json"
+}
