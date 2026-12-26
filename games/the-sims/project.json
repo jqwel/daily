@@ -1,0 +1,9 @@
+{
+  "id": "the-sims",
+  "channels": [
+    "其他四代文本",
+    "资料片关联文本"
+  ],
+  "source": "games/the-sims/translation-notes.js",
+  "fieldbookNotes": true
+}

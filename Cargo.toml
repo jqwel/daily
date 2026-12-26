@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/daily", "crates/lookup"]
+resolver = "3"
+
+[workspace.package]
+license-file = "LICENSE"
+
+[profile.release.package.daily-lookup]
+opt-level = "s"
+strip = "symbols"

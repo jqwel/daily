@@ -1,0 +1,9 @@
+{
+  "id": "disco-elysium",
+  "channels": [
+    "游戏对白",
+    "说话人及技能"
+  ],
+  "source": "games/disco-elysium/translation-notes.js",
+  "fieldbookNotes": true
+}

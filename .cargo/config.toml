@@ -1,0 +1,6 @@
+[build]
+target-dir = ".local-game-inputs/cargo-target"
+
+# Windows 发布工具静态链接 CRT，便于在干净环境中独立运行。
+[target.'cfg(target_env = "msvc")']
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,10 @@
+{
+  "id": "cyberpunk-2077",
+  "channels": [
+    "游戏字幕",
+    "官方配点器"
+  ],
+  "source": "games/cyberpunk-2077/translation-notes.js",
+  "fieldbookNotes": true,
+  "authored": "games/cyberpunk-2077/reviewed.json"
+}

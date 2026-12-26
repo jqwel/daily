@@ -1,0 +1,10 @@
+{
+  "id": "date-everything",
+  "channels": [
+    "对白与叙述",
+    "玩家选项"
+  ],
+  "source": "games/date-everything/translation-notes.json",
+  "authored": "games/fieldbook/date-everything-reviewed.json",
+  "localSource": "ink"
+}
